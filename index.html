@@ -13,6 +13,7 @@ body{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,san
 .topbar__in{max-width:860px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:12px}
 .topbar__n{font-weight:600;font-size:15px;letter-spacing:.2px}
 .topbar__d{color:var(--mt);font-size:13px;padding-left:12px;border-left:1px solid var(--bd)}
+.wrap{will-change:auto}
 .page{max-width:860px;margin:0 auto;padding:36px 24px 56px}
 .head{padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--bd)}
 .head h1{font-size:24px;font-weight:600;letter-spacing:-.2px;margin-bottom:6px}
@@ -76,6 +77,8 @@ textarea{resize:vertical;min-height:88px}
   </div>
 </header>
 
+<div class="wrap">
+
 <main class="page">
   <div class="head">
     <h1>Заявка на должность в администрации</h1>
@@ -88,16 +91,17 @@ textarea{resize:vertical;min-height:88px}
     <span class="prog__c" id="pc">0 / 0</span>
   </div>
 
-  <form id="af" action="https://formspree.io/f/myejvgjz" method="POST" novalidate autocomplete="off">
+  <form id="af" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate autocomplete="off">
+    <input type="hidden" name="_subject" value="Заявка в администрацию МУКРП">
 
     <section class="sec">
       <div class="sec__h"><span class="sec__n">1</span><h2 class="sec__t">Основная информация</h2></div>
-      <div class="f"><label class="f__l" for="realName"><span class="f__n">1.</span>Ваше настоящее имя<span class="req">*</span></label><input type="text" id="realName" name="realName" placeholder="Например: Иван Иванов" required><div class="f__e" data-for="realName">Укажите ваше имя.</div></div>
-      <div class="f"><label class="f__l" for="nickname"><span class="f__n">2.</span>Ваш игровой никнейм<span class="req">*</span></label><input type="text" id="nickname" name="nickname" placeholder="Например: Ivan_Kemerovo" required><div class="f__e" data-for="nickname">Укажите ваш игровой никнейм.</div></div>
-      <div class="f"><label class="f__l" for="age"><span class="f__n">3.</span>Ваш возраст<span class="req">*</span></label><input type="number" id="age" name="age" placeholder="Например: 17" min="10" max="99" required><div class="f__e" data-for="age">Укажите корректный возраст (от 10 до 99).</div></div>
-      <div class="f"><label class="f__l" for="timezone"><span class="f__n">4.</span>Ваш часовой пояс<span class="req">*</span></label><input type="text" id="timezone" name="timezone" placeholder="Например: МСК (UTC+3)" required><div class="f__e" data-for="timezone">Укажите ваш часовой пояс.</div></div>
-      <div class="f"><label class="f__l" for="discordId"><span class="f__n">5.</span>Ваш Discord ID<span class="req">*</span></label><input type="text" id="discordId" name="discordId" placeholder="Например: username#0000 или числовой ID" required><div class="f__e" data-for="discordId">Укажите ваш Discord ID.</div></div>
-      <div class="f"><label class="f__l" for="hoursPerDay"><span class="f__n">6.</span>Сколько времени в день вы готовы уделять проекту?<span class="req">*</span></label><input type="text" id="hoursPerDay" name="hoursPerDay" placeholder="Например: 3–4 часа" required><div class="f__e" data-for="hoursPerDay">Укажите, сколько времени вы готовы уделять.</div></div>
+      <div class="f"><label class="f__l" for="realName"><span class="f__n">1.</span>Ваше настоящее имя<span class="req">*</span></label><input type="text" id="realName" name="1. Настоящее имя" placeholder="Например: Иван Иванов" required><div class="f__e" data-for="1. Настоящее имя">Укажите ваше имя.</div></div>
+      <div class="f"><label class="f__l" for="nickname"><span class="f__n">2.</span>Ваш игровой никнейм<span class="req">*</span></label><input type="text" id="nickname" name="2. Игровой никнейм" placeholder="Например: Ivan_Kemerovo" required><div class="f__e" data-for="2. Игровой никнейм">Укажите ваш игровой никнейм.</div></div>
+      <div class="f"><label class="f__l" for="age"><span class="f__n">3.</span>Ваш возраст<span class="req">*</span></label><input type="number" id="age" name="3. Возраст" placeholder="Например: 17" min="10" max="99" required><div class="f__e" data-for="3. Возраст">Укажите корректный возраст (от 10 до 99).</div></div>
+      <div class="f"><label class="f__l" for="timezone"><span class="f__n">4.</span>Ваш часовой пояс<span class="req">*</span></label><input type="text" id="timezone" name="4. Часовой пояс" placeholder="Например: МСК (UTC+3)" required><div class="f__e" data-for="4. Часовой пояс">Укажите ваш часовой пояс.</div></div>
+      <div class="f"><label class="f__l" for="discordId"><span class="f__n">5.</span>Ваш Discord ID<span class="req">*</span></label><input type="text" id="discordId" name="5. Discord ID" placeholder="Например: username#0000 или числовой ID" required><div class="f__e" data-for="5. Discord ID">Укажите ваш Discord ID.</div></div>
+      <div class="f"><label class="f__l" for="hoursPerDay"><span class="f__n">6.</span>Сколько времени в день вы готовы уделять проекту?<span class="req">*</span></label><input type="text" id="hoursPerDay" name="6. Часов в день на проект" placeholder="Например: 3–4 часа" required><div class="f__e" data-for="6. Часов в день на проект">Укажите, сколько времени вы готовы уделять.</div></div>
     </section>
 
     <section class="sec">
@@ -105,57 +109,57 @@ textarea{resize:vertical;min-height:88px}
       <div class="f">
         <div class="f__l"><span class="f__n">7.</span>На какую должность вы подаёте заявление?<span class="req">*</span></div>
         <div class="rl">
-          <label class="r"><input type="radio" name="position" value="Администратор" required><span>Администратор</span></label>
-          <label class="r"><input type="radio" name="position" value="Модератор"><span>Модератор</span></label>
-          <label class="r"><input type="radio" name="position" value="Любая доступная должность"><span>Любая доступная должность</span></label>
+          <label class="r"><input type="radio" name="7. Желаемая должность" value="Администратор" required><span>Администратор</span></label>
+          <label class="r"><input type="radio" name="7. Желаемая должность" value="Модератор"><span>Модератор</span></label>
+          <label class="r"><input type="radio" name="7. Желаемая должность" value="Любая доступная должность"><span>Любая доступная должность</span></label>
         </div>
-        <div class="f__e" data-for="position">Выберите одну из должностей.</div>
+        <div class="f__e" data-for="7. Желаемая должность">Выберите одну из должностей.</div>
       </div>
-      <div class="f"><label class="f__l" for="motivation"><span class="f__n">8.</span>Почему вы хотите попасть в администрацию МУКРП?<span class="req">*</span></label><textarea id="motivation" name="motivation" placeholder="Расскажите о своей мотивации" required></textarea><div class="f__e" data-for="motivation">Опишите, почему вы хотите в администрацию.</div></div>
-      <div class="f"><label class="f__l" for="experience"><span class="f__n">9.</span>Есть ли у вас опыт работы в администрации других RP-проектов?<span class="req">*</span></label><textarea id="experience" name="experience" placeholder="Если да — опишите; если нет — напишите «Нет»" required></textarea><div class="f__e" data-for="experience">Ответьте на вопрос об опыте.</div></div>
-      <div class="f"><label class="f__l" for="experienceDetails"><span class="f__n">10.</span>Если есть, укажите проект и занимаемую должность</label><textarea id="experienceDetails" name="experienceDetails" placeholder="Название проекта, должность, срок работы"></textarea><div class="f__h">Если опыта нет — оставьте поле пустым.</div></div>
+      <div class="f"><label class="f__l" for="motivation"><span class="f__n">8.</span>Почему вы хотите попасть в администрацию МУКРП?<span class="req">*</span></label><textarea id="motivation" name="8. Почему хотите в администрацию" placeholder="Расскажите о своей мотивации" required></textarea><div class="f__e" data-for="8. Почему хотите в администрацию">Опишите, почему вы хотите в администрацию.</div></div>
+      <div class="f"><label class="f__l" for="experience"><span class="f__n">9.</span>Есть ли у вас опыт работы в администрации других RP-проектов?<span class="req">*</span></label><textarea id="experience" name="9. Опыт в администрации других RP-проектов" placeholder="Если да — опишите; если нет — напишите «Нет»" required></textarea><div class="f__e" data-for="9. Опыт в администрации других RP-проектов">Ответьте на вопрос об опыте.</div></div>
+      <div class="f"><label class="f__l" for="experienceDetails"><span class="f__n">10.</span>Если есть, укажите проект и занимаемую должность</label><textarea id="experienceDetails" name="10. Проект и должность (опыт)" placeholder="Название проекта, должность, срок работы"></textarea><div class="f__h">Если опыта нет — оставьте поле пустым.</div></div>
     </section>
 
     <section class="sec">
       <div class="sec__h"><span class="sec__n">3</span><h2 class="sec__t">Знания и навыки</h2></div>
-      <div class="f"><label class="f__l" for="whatIsRp"><span class="f__n">11.</span>Что такое RolePlay?<span class="req">*</span></label><textarea id="whatIsRp" name="whatIsRp" placeholder="Дайте определение" required></textarea><div class="f__e" data-for="whatIsRp">Напишите определение RolePlay.</div></div>
-      <div class="f"><label class="f__l" for="abbreviations"><span class="f__n">12.</span>Что означают MG, DM, RK и SK?<span class="req">*</span></label><textarea id="abbreviations" name="abbreviations" placeholder="Расшифруйте каждое сокращение" required></textarea><div class="f__e" data-for="abbreviations">Расшифруйте все четыре сокращения.</div></div>
-      <div class="f"><label class="f__l" for="innocentPlayer"><span class="f__n">13.</span>Как вы поступите, если игрок нарушает правила, но утверждает, что невиновен?<span class="req">*</span></label><textarea id="innocentPlayer" name="innocentPlayer" placeholder="Опишите ваши действия" required></textarea><div class="f__e" data-for="innocentPlayer">Опишите ваши действия.</div></div>
-      <div class="f"><label class="f__l" for="conflict"><span class="f__n">14.</span>Как будете действовать при конфликте двух игроков?<span class="req">*</span></label><textarea id="conflict" name="conflict" placeholder="Опишите порядок действий" required></textarea><div class="f__e" data-for="conflict">Опишите, как вы разрешите конфликт.</div></div>
-      <div class="f"><label class="f__l" for="friendViolation"><span class="f__n">15.</span>Что будете делать, если ваш друг нарушит правила проекта?<span class="req">*</span></label><textarea id="friendViolation" name="friendViolation" placeholder="Ваши действия" required></textarea><div class="f__e" data-for="friendViolation">Ответьте на вопрос.</div></div>
-      <div class="f"><label class="f__l" for="adminComplaint"><span class="f__n">16.</span>Как поступите, если получите жалобу на другого администратора?<span class="req">*</span></label><textarea id="adminComplaint" name="adminComplaint" placeholder="Опишите порядок действий" required></textarea><div class="f__e" data-for="adminComplaint">Опишите ваши действия.</div></div>
+      <div class="f"><label class="f__l" for="whatIsRp"><span class="f__n">11.</span>Что такое RolePlay?<span class="req">*</span></label><textarea id="whatIsRp" name="11. Что такое RolePlay" placeholder="Дайте определение" required></textarea><div class="f__e" data-for="11. Что такое RolePlay">Напишите определение RolePlay.</div></div>
+      <div class="f"><label class="f__l" for="abbreviations"><span class="f__n">12.</span>Что означают MG, DM, RK и SK?<span class="req">*</span></label><textarea id="abbreviations" name="12. Расшифровка MG, DM, RK, SK" placeholder="Расшифруйте каждое сокращение" required></textarea><div class="f__e" data-for="12. Расшифровка MG, DM, RK, SK">Расшифруйте все четыре сокращения.</div></div>
+      <div class="f"><label class="f__l" for="innocentPlayer"><span class="f__n">13.</span>Как вы поступите, если игрок нарушает правила, но утверждает, что невиновен?<span class="req">*</span></label><textarea id="innocentPlayer" name="13. Ситуация: игрок нарушает и отрицает вину" placeholder="Опишите ваши действия" required></textarea><div class="f__e" data-for="13. Ситуация: игрок нарушает и отрицает вину">Опишите ваши действия.</div></div>
+      <div class="f"><label class="f__l" for="conflict"><span class="f__n">14.</span>Как будете действовать при конфликте двух игроков?<span class="req">*</span></label><textarea id="conflict" name="14. Ситуация: конфликт двух игроков" placeholder="Опишите порядок действий" required></textarea><div class="f__e" data-for="14. Ситуация: конфликт двух игроков">Опишите, как вы разрешите конфликт.</div></div>
+      <div class="f"><label class="f__l" for="friendViolation"><span class="f__n">15.</span>Что будете делать, если ваш друг нарушит правила проекта?<span class="req">*</span></label><textarea id="friendViolation" name="15. Ситуация: друг нарушил правила" placeholder="Ваши действия" required></textarea><div class="f__e" data-for="15. Ситуация: друг нарушил правила">Ответьте на вопрос.</div></div>
+      <div class="f"><label class="f__l" for="adminComplaint"><span class="f__n">16.</span>Как поступите, если получите жалобу на другого администратора?<span class="req">*</span></label><textarea id="adminComplaint" name="16. Ситуация: жалоба на администратора" placeholder="Опишите порядок действий" required></textarea><div class="f__e" data-for="16. Ситуация: жалоба на администратора">Опишите ваши действия.</div></div>
     </section>
 
     <section class="sec">
       <div class="sec__h"><span class="sec__n">4</span><h2 class="sec__t">Ситуационные вопросы</h2></div>
-      <div class="f"><label class="f__l" for="voiceInsult"><span class="f__n">17.</span>Игрок оскорбляет других участников в голосовом чате. Ваши действия?<span class="req">*</span></label><textarea id="voiceInsult" name="voiceInsult" placeholder="Опишите ваши действия" required></textarea><div class="f__e" data-for="voiceInsult">Опишите ваши действия.</div></div>
-      <div class="f"><label class="f__l" for="massViolation"><span class="f__n">18.</span>Игрок массово нарушает правила и мешает игровому процессу. Что будете делать?<span class="req">*</span></label><textarea id="massViolation" name="massViolation" placeholder="Опишите ваши действия" required></textarea><div class="f__e" data-for="massViolation">Опишите ваши действия.</div></div>
-      <div class="f"><label class="f__l" for="adminAbuse"><span class="f__n">19.</span>Вы обнаружили, что другой сотрудник администрации злоупотребляет полномочиями. Ваши действия?<span class="req">*</span></label><textarea id="adminAbuse" name="adminAbuse" placeholder="Опишите ваши действия" required></textarea><div class="f__e" data-for="adminAbuse">Опишите ваши действия.</div></div>
-      <div class="f"><label class="f__l" for="insufficientEvidence"><span class="f__n">20.</span>Игрок подал жалобу, но доказательств нарушения недостаточно. Как поступите?<span class="req">*</span></label><textarea id="insufficientEvidence" name="insufficientEvidence" placeholder="Опишите ваши действия" required></textarea><div class="f__e" data-for="insufficientEvidence">Опишите ваши действия.</div></div>
+      <div class="f"><label class="f__l" for="voiceInsult"><span class="f__n">17.</span>Игрок оскорбляет других участников в голосовом чате. Ваши действия?<span class="req">*</span></label><textarea id="voiceInsult" name="17. Ситуация: оскорбления в голосовом чате" placeholder="Опишите ваши действия" required></textarea><div class="f__e" data-for="17. Ситуация: оскорбления в голосовом чате">Опишите ваши действия.</div></div>
+      <div class="f"><label class="f__l" for="massViolation"><span class="f__n">18.</span>Игрок массово нарушает правила и мешает игровому процессу. Что будете делать?<span class="req">*</span></label><textarea id="massViolation" name="18. Ситуация: массовые нарушения правил" placeholder="Опишите ваши действия" required></textarea><div class="f__e" data-for="18. Ситуация: массовые нарушения правил">Опишите ваши действия.</div></div>
+      <div class="f"><label class="f__l" for="adminAbuse"><span class="f__n">19.</span>Вы обнаружили, что другой сотрудник администрации злоупотребляет полномочиями. Ваши действия?<span class="req">*</span></label><textarea id="adminAbuse" name="19. Ситуация: злоупотребление полномочиями" placeholder="Опишите ваши действия" required></textarea><div class="f__e" data-for="19. Ситуация: злоупотребление полномочиями">Опишите ваши действия.</div></div>
+      <div class="f"><label class="f__l" for="insufficientEvidence"><span class="f__n">20.</span>Игрок подал жалобу, но доказательств нарушения недостаточно. Как поступите?<span class="req">*</span></label><textarea id="insufficientEvidence" name="20. Ситуация: жалоба без доказательств" placeholder="Опишите ваши действия" required></textarea><div class="f__e" data-for="20. Ситуация: жалоба без доказательств">Опишите ваши действия.</div></div>
     </section>
 
     <section class="sec">
       <div class="sec__h"><span class="sec__n">5</span><h2 class="sec__t">Личные качества</h2></div>
-      <div class="f"><label class="f__l" for="strengths"><span class="f__n">21.</span>Назовите три своих сильных качества<span class="req">*</span></label><textarea id="strengths" name="strengths" placeholder="Например: ответственность, стрессоустойчивость, коммуникабельность" required></textarea><div class="f__e" data-for="strengths">Укажите три сильных качества.</div></div>
-      <div class="f"><label class="f__l" for="weaknesses"><span class="f__n">22.</span>Какие у вас есть слабые стороны?<span class="req">*</span></label><textarea id="weaknesses" name="weaknesses" placeholder="Опишите честно" required></textarea><div class="f__e" data-for="weaknesses">Опишите слабые стороны.</div></div>
+      <div class="f"><label class="f__l" for="strengths"><span class="f__n">21.</span>Назовите три своих сильных качества<span class="req">*</span></label><textarea id="strengths" name="21. Три сильных качества" placeholder="Например: ответственность, стрессоустойчивость, коммуникабельность" required></textarea><div class="f__e" data-for="21. Три сильных качества">Укажите три сильных качества.</div></div>
+      <div class="f"><label class="f__l" for="weaknesses"><span class="f__n">22.</span>Какие у вас есть слабые стороны?<span class="req">*</span></label><textarea id="weaknesses" name="22. Слабые стороны" placeholder="Опишите честно" required></textarea><div class="f__e" data-for="22. Слабые стороны">Опишите слабые стороны.</div></div>
       <div class="f">
         <div class="f__l"><span class="f__n">23.</span>Умеете ли вы работать в команде?<span class="req">*</span></div>
         <div class="rl">
-          <label class="r"><input type="radio" name="teamwork" value="Да" required><span>Да</span></label>
-          <label class="r"><input type="radio" name="teamwork" value="Нет"><span>Нет</span></label>
-          <label class="r"><input type="radio" name="teamwork" value="Затрудняюсь ответить"><span>Затрудняюсь ответить</span></label>
+          <label class="r"><input type="radio" name="23. Умение работать в команде" value="Да" required><span>Да</span></label>
+          <label class="r"><input type="radio" name="23. Умение работать в команде" value="Нет"><span>Нет</span></label>
+          <label class="r"><input type="radio" name="23. Умение работать в команде" value="Затрудняюсь ответить"><span>Затрудняюсь ответить</span></label>
         </div>
-        <div class="f__e" data-for="teamwork">Выберите вариант ответа.</div>
+        <div class="f__e" data-for="23. Умение работать в команде">Выберите вариант ответа.</div>
       </div>
       <div class="f">
         <div class="f__l"><span class="f__n">24.</span>Готовы ли соблюдать субординацию и внутренний регламент администрации?<span class="req">*</span></div>
         <div class="rl">
-          <label class="r"><input type="radio" name="subordination" value="Да" required><span>Да</span></label>
-          <label class="r"><input type="radio" name="subordination" value="Нет"><span>Нет</span></label>
+          <label class="r"><input type="radio" name="24. Готовность соблюдать субординацию" value="Да" required><span>Да</span></label>
+          <label class="r"><input type="radio" name="24. Готовность соблюдать субординацию" value="Нет"><span>Нет</span></label>
         </div>
-        <div class="f__e" data-for="subordination">Выберите вариант ответа.</div>
+        <div class="f__e" data-for="24. Готовность соблюдать субординацию">Выберите вариант ответа.</div>
       </div>
-      <div class="f"><label class="f__l" for="whyYou"><span class="f__n">25.</span>Почему именно вас должны принять в состав МУКРП?<span class="req">*</span></label><textarea id="whyYou" name="whyYou" placeholder="Аргументируйте свой ответ" required></textarea><div class="f__e" data-for="whyYou">Напишите, почему выбрать именно вас.</div></div>
+      <div class="f"><label class="f__l" for="whyYou"><span class="f__n">25.</span>Почему именно вас должны принять в состав МУКРП?<span class="req">*</span></label><textarea id="whyYou" name="25. Почему должны принять именно вас" placeholder="Аргументируйте свой ответ" required></textarea><div class="f__e" data-for="25. Почему должны принять именно вас">Напишите, почему выбрать именно вас.</div></div>
     </section>
 
     <section class="sec">
@@ -163,20 +167,20 @@ textarea{resize:vertical;min-height:88px}
       <div class="f">
         <div class="f__l"><span class="f__n">26.</span>Готовы ли вы пройти обзвон или собеседование?<span class="req">*</span></div>
         <div class="rl">
-          <label class="r"><input type="radio" name="interview" value="Да" required><span>Да</span></label>
-          <label class="r"><input type="radio" name="interview" value="Нет"><span>Нет</span></label>
+          <label class="r"><input type="radio" name="26. Готовность к собеседованию" value="Да" required><span>Да</span></label>
+          <label class="r"><input type="radio" name="26. Готовность к собеседованию" value="Нет"><span>Нет</span></label>
         </div>
-        <div class="f__e" data-for="interview">Выберите вариант ответа.</div>
+        <div class="f__e" data-for="26. Готовность к собеседованию">Выберите вариант ответа.</div>
       </div>
       <div class="f">
         <div class="f__l"><span class="f__n">27.</span>Подтверждаете ли вы достоверность предоставленной информации?<span class="req">*</span></div>
         <div class="rl">
-          <label class="r"><input type="radio" name="truthfulness" value="Да" required><span>Да</span></label>
-          <label class="r"><input type="radio" name="truthfulness" value="Нет"><span>Нет</span></label>
+          <label class="r"><input type="radio" name="27. Достоверность информации" value="Да" required><span>Да</span></label>
+          <label class="r"><input type="radio" name="27. Достоверность информации" value="Нет"><span>Нет</span></label>
         </div>
-        <div class="f__e" data-for="truthfulness">Подтвердите достоверность информации.</div>
+        <div class="f__e" data-for="27. Достоверность информации">Подтвердите достоверность информации.</div>
       </div>
-      <div class="f"><label class="f__l" for="additional"><span class="f__n">28.</span>Есть ли что-нибудь, что вы хотели бы добавить от себя?</label><textarea id="additional" name="additional" placeholder="Дополнительная информация (необязательно)"></textarea></div>
+      <div class="f"><label class="f__l" for="additional"><span class="f__n">28.</span>Есть ли что-нибудь, что вы хотели бы добавить от себя?</label><textarea id="additional" name="28. Дополнительная информация" placeholder="Дополнительная информация (необязательно)"></textarea></div>
     </section>
 
     <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
@@ -190,7 +194,7 @@ textarea{resize:vertical;min-height:88px}
   <div class="ok" id="ok">
     <h2 class="ok__t">Заявка отправлена</h2>
     <p>Анкета принята и передана администрации проекта МУКРП.</p>
-    <p>Срок рассмотрения — до 3 рабочих дней. Ответ поступит на указанный Discord ID.</p>
+    <p>Ответ поступит на указанный Discord ID.</p>
     <button type="button" class="btn btn2" id="rb">Отправить ещё одну заявку</button>
   </div>
 </main>
@@ -206,6 +210,8 @@ textarea{resize:vertical;min-height:88px}
   </div>
 </footer>
 
+</div>
+
 <script>
 (()=>{
 const f=document.getElementById('af'),ok=document.getElementById('ok'),se=document.getElementById('se'),sb=document.getElementById('sb'),rb=document.getElementById('rb'),pf=document.getElementById('pf'),pc=document.getElementById('pc');
@@ -213,10 +219,12 @@ const req=[...f.querySelectorAll('[required]')];
 const groups=[];const seen=new Set();
 req.forEach(el=>el.type==='radio'?(seen.has(el.name)||(seen.add(el.name),groups.push(['r',el.name]))):groups.push(['f',el]));
 
+const errEl=n=>Array.from(f.querySelectorAll('.f__e')).find(e=>e.dataset.for===n);
+
 const prog=()=>{
   let n=0;
   for(const [t,v] of groups){
-    if(t==='r'){if(f.querySelector(`[name="${v}"]:checked`))n++}
+    if(t==='r'){if(f.querySelector(`input[type="radio"][name="${CSS.escape(v)}"]:checked`))n++}
     else if(v.value.trim())n++;
   }
   pf.style.width=(groups.length?n/groups.length*100:0)+'%';
@@ -230,7 +238,7 @@ const clr=()=>{
 };
 
 const err=(n,m)=>{
-  const e=f.querySelector(`.f__e[data-for="${n}"]`);
+  const e=errEl(n);
   if(e){if(m)e.textContent=m;e.classList.add('on')}
 };
 
@@ -238,22 +246,22 @@ const check=()=>{
   let v=true;
   for(const el of req){
     if(el.type==='radio'){
-      if(!f.querySelector(`[name="${el.name}"]:checked`)){v=false;err(el.name,'Выберите один из вариантов.')}
+      if(!f.querySelector(`input[type="radio"][name="${CSS.escape(el.name)}"]:checked`)){v=false;err(el.name,'Выберите один из вариантов.')}
     }else if(!el.value.trim()){v=false;el.classList.add('bad');err(el.name)}
   }
   const a=document.getElementById('age');
-  if(a.value&&(+a.value<10||+a.value>99)){v=false;a.classList.add('bad');err('age','Укажите корректный возраст (от 10 до 99).')}
+  if(a.value&&(+a.value<10||+a.value>99)){v=false;a.classList.add('bad');err('3. Возраст','Укажите корректный возраст (от 10 до 99).')}
   return v;
 };
 
 f.addEventListener('input',e=>{
   const t=e.target;
-  if(t.matches('input,textarea')){t.classList.remove('bad');const x=f.querySelector(`.f__e[data-for="${t.name}"]`);x&&x.classList.remove('on')}
+  if(t.matches('input,textarea')){t.classList.remove('bad');const x=errEl(t.name);x&&x.classList.remove('on')}
   prog();
 });
 
 f.addEventListener('change',e=>{
-  if(e.target.type==='radio'){const x=f.querySelector(`.f__e[data-for="${e.target.name}"]`);x&&x.classList.remove('on')}
+  if(e.target.type==='radio'){const x=errEl(e.target.name);x&&x.classList.remove('on')}
   prog();
 });
 
@@ -279,6 +287,97 @@ rb.addEventListener('click',()=>{
 });
 
 prog();
+})();
+</script>
+
+<script>
+(()=>{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+
+  const wrap = document.querySelector('.wrap');
+  if (!wrap) return;
+
+  const fine = matchMedia('(pointer: fine)').matches;
+
+  /* ===== Motion blur ===== */
+  let lastY = scrollY;
+  let lastT = performance.now();
+  let blur = 0;
+  let blurOn = false;
+
+  function blurTick(now) {
+    const dt = Math.max(now - lastT, 8);
+    lastT = now;
+    const dy = scrollY - lastY;
+    lastY = scrollY;
+
+    const vel = Math.abs(dy) * (16.67 / dt);
+    const target = Math.min(vel * 0.12, 6);
+
+    blur += (target - blur) * 0.25;
+
+    if (blur > 0.08) {
+      wrap.style.filter = 'blur(' + blur.toFixed(2) + 'px)';
+      if (!blurOn) { wrap.style.willChange = 'filter'; blurOn = true; }
+    } else if (blurOn) {
+      wrap.style.filter = '';
+      wrap.style.willChange = '';
+      blurOn = false;
+    }
+
+    requestAnimationFrame(blurTick);
+  }
+  requestAnimationFrame(blurTick);
+
+  /* ===== Smooth wheel scroll ===== */
+  if (!fine) return;
+
+  let targetY = scrollY;
+  let currentY = scrollY;
+  let animating = false;
+
+  window.addEventListener('wheel', e => {
+    if (e.ctrlKey || e.metaKey) return;
+    if (e.target.closest('textarea, select')) return;
+
+    e.preventDefault();
+
+    const d = e.deltaMode === 1 ? e.deltaY * 20 : e.deltaY;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    targetY = Math.max(0, Math.min(targetY + d, max));
+
+    if (!animating) {
+      animating = true;
+      currentY = scrollY;
+      requestAnimationFrame(scrollTick);
+    }
+  }, { passive: false });
+
+  function scrollTick() {
+    currentY += (targetY - currentY) * 0.15;
+
+    if (Math.abs(targetY - currentY) < 0.5) {
+      currentY = targetY;
+      window.scrollTo(0, currentY);
+      animating = false;
+      return;
+    }
+
+    window.scrollTo(0, currentY);
+    requestAnimationFrame(scrollTick);
+  }
+
+  window.addEventListener('scroll', () => {
+    if (animating) {
+      if (Math.abs(scrollY - currentY) > 2) {
+        animating = false;
+        targetY = currentY = scrollY;
+      }
+    } else {
+      targetY = currentY = scrollY;
+    }
+  }, { passive: true });
 })();
 </script>
 </body>
