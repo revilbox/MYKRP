@@ -1,1 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Заявка СМП (МУКРП)</title>
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="shortcut icon" href="../icon.png" type="image/png">
+<style>
+:root{--bg:#000;--sf:#0a0a0a;--sf2:#141414;--bd:#1f1f1f;--bd2:#2e2e2e;--tx:#e8ecf3;--mt:#7d8697;--dm:#4e5666;--ac:#3b82f6;--ach:#2563eb;--er:#ef4444;--ok:#22c55e;--r:6px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+body{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased}
+.topbar{background:var(--sf);border-bottom:1px solid var(--bd)}
+.topbar__in{max-width:860px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.topbar__l{display:flex;align-items:center;gap:12px}
+.topbar__n{font-weight:600;font-size:15px;letter-spacing:.2px}
+.topbar__d{color:var(--mt);font-size:13px;padding-left:12px;border-left:1px solid var(--bd)}
+.topbar__a{font-size:13.5px;color:var(--mt);padding:6px 12px;border:1px solid var(--bd);border-radius:var(--r);text-decoration:none;transition:border-color .15s,color .15s}
+.topbar__a:hover{border-color:var(--ac);color:var(--tx)}
+.wrap{will-change:auto}
+.page{max-width:860px;margin:0 auto;padding:36px 24px 56px}
+.head{padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--bd)}
+.head h1{font-size:24px;font-weight:600;letter-spacing:-.2px;margin-bottom:6px}
+.head p{color:var(--mt);font-size:14px}
+.prog{display:flex;align-items:center;gap:14px;margin-bottom:20px;font-size:13px;color:var(--mt)}
+.prog__b{flex:1;height:4px;background:var(--sf2);border-radius:2px;overflow:hidden}
+.prog__f{height:100%;width:0;background:var(--ac);transition:width .25s}
+.prog__c{font-variant-numeric:tabular-nums;min-width:52px;text-align:right;color:var(--tx)}
+.sec{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:20px 24px 24px;margin-bottom:14px}
+.sec__h{display:flex;align-items:baseline;gap:10px;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--bd)}
+.sec__n{font-size:13px;font-weight:600;color:var(--ac);font-variant-numeric:tabular-nums}
+.sec__t{font-size:15px;font-weight:600;letter-spacing:.2px}
+.f{margin-bottom:18px}
+.f:last-child{margin-bottom:0}
+.f__l{display:block;font-size:14px;font-weight:500;margin-bottom:7px}
+.f__n{color:var(--dm);font-weight:400;margin-right:5px;font-variant-numeric:tabular-nums;font-size:13px}
+.req{color:var(--er);margin-left:3px;font-weight:600}
+.f__h{font-size:12.5px;color:var(--mt);margin-top:6px}
+.f__e{display:none;color:var(--er);font-size:13px;margin-top:6px}
+.f__e.on{display:block}
+input[type=text],input[type=number],textarea{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:var(--r);color:var(--tx);font:14.5px/1.55 inherit;padding:9px 12px;outline:0;transition:border-color .15s}
+input:hover,textarea:hover{border-color:var(--bd2)}
+input:focus,textarea:focus{border-color:var(--ac)}
+input::placeholder,textarea::placeholder{color:var(--dm)}
+textarea{resize:vertical;min-height:88px}
+.bad{border-color:var(--er)!important}
+.rl{display:flex;flex-direction:column;gap:8px}
+.r{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--bg);border:1px solid var(--bd);border-radius:var(--r);cursor:pointer;font-size:14.5px;user-select:none;transition:border-color .15s}
+.r:hover{border-color:var(--bd2)}
+.r:has(input:checked){border-color:var(--ac);background:var(--sf2)}
+.r input{width:16px;height:16px;accent-color:var(--ac);cursor:pointer;flex-shrink:0}
+.sub{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+.sub__e{display:none;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.4);border-radius:var(--r);padding:11px 14px;font-size:13.5px;color:var(--er)}
+.sub__e.on{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ac);color:#fff;border:0;border-radius:var(--r);font:500 14.5px inherit;padding:10px 22px;cursor:pointer;transition:background .15s;align-self:flex-start}
+.btn:hover{background:var(--ach)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn2{background:transparent;color:var(--tx);border:1px solid var(--bd2)}
+.btn2:hover{background:var(--sf2);border-color:var(--ac)}
+.ok{display:none;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:32px 24px}
+.ok.on{display:block}
+.ok__t{font-size:18px;font-weight:600;margin-bottom:10px;padding-left:14px;border-left:3px solid var(--ok)}
+.ok p{color:var(--mt);font-size:14px;margin-bottom:6px}
+.ok .btn{margin-top:18px}
+.foot{border-top:1px solid var(--bd);margin-top:40px}
+.foot__in{max-width:860px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--mt);flex-wrap:wrap}
+.foot a{color:var(--ac);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.grades-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grade-box{background:var(--bg);border:1px solid var(--bd);border-radius:var(--r);padding:14px 16px}
+.grade-box__title{font-size:13.5px;font-weight:600;margin-bottom:12px;color:var(--tx)}
+.grade-row{margin-bottom:10px}
+.grade-row:last-child{margin-bottom:0}
+.grade-row label{display:block;font-size:13px;color:var(--mt);margin-bottom:5px}
+@media(max-width:600px){
+.page{padding:24px 14px 40px}.sec{padding:16px 16px 20px}.head h1{font-size:20px}
+.btn{width:100%}.topbar__d{display:none}.foot__in{flex-direction:column;gap:6px}
+.grades-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
 
+<header class="topbar">
+  <div class="topbar__in">
+    <div class="topbar__l">
+      <span class="topbar__n">МУКРП</span>
+      <span class="topbar__d">Медицинский Университет Кемерово Роле Плей</span>
+    </div>
+    <a class="topbar__a" href="../">На главную</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+<main class="page">
+  <div class="head">
+    <h1>Заявка на поступление в СМП</h1>
+    <p>Заполните анкету для рассмотрения вашей кандидатуры на обучение по направлению скорой медицинской помощи (СМП) проекта МУКРП. Поля со звёздочкой обязательны.</p>
+  </div>
+
+  <div class="prog">
+    <span>Заполнено</span>
+    <div class="prog__b"><div class="prog__f" id="pf"></div></div>
+    <span class="prog__c" id="pc">0 / 0</span>
+  </div>
+
+  <form id="af" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate autocomplete="off">
+    <input type="hidden" name="_subject" value="Заявка СМП (МУКРП)">
+
+    <section class="sec">
+      <div class="sec__h"><span class="sec__n">1</span><h2 class="sec__t">Основная информация</h2></div>
+
+      <div class="f">
+        <label class="f__l" for="nick"><span class="f__n">1️⃣</span>Ник в игре / Discord<span class="req">*</span></label>
+        <input type="text" id="nick" name="1. Ник в игре / Discord" placeholder="Например: Ivan_Kemerovo / ivan#0000" required>
+        <div class="f__e" data-for="1. Ник в игре / Discord">Укажите ваш ник в игре и Discord.</div>
+      </div>
+
+      <div class="f">
+        <label class="f__l" for="age"><span class="f__n">2️⃣</span>Возраст<span class="req">*</span></label>
+        <input type="number" id="age" name="2. Возраст" placeholder="Например: 16" min="10" max="99" required>
+        <div class="f__e" data-for="2. Возраст">Укажите корректный возраст (от 10 до 99).</div>
+      </div>
+
+      <div class="f">
+        <label class="f__l" for="timeOnline"><span class="f__n">3️⃣</span>Часовой пояс и время онлайн<span class="req">*</span></label>
+        <input type="text" id="timeOnline" name="3. Часовой пояс и время онлайн" placeholder="Например: МСК (UTC+3), 15:00–22:00" required>
+        <div class="f__e" data-for="3. Часовой пояс и время онлайн">Укажите часовой пояс и время онлайн.</div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec__h"><span class="sec__n">2</span><h2 class="sec__t">Роль и опыт</h2></div>
+
+      <div class="f">
+        <div class="f__l"><span class="f__n">4️⃣</span>Желаемая роль<span class="req">*</span></div>
+        <div class="rl">
+          <label class="r"><input type="radio" name="4. Желаемая роль" value="Врач СМП" required><span>Врач СМП</span></label>
+          <label class="r"><input type="radio" name="4. Желаемая роль" value="Фельдшер"><span>Фельдшер</span></label>
+          <label class="r"><input type="radio" name="4. Желаемая роль" value="Мед брат"><span>Мед брат</span></label>
+          <label class="r"><input type="radio" name="4. Желаемая роль" value="Мед сестра"><span>Мед сестра</span></label>
+        </div>
+        <div class="f__e" data-for="4. Желаемая роль">Выберите желаемую роль.</div>
+      </div>
+
+      <div class="f">
+        <label class="f__l" for="rpExp"><span class="f__n">5️⃣</span>Опыт РП (серверы, фракции)<span class="req">*</span></label>
+        <textarea id="rpExp" name="5. Опыт РП (серверы, фракции)" placeholder="Опишите, на каких серверах и фракциях играли" required></textarea>
+        <div class="f__e" data-for="5. Опыт РП (серверы, фракции)">Опишите ваш опыт РП.</div>
+      </div>
+
+      <div class="f">
+        <label class="f__l" for="kemerovoMins">Так же сколько минут в Кемерово РП<span class="req">*</span></label>
+        <input type="text" id="kemerovoMins" name="5.1. Минут в Кемерово РП" placeholder="Например: 1200 минут" required>
+        <div class="f__e" data-for="5.1. Минут в Кемерово РП">Укажите количество минут в Кемерово РП.</div>
+      </div>
+
+      <div class="f">
+        <div class="f__l">Умеете ли вы отыгрывать Хард РП?<span class="req">*</span></div>
+        <div class="rl">
+          <label class="r"><input type="radio" name="5.2. Умение отыгрывать Хард РП" value="Да" required><span>Да</span></label>
+          <label class="r"><input type="radio" name="5.2. Умение отыгрывать Хард РП" value="Нет"><span>Нет</span></label>
+          <label class="r"><input type="radio" name="5.2. Умение отыгрывать Хард РП" value="Частично"><span>Частично</span></label>
+        </div>
+        <div class="f__e" data-for="5.2. Умение отыгрывать Хард РП">Выберите вариант ответа.</div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec__h"><span class="sec__n">3</span><h2 class="sec__t">Успеваемость</h2></div>
+
+      <div class="grades-grid">
+        <div class="grade-box">
+          <div class="grade-box__title">🧬 БИОЛОГИЯ</div>
+
+          <div class="grade-row">
+            <label for="bio1">• 4 четверть 6 класса: РФ / РБ<span class="req">*</span></label>
+            <input type="text" id="bio1" name="6.1. Биология — 4 четверть 6 класса (РФ / РБ)" placeholder="РФ / РБ" required>
+            <div class="f__e" data-for="6.1. Биология — 4 четверть 6 класса (РФ / РБ)">Укажите оценку.</div>
+          </div>
+
+          <div class="grade-row">
+            <label for="bio2">• 1 четверть 7 класса: РФ / РБ<span class="req">*</span></label>
+            <input type="text" id="bio2" name="6.2. Биология — 1 четверть 7 класса (РФ / РБ)" placeholder="РФ / РБ" required>
+            <div class="f__e" data-for="6.2. Биология — 1 четверть 7 класса (РФ / РБ)">Укажите оценку.</div>
+          </div>
+        </div>
+
+        <div class="grade-box">
+          <div class="grade-box__title">⚗️ ХИМИЯ</div>
+
+          <div class="grade-row">
+            <label for="chem1">• 4 четверть 6 класса: РФ / РБ<span class="req">*</span></label>
+            <input type="text" id="chem1" name="6.3. Химия — 4 четверть 6 класса (РФ / РБ)" placeholder="РФ / РБ" required>
+            <div class="f__e" data-for="6.3. Химия — 4 четверть 6 класса (РФ / РБ)">Укажите оценку.</div>
+          </div>
+
+          <div class="grade-row">
+            <label for="chem2">• 1 четверть 7 класса: РФ / РБ<span class="req">*</span></label>
+            <input type="text" id="chem2" name="6.4. Химия — 1 четверть 7 класса (РФ / РБ)" placeholder="РФ / РБ" required>
+            <div class="f__e" data-for="6.4. Химия — 1 четверть 7 класса (РФ / РБ)">Укажите оценку.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec__h"><span class="sec__n">4</span><h2 class="sec__t">Мотивация и готовность</h2></div>
+
+      <div class="f">
+        <label class="f__l" for="whySmp"><span class="f__n">7️⃣</span>Почему именно скорая помощь? (2–3 предложения)<span class="req">*</span></label>
+        <textarea id="whySmp" name="7. Почему именно скорая помощь" placeholder="Напишите 2–3 предложения" required></textarea>
+        <div class="f__e" data-for="7. Почему именно скорая помощь">Напишите, почему выбрали скорую помощь.</div>
+      </div>
+
+      <div class="f">
+        <div class="f__l"><span class="f__n">8️⃣</span>Знакомы ли с уставом СМП?<span class="req">*</span></div>
+        <div class="rl">
+          <label class="r"><input type="radio" name="8. Знакомы ли с уставом СМП" value="Да" required><span>Да</span></label>
+          <label class="r"><input type="radio" name="8. Знакомы ли с уставом СМП" value="Нет"><span>Нет</span></label>
+          <label class="r"><input type="radio" name="8. Знакомы ли с уставом СМП" value="Частично"><span>Частично</span></label>
+        </div>
+        <div class="f__e" data-for="8. Знакомы ли с уставом СМП">Выберите вариант ответа.</div>
+      </div>
+
+      <div class="f">
+        <div class="f__l"><span class="f__n">9️⃣</span>Готов(а) ли к обучению: лекции / стажировки / экзамены?<span class="req">*</span></div>
+        <div class="rl">
+          <label class="r"><input type="radio" name="9. Готовность к обучению" value="Да" required><span>Да</span></label>
+          <label class="r"><input type="radio" name="9. Готовность к обучению" value="Нет"><span>Нет</span></label>
+        </div>
+        <div class="f__e" data-for="9. Готовность к обучению">Выберите вариант ответа.</div>
+      </div>
+
+      <div class="f">
+        <div class="f__l"><span class="f__n">🔟</span>Согласие с правилами сервера и МУКРП<span class="req">*</span></div>
+        <div class="rl">
+          <label class="r"><input type="radio" name="10. Согласие с правилами" value="Да" required><span>Да</span></label>
+          <label class="r"><input type="radio" name="10. Согласие с правилами" value="Нет"><span>Нет</span></label>
+        </div>
+        <div class="f__e" data-for="10. Согласие с правилами">Подтвердите согласие с правилами.</div>
+      </div>
+    </section>
+
+    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
+    <div class="sub">
+      <div class="sub__e" id="se"></div>
+      <button type="submit" class="btn" id="sb">Отправить заявку</button>
+    </div>
+  </form>
+
+  <div class="ok" id="ok">
+    <h2 class="ok__t">Заявка отправлена</h2>
+    <p>Анкета принята и передана администрации проекта МУКРП.</p>
+    <p>Ответ поступит на указанный Discord.</p>
+    <button type="button" class="btn btn2" id="rb">Отправить ещё одну заявку</button>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot__in">
+    <span>МУКРП — Медицинский Университет Кемерово Роле Плей</span>
+    <span>
+      Тех. поддержка: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=revilbox@gmail.com" target="_blank" rel="noopener">revilbox@gmail.com</a>
+      · МУКРП: <a href="https://discord.gg/Rusa5XP7hK" target="_blank" rel="noopener">Discord</a>
+      · © sanddex, 2026
+    </span>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(()=>{
+const f=document.getElementById('af'),ok=document.getElementById('ok'),se=document.getElementById('se'),sb=document.getElementById('sb'),rb=document.getElementById('rb'),pf=document.getElementById('pf'),pc=document.getElementById('pc');
+const req=[...f.querySelectorAll('[required]')];
+const groups=[];const seen=new Set();
+req.forEach(el=>el.type==='radio'?(seen.has(el.name)||(seen.add(el.name),groups.push(['r',el.name]))):groups.push(['f',el]));
+
+const errEl=n=>Array.from(f.querySelectorAll('.f__e')).find(e=>e.dataset.for===n);
+
+const prog=()=>{
+  let n=0;
+  for(const [t,v] of groups){
+    if(t==='r'){if(f.querySelector(`input[type="radio"][name="${CSS.escape(v)}"]:checked`))n++}
+    else if(v.value.trim())n++;
+  }
+  pf.style.width=(groups.length?n/groups.length*100:0)+'%';
+  pc.textContent=n+' / '+groups.length;
+};
+
+const clr=()=>{
+  f.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'));
+  f.querySelectorAll('.f__e.on').forEach(e=>e.classList.remove('on'));
+  se.classList.remove('on');
+};
+
+const err=(n,m)=>{
+  const e=errEl(n);
+  if(e){if(m)e.textContent=m;e.classList.add('on')}
+};
+
+const check=()=>{
+  let v=true;
+  for(const el of req){
+    if(el.type==='radio'){
+      if(!f.querySelector(`input[type="radio"][name="${CSS.escape(el.name)}"]:checked`)){v=false;err(el.name,'Выберите один из вариантов.')}
+    }else if(!el.value.trim()){v=false;el.classList.add('bad');err(el.name)}
+  }
+  const a=document.getElementById('age');
+  if(a.value&&(+a.value<10||+a.value>99)){v=false;a.classList.add('bad');err('2. Возраст','Укажите корректный возраст (от 10 до 99).')}
+  return v;
+};
+
+f.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.matches('input,textarea')){t.classList.remove('bad');const x=errEl(t.name);x&&x.classList.remove('on')}
+  prog();
+});
+
+f.addEventListener('change',e=>{
+  if(e.target.type==='radio'){const x=errEl(e.target.name);x&&x.classList.remove('on')}
+  prog();
+});
+
+f.addEventListener('submit',async e=>{
+  e.preventDefault();clr();
+  if(!check()){const x=f.querySelector('.f__e.on');x&&x.scrollIntoView({behavior:'smooth',block:'center'});return}
+  sb.disabled=true;sb.textContent='Отправка...';
+  try{
+    const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+    if(r.ok){f.style.display='none';document.querySelector('.prog').style.display='none';ok.classList.add('on');window.scrollTo({top:0,behavior:'instant'})}
+    else{
+      let m='Не удалось отправить заявку. Попробуйте позже.';
+      try{const d=await r.json();d?.errors&&(m=d.errors.map(x=>x.message).join(' '))}catch(_){}
+      se.textContent=m;se.classList.add('on');se.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+  }catch(_){
+    se.textContent='Ошибка соединения. Проверьте интернет и попробуйте снова.';se.classList.add('on');se.scrollIntoView({behavior:'smooth',block:'center'});
+  }finally{sb.disabled=false;sb.textContent='Отправить заявку'}
+});
+
+rb.addEventListener('click',()=>{
+  f.reset();f.style.display='';document.querySelector('.prog').style.display='';ok.classList.remove('on');clr();prog();window.scrollTo({top:0,behavior:'instant'});
+});
+
+prog();
+})();
+</script>
+
+<script>
+(()=>{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+
+  const wrap = document.querySelector('.wrap');
+  if (!wrap) return;
+
+  wrap.style.transform = 'translateZ(0)';
+
+  const fine = matchMedia('(pointer: fine)').matches;
+
+  /* ===== Сильный, но плавный motion blur ===== */
+  let lastY = window.scrollY;
+  let lastT = performance.now();
+  let blur = 0;
+  let appliedBlur = -1;
+  let wcOn = false;
+
+  function blurTick(now) {
+    const dt = Math.max(now - lastT, 8);
+    lastT = now;
+
+    const dy = window.scrollY - lastY;
+    lastY = window.scrollY;
+
+    const vel = Math.abs(dy) * (16.67 / dt);
+    const target = vel > 0.5 ? Math.min(vel * 0.55, 16) : 0;
+    blur += (target - blur) * 0.22;
+
+    if (blur < 0.05) {
+      if (appliedBlur !== 0) {
+        wrap.style.filter = '';
+        appliedBlur = 0;
+      }
+      if (wcOn) {
+        wrap.style.willChange = '';
+        wcOn = false;
+      }
+    } else {
+      if (!wcOn) {
+        wrap.style.willChange = 'filter';
+        wcOn = true;
+      }
+      const b = Number(blur.toFixed(2));
+      if (Math.abs(b - appliedBlur) > 0.04) {
+        wrap.style.filter = `blur(${b}px)`;
+        appliedBlur = b;
+      }
+    }
+
+    requestAnimationFrame(blurTick);
+  }
+  requestAnimationFrame(blurTick);
+
+  /* ===== Плавный и не быстрый скролл ===== */
+  if (!fine) return;
+
+  let targetY = window.scrollY;
+  let currentY = window.scrollY;
+  let lastSetY = window.scrollY;
+  let animating = false;
+  let prevT = performance.now();
+
+  const clamp = y => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    return Math.max(0, Math.min(y, max));
+  };
+
+  window.addEventListener('wheel', e => {
+    if (e.ctrlKey || e.metaKey) return;
+    if (e.target.closest('textarea, select')) return;
+    if (e.deltaX !== 0) return;
+    if (Math.abs(e.deltaY) < 4) return;
+
+    e.preventDefault();
+
+    let d = e.deltaY;
+    if (e.deltaMode === 1) d *= 20;
+    else if (e.deltaMode === 2) d *= window.innerHeight;
+
+    let step = Math.abs(d) >= 40 ? d * 0.45 : d * 0.85;
+    step = Math.max(-54, Math.min(54, step));
+
+    targetY = clamp(targetY + step);
+
+    if (!animating) {
+      animating = true;
+      currentY = window.scrollY;
+      prevT = performance.now();
+      requestAnimationFrame(scrollTick);
+    }
+  }, { passive: false });
+
+  function scrollTick(now) {
+    const dt = Math.min(Math.max(now - prevT, 8), 50);
+    prevT = now;
+
+    const k = 1 - Math.exp(-dt / 170);
+    currentY += (targetY - currentY) * k;
+
+    if (Math.abs(targetY - currentY) < 0.06) {
+      currentY = targetY;
+      window.scrollTo(0, currentY);
+      lastSetY = currentY;
+      animating = false;
+      return;
+    }
+
+    window.scrollTo(0, currentY);
+    lastSetY = currentY;
+    requestAnimationFrame(scrollTick);
+  }
+
+  window.addEventListener('scroll', () => {
+    if (animating) {
+      if (Math.abs(window.scrollY - lastSetY) > 30) {
+        animating = false;
+        targetY = currentY = window.scrollY;
+        lastSetY = window.scrollY;
+      }
+    } else {
+      targetY = currentY = window.scrollY;
+      lastSetY = window.scrollY;
+    }
+  }, { passive: true });
+
+  const cancel = () => {
+    if (animating) {
+      animating = false;
+      targetY = currentY = window.scrollY;
+      lastSetY = window.scrollY;
+    }
+  };
+
+  window.addEventListener('keydown', e => {
+    if (['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key)) cancel();
+  });
+  window.addEventListener('touchstart', cancel, { passive: true });
+})();
+</script>
+</body>
+</html>
