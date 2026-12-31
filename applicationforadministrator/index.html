@@ -90,7 +90,7 @@ textarea{resize:vertical;min-height:88px}
 <main class="page">
   <div class="head">
     <h1>Заявка на должность в администрации</h1>
-    <p>Заполните анкету для рассмотрения вашей кандидатуры на должность администратора или модератора проекта МУКРП. Поля со звёздочкой обязательны.</p>
+    <p>Заполните анкету для рассмотрения вашей кандидатуры на должность в проекте МУКРП. Поля со звёздочкой обязательны.</p>
   </div>
 
   <div class="prog">
@@ -99,7 +99,7 @@ textarea{resize:vertical;min-height:88px}
     <span class="prog__c" id="pc">0 / 0</span>
   </div>
 
-  <form id="af" action="https://formspree.io/f/myejvgjz" method="POST" novalidate autocomplete="off">
+  <form id="af" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate autocomplete="off">
     <input type="hidden" name="_subject" value="Заявка в администрацию МУКРП">
 
     <section class="sec">
@@ -119,6 +119,12 @@ textarea{resize:vertical;min-height:88px}
         <div class="rl">
           <label class="r"><input type="radio" name="7. Желаемая должность" value="Администратор" required><span>Администратор</span></label>
           <label class="r"><input type="radio" name="7. Желаемая должность" value="Модератор"><span>Модератор</span></label>
+          <label class="r"><input type="radio" name="7. Желаемая должность" value="Преподаватель"><span>Преподаватель</span></label>
+          <label class="r"><input type="radio" name="7. Желаемая должность" value="Контент-мейкер"><span>Контент-мейкер</span></label>
+          <label class="r"><input type="radio" name="7. Желаемая должность" value="Сотрудник МЧС"><span>Сотрудник МЧС</span></label>
+          <label class="r"><input type="radio" name="7. Желаемая должность" value="Заседатель"><span>Заседатель</span></label>
+          <label class="r"><input type="radio" name="7. Желаемая должность" value="Оглашатель"><span>Оглашатель</span></label>
+          <label class="r"><input type="radio" name="7. Желаемая должность" value="Обзвонщик"><span>Обзвонщик</span></label>
           <label class="r"><input type="radio" name="7. Желаемая должность" value="Любая доступная должность"><span>Любая доступная должность</span></label>
         </div>
         <div class="f__e" data-for="7. Желаемая должность">Выберите одну из должностей.</div>
@@ -212,7 +218,7 @@ textarea{resize:vertical;min-height:88px}
     <span>МУКРП — Медицинский Университет Кемерово Роле Плей</span>
     <span>
       Тех. поддержка: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=revilbox@gmail.com" target="_blank" rel="noopener">revilbox@gmail.com</a>
-      · МУКРП: <a href="https://discord.gg/tNvCwEWRT2" target="_blank" rel="noopener">Discord</a>
+      · МУКРП: <a href="https://discord.gg/Rusa5XP7hK" target="_blank" rel="noopener">Discord</a>
       · © sanddex, 2026
     </span>
   </div>
@@ -306,12 +312,10 @@ prog();
   const wrap = document.querySelector('.wrap');
   if (!wrap) return;
 
-  // Помогает GPU держать слой стабильным
   wrap.style.transform = 'translateZ(0)';
 
   const fine = matchMedia('(pointer: fine)').matches;
 
-  /* ===== Сильный, но плавный motion blur ===== */
   let lastY = window.scrollY;
   let lastT = performance.now();
   let blur = 0;
@@ -325,9 +329,7 @@ prog();
     const dy = window.scrollY - lastY;
     lastY = window.scrollY;
 
-    const vel = Math.abs(dy) * (16.67 / dt); // px за кадр
-
-    // Больше блюра: до 16px, заметно уже с обычной прокрутки
+    const vel = Math.abs(dy) * (16.67 / dt);
     const target = vel > 0.5 ? Math.min(vel * 0.55, 16) : 0;
     blur += (target - blur) * 0.22;
 
@@ -356,7 +358,6 @@ prog();
   }
   requestAnimationFrame(blurTick);
 
-  /* ===== Плавный и не быстрый скролл ===== */
   if (!fine) return;
 
   let targetY = window.scrollY;
@@ -373,8 +374,8 @@ prog();
   window.addEventListener('wheel', e => {
     if (e.ctrlKey || e.metaKey) return;
     if (e.target.closest('textarea, select')) return;
-    if (e.deltaX !== 0) return;          // горизонтальный тачпад
-    if (Math.abs(e.deltaY) < 4) return;  // мелкий тачпад — нативный скролл
+    if (e.deltaX !== 0) return;
+    if (Math.abs(e.deltaY) < 4) return;
 
     e.preventDefault();
 
@@ -382,7 +383,6 @@ prog();
     if (e.deltaMode === 1) d *= 20;
     else if (e.deltaMode === 2) d *= window.innerHeight;
 
-    // Уменьшаем шаг: обычный щелчок мыши (~100–120) -> ~45–54px за тик
     let step = Math.abs(d) >= 40 ? d * 0.45 : d * 0.85;
     step = Math.max(-54, Math.min(54, step));
 
@@ -400,7 +400,6 @@ prog();
     const dt = Math.min(Math.max(now - prevT, 8), 50);
     prevT = now;
 
-    // Мягкая инерция: постоянная времени 170 мс
     const k = 1 - Math.exp(-dt / 170);
     currentY += (targetY - currentY) * k;
 
@@ -417,7 +416,6 @@ prog();
     requestAnimationFrame(scrollTick);
   }
 
-  // Если пользователь дёрнул скроллбар / клавиатуру — синхронизируемся
   window.addEventListener('scroll', () => {
     if (animating) {
       if (Math.abs(window.scrollY - lastSetY) > 30) {
@@ -431,7 +429,6 @@ prog();
     }
   }, { passive: true });
 
-  // Клавиатура и тач отменяют перехват
   const cancel = () => {
     if (animating) {
       animating = false;
