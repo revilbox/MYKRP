@@ -36,7 +36,7 @@ body{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,san
 .f__l{display:block;font-size:14px;font-weight:500;margin-bottom:7px}
 .f__n{color:var(--dm);font-weight:400;margin-right:5px;font-variant-numeric:tabular-nums;font-size:13px}
 .req{color:var(--er);margin-left:3px;font-weight:600}
-.f__h{font-size:12.5px;color:var(--mt);margin-top:6px}
+.f__h{font-size:12.5px;color:var(--mt);margin-top:6px;line-height:1.5}
 .f__e{display:none;color:var(--er);font-size:13px;margin-top:6px}
 .f__e.on{display:block}
 input[type=text],input[type=number],textarea{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:var(--r);color:var(--tx);font:14.5px/1.55 inherit;padding:9px 12px;outline:0;transition:border-color .15s}
@@ -72,7 +72,7 @@ textarea{resize:vertical;min-height:88px}
 .grade-box__title{font-size:13.5px;font-weight:600;margin-bottom:12px;color:var(--tx)}
 .grade-row{margin-bottom:10px}
 .grade-row:last-child{margin-bottom:0}
-.grade-row label{display:block;font-size:13px;color:var(--mt);margin-bottom:5px}
+.grade-row label{display:block;font-size:13px;color:var(--mt);margin-bottom:5px;line-height:1.45}
 @media(max-width:600px){
 .page{padding:24px 14px 40px}.sec{padding:16px 16px 20px}.head h1{font-size:20px}
 .btn{width:100%}.topbar__d{display:none}.foot__in{flex-direction:column;gap:6px}
@@ -113,19 +113,19 @@ textarea{resize:vertical;min-height:88px}
       <div class="sec__h"><span class="sec__n">1</span><h2 class="sec__t">Основная информация</h2></div>
 
       <div class="f">
-        <label class="f__l" for="nick"><span class="f__n">1️⃣</span>Ник в игре / Discord<span class="req">*</span></label>
+        <label class="f__l" for="nick"><span class="f__n">1.</span>Ник в игре / Discord<span class="req">*</span></label>
         <input type="text" id="nick" name="1. Ник в игре / Discord" placeholder="Например: Ivan_Kemerovo / ivan#0000" required>
         <div class="f__e" data-for="1. Ник в игре / Discord">Укажите ваш ник в игре и Discord.</div>
       </div>
 
       <div class="f">
-        <label class="f__l" for="age"><span class="f__n">2️⃣</span>Возраст<span class="req">*</span></label>
+        <label class="f__l" for="age"><span class="f__n">2.</span>Возраст<span class="req">*</span></label>
         <input type="number" id="age" name="2. Возраст" placeholder="Например: 16" min="10" max="99" required>
         <div class="f__e" data-for="2. Возраст">Укажите корректный возраст (от 10 до 99).</div>
       </div>
 
       <div class="f">
-        <label class="f__l" for="timeOnline"><span class="f__n">3️⃣</span>Часовой пояс и время онлайн<span class="req">*</span></label>
+        <label class="f__l" for="timeOnline"><span class="f__n">3.</span>Часовой пояс и время онлайн<span class="req">*</span></label>
         <input type="text" id="timeOnline" name="3. Часовой пояс и время онлайн" placeholder="Например: МСК (UTC+3), 15:00–22:00" required>
         <div class="f__e" data-for="3. Часовой пояс и время онлайн">Укажите часовой пояс и время онлайн.</div>
       </div>
@@ -135,7 +135,7 @@ textarea{resize:vertical;min-height:88px}
       <div class="sec__h"><span class="sec__n">2</span><h2 class="sec__t">Роль и опыт</h2></div>
 
       <div class="f">
-        <div class="f__l"><span class="f__n">4️⃣</span>Желаемая роль<span class="req">*</span></div>
+        <div class="f__l"><span class="f__n">4.</span>Желаемая роль<span class="req">*</span></div>
         <div class="rl">
           <label class="r"><input type="radio" name="4. Желаемая роль" value="Врач СМП" required><span>Врач СМП</span></label>
           <label class="r"><input type="radio" name="4. Желаемая роль" value="Фельдшер"><span>Фельдшер</span></label>
@@ -146,19 +146,19 @@ textarea{resize:vertical;min-height:88px}
       </div>
 
       <div class="f">
-        <label class="f__l" for="rpExp"><span class="f__n">5️⃣</span>Опыт РП (серверы, фракции)<span class="req">*</span></label>
+        <label class="f__l" for="rpExp"><span class="f__n">5.</span>Опыт РП (серверы, фракции)<span class="req">*</span></label>
         <textarea id="rpExp" name="5. Опыт РП (серверы, фракции)" placeholder="Опишите, на каких серверах и фракциях играли" required></textarea>
         <div class="f__e" data-for="5. Опыт РП (серверы, фракции)">Опишите ваш опыт РП.</div>
       </div>
 
       <div class="f">
-        <label class="f__l" for="kemerovoMins">Так же сколько минут в Кемерово РП<span class="req">*</span></label>
+        <label class="f__l" for="kemerovoMins"><span class="f__n">5.1.</span>Сколько минут в Кемерово РП<span class="req">*</span></label>
         <input type="text" id="kemerovoMins" name="5.1. Минут в Кемерово РП" placeholder="Например: 1200 минут" required>
         <div class="f__e" data-for="5.1. Минут в Кемерово РП">Укажите количество минут в Кемерово РП.</div>
       </div>
 
       <div class="f">
-        <div class="f__l">Умеете ли вы отыгрывать Хард РП?<span class="req">*</span></div>
+        <div class="f__l"><span class="f__n">5.2.</span>Умеете ли вы отыгрывать Хард РП?<span class="req">*</span></div>
         <div class="rl">
           <label class="r"><input type="radio" name="5.2. Умение отыгрывать Хард РП" value="Да" required><span>Да</span></label>
           <label class="r"><input type="radio" name="5.2. Умение отыгрывать Хард РП" value="Нет"><span>Нет</span></label>
@@ -171,36 +171,43 @@ textarea{resize:vertical;min-height:88px}
     <section class="sec">
       <div class="sec__h"><span class="sec__n">3</span><h2 class="sec__t">Успеваемость</h2></div>
 
-      <div class="grades-grid">
-        <div class="grade-box">
-          <div class="grade-box__title">🧬 БИОЛОГИЯ</div>
-
-          <div class="grade-row">
-            <label for="bio1">• 4 четверть 6 класса: РФ / РБ<span class="req">*</span></label>
-            <input type="text" id="bio1" name="6.1. Биология — 4 четверть 6 класса (РФ / РБ)" placeholder="РФ / РБ" required>
-            <div class="f__e" data-for="6.1. Биология — 4 четверть 6 класса (РФ / РБ)">Укажите оценку.</div>
-          </div>
-
-          <div class="grade-row">
-            <label for="bio2">• 1 четверть 7 класса: РФ / РБ<span class="req">*</span></label>
-            <input type="text" id="bio2" name="6.2. Биология — 1 четверть 7 класса (РФ / РБ)" placeholder="РФ / РБ" required>
-            <div class="f__e" data-for="6.2. Биология — 1 четверть 7 класса (РФ / РБ)">Укажите оценку.</div>
-          </div>
+      <div class="f">
+        <div class="f__l"><span class="f__n">6.</span>Оценки по биологии и химии<span class="req">*</span></div>
+        <div class="f__h" style="margin-top:0;margin-bottom:14px">
+          Укажите ваши оценки за 4 четверть 6 класса и 1 четверть 7 класса по каждому предмету в формате <b>РФ / РБ</b> (например: 5 / 4).
         </div>
 
-        <div class="grade-box">
-          <div class="grade-box__title">⚗️ ХИМИЯ</div>
+        <div class="grades-grid">
+          <div class="grade-box">
+            <div class="grade-box__title">Биология</div>
 
-          <div class="grade-row">
-            <label for="chem1">• 4 четверть 6 класса: РФ / РБ<span class="req">*</span></label>
-            <input type="text" id="chem1" name="6.3. Химия — 4 четверть 6 класса (РФ / РБ)" placeholder="РФ / РБ" required>
-            <div class="f__e" data-for="6.3. Химия — 4 четверть 6 класса (РФ / РБ)">Укажите оценку.</div>
+            <div class="grade-row">
+              <label for="bio1">4 четверть · 6 класс — РФ / РБ<span class="req">*</span></label>
+              <input type="text" id="bio1" name="6.1. Биология — 4 четверть 6 класса (РФ / РБ)" placeholder="Например: 5 / 4" required>
+              <div class="f__e" data-for="6.1. Биология — 4 четверть 6 класса (РФ / РБ)">Укажите оценку в формате РФ / РБ.</div>
+            </div>
+
+            <div class="grade-row">
+              <label for="bio2">1 четверть · 7 класс — РФ / РБ<span class="req">*</span></label>
+              <input type="text" id="bio2" name="6.2. Биология — 1 четверть 7 класса (РФ / РБ)" placeholder="Например: 5 / 5" required>
+              <div class="f__e" data-for="6.2. Биология — 1 четверть 7 класса (РФ / РБ)">Укажите оценку в формате РФ / РБ.</div>
+            </div>
           </div>
 
-          <div class="grade-row">
-            <label for="chem2">• 1 четверть 7 класса: РФ / РБ<span class="req">*</span></label>
-            <input type="text" id="chem2" name="6.4. Химия — 1 четверть 7 класса (РФ / РБ)" placeholder="РФ / РБ" required>
-            <div class="f__e" data-for="6.4. Химия — 1 четверть 7 класса (РФ / РБ)">Укажите оценку.</div>
+          <div class="grade-box">
+            <div class="grade-box__title">Химия</div>
+
+            <div class="grade-row">
+              <label for="chem1">4 четверть · 6 класс — РФ / РБ<span class="req">*</span></label>
+              <input type="text" id="chem1" name="6.3. Химия — 4 четверть 6 класса (РФ / РБ)" placeholder="Например: 4 / 4" required>
+              <div class="f__e" data-for="6.3. Химия — 4 четверть 6 класса (РФ / РБ)">Укажите оценку в формате РФ / РБ.</div>
+            </div>
+
+            <div class="grade-row">
+              <label for="chem2">1 четверть · 7 класс — РФ / РБ<span class="req">*</span></label>
+              <input type="text" id="chem2" name="6.4. Химия — 1 четверть 7 класса (РФ / РБ)" placeholder="Например: 4 / 5" required>
+              <div class="f__e" data-for="6.4. Химия — 1 четверть 7 класса (РФ / РБ)">Укажите оценку в формате РФ / РБ.</div>
+            </div>
           </div>
         </div>
       </div>
@@ -210,13 +217,13 @@ textarea{resize:vertical;min-height:88px}
       <div class="sec__h"><span class="sec__n">4</span><h2 class="sec__t">Мотивация и готовность</h2></div>
 
       <div class="f">
-        <label class="f__l" for="whySmp"><span class="f__n">7️⃣</span>Почему именно скорая помощь? (2–3 предложения)<span class="req">*</span></label>
+        <label class="f__l" for="whySmp"><span class="f__n">7.</span>Почему именно скорая помощь? (2–3 предложения)<span class="req">*</span></label>
         <textarea id="whySmp" name="7. Почему именно скорая помощь" placeholder="Напишите 2–3 предложения" required></textarea>
         <div class="f__e" data-for="7. Почему именно скорая помощь">Напишите, почему выбрали скорую помощь.</div>
       </div>
 
       <div class="f">
-        <div class="f__l"><span class="f__n">8️⃣</span>Знакомы ли с уставом СМП?<span class="req">*</span></div>
+        <div class="f__l"><span class="f__n">8.</span>Знакомы ли с уставом СМП?<span class="req">*</span></div>
         <div class="rl">
           <label class="r"><input type="radio" name="8. Знакомы ли с уставом СМП" value="Да" required><span>Да</span></label>
           <label class="r"><input type="radio" name="8. Знакомы ли с уставом СМП" value="Нет"><span>Нет</span></label>
@@ -226,7 +233,7 @@ textarea{resize:vertical;min-height:88px}
       </div>
 
       <div class="f">
-        <div class="f__l"><span class="f__n">9️⃣</span>Готов(а) ли к обучению: лекции / стажировки / экзамены?<span class="req">*</span></div>
+        <div class="f__l"><span class="f__n">9.</span>Готов(а) ли к обучению: лекции / стажировки / экзамены?<span class="req">*</span></div>
         <div class="rl">
           <label class="r"><input type="radio" name="9. Готовность к обучению" value="Да" required><span>Да</span></label>
           <label class="r"><input type="radio" name="9. Готовность к обучению" value="Нет"><span>Нет</span></label>
@@ -235,7 +242,7 @@ textarea{resize:vertical;min-height:88px}
       </div>
 
       <div class="f">
-        <div class="f__l"><span class="f__n">🔟</span>Согласие с правилами сервера и МУКРП<span class="req">*</span></div>
+        <div class="f__l"><span class="f__n">10.</span>Согласие с правилами сервера и МУКРП<span class="req">*</span></div>
         <div class="rl">
           <label class="r"><input type="radio" name="10. Согласие с правилами" value="Да" required><span>Да</span></label>
           <label class="r"><input type="radio" name="10. Согласие с правилами" value="Нет"><span>Нет</span></label>
@@ -363,7 +370,6 @@ prog();
 
   const fine = matchMedia('(pointer: fine)').matches;
 
-  /* ===== Сильный, но плавный motion blur ===== */
   let lastY = window.scrollY;
   let lastT = performance.now();
   let blur = 0;
@@ -406,7 +412,6 @@ prog();
   }
   requestAnimationFrame(blurTick);
 
-  /* ===== Плавный и не быстрый скролл ===== */
   if (!fine) return;
 
   let targetY = window.scrollY;
