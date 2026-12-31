@@ -527,11 +527,11 @@ a{color:inherit;text-decoration:none}
 
   const fine = matchMedia('(pointer: fine)').matches;
 
-  /* ===== Motion blur ===== */
+  /* ===== Motion blur (лёгкий, только на быстром скролле) ===== */
   let lastY = scrollY;
   let lastT = performance.now();
   let blur = 0;
-  let blurOn = false;
+  let appliedBlur = 0;
 
   function blurTick(now) {
     const dt = Math.max(now - lastT, 8);
@@ -540,37 +540,44 @@ a{color:inherit;text-decoration:none}
     lastY = scrollY;
 
     const vel = Math.abs(dy) * (16.67 / dt);
-    const target = Math.min(vel * 0.12, 6);
 
-    blur += (target - blur) * 0.25;
+    // Размытие включается только при быстром пролистывании
+    const target = vel > 12 ? Math.min((vel - 12) * 0.14, 3) : 0;
+    blur += (target - blur) * 0.3;
 
-    if (blur > 0.08) {
-      wrap.style.filter = 'blur(' + blur.toFixed(2) + 'px)';
-      if (!blurOn) { wrap.style.willChange = 'filter'; blurOn = true; }
-    } else if (blurOn) {
+    if (blur > 0.15) {
+      const b = Math.round(blur * 4) / 4;
+      if (b !== appliedBlur) {
+        wrap.style.filter = `blur(${b}px)`;
+        appliedBlur = b;
+      }
+    } else if (appliedBlur !== 0) {
       wrap.style.filter = '';
-      wrap.style.willChange = '';
-      blurOn = false;
+      appliedBlur = 0;
     }
 
     requestAnimationFrame(blurTick);
   }
   requestAnimationFrame(blurTick);
 
-  /* ===== Smooth wheel scroll ===== */
+  /* ===== Плавный скролл колесом мыши ===== */
   if (!fine) return;
 
   let targetY = scrollY;
   let currentY = scrollY;
+  let lastSetY = scrollY;
   let animating = false;
 
   window.addEventListener('wheel', e => {
     if (e.ctrlKey || e.metaKey) return;
     if (e.target.closest('textarea, select')) return;
 
+    // Тачпады шлют мелкие дельты и часто deltaX — не мешаем нативному скроллу
+    if (Math.abs(e.deltaY) < 40 || e.deltaX !== 0) return;
+
     e.preventDefault();
 
-    const d = e.deltaMode === 1 ? e.deltaY * 20 : e.deltaY;
+    const d = e.deltaMode === 1 ? e.deltaY * 20 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
     const max = document.documentElement.scrollHeight - innerHeight;
     targetY = Math.max(0, Math.min(targetY + d, max));
 
@@ -581,28 +588,38 @@ a{color:inherit;text-decoration:none}
     }
   }, { passive: false });
 
-  function scrollTick() {
-    currentY += (targetY - currentY) * 0.15;
+  function scrollTick(now) {
+    const dt = Math.min(Math.max(now - lastT, 8), 50);
+    const factor = 1 - Math.exp(-dt / 55); // быстрый, но плавный отклик (~150 мс)
 
-    if (Math.abs(targetY - currentY) < 0.5) {
+    currentY += (targetY - currentY) * factor;
+
+    if (Math.abs(targetY - currentY) < 0.35) {
       currentY = targetY;
-      window.scrollTo(0, currentY);
+      const y = Math.round(currentY);
+      window.scrollTo(0, y);
+      lastSetY = y;
       animating = false;
       return;
     }
 
-    window.scrollTo(0, currentY);
+    const y = Math.round(currentY);
+    window.scrollTo(0, y);
+    lastSetY = y;
     requestAnimationFrame(scrollTick);
   }
 
   window.addEventListener('scroll', () => {
+    // Если это наш собственный scrollTo — игнорируем
     if (animating) {
-      if (Math.abs(scrollY - currentY) > 2) {
+      if (Math.abs(scrollY - lastSetY) > 3) {
         animating = false;
         targetY = currentY = scrollY;
+        lastSetY = scrollY;
       }
     } else {
       targetY = currentY = scrollY;
+      lastSetY = scrollY;
     }
   }, { passive: true });
 })();
