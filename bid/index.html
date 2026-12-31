@@ -306,73 +306,91 @@ prog();
   const wrap = document.querySelector('.wrap');
   if (!wrap) return;
 
+  // Помогает GPU держать слой стабильным
+  wrap.style.transform = 'translateZ(0)';
+
   const fine = matchMedia('(pointer: fine)').matches;
 
-  /* ===== Motion blur (мягкий, только на быстром скролле) ===== */
-  let lastY = scrollY;
+  /* ===== Сильный, но плавный motion blur ===== */
+  let lastY = window.scrollY;
   let lastT = performance.now();
   let blur = 0;
-  let appliedBlur = 0;
+  let appliedBlur = -1;
+  let wcOn = false;
 
   function blurTick(now) {
     const dt = Math.max(now - lastT, 8);
     lastT = now;
-    const dy = scrollY - lastY;
-    lastY = scrollY;
 
-    const vel = Math.abs(dy) * (16.67 / dt);
-    const target = vel > 22 ? Math.min((vel - 22) * 0.06, 2.5) : 0;
-    blur += (target - blur) * 0.25;
+    const dy = window.scrollY - lastY;
+    lastY = window.scrollY;
 
-    if (blur > 0.2) {
-      const b = Math.round(blur * 2) / 2; // шаг 0.5px — меньше перерисовок
-      if (b !== appliedBlur) {
+    const vel = Math.abs(dy) * (16.67 / dt); // px за кадр
+
+    // Больше блюра: до 16px, заметно уже с обычной прокрутки
+    const target = vel > 0.5 ? Math.min(vel * 0.55, 16) : 0;
+    blur += (target - blur) * 0.22;
+
+    if (blur < 0.05) {
+      if (appliedBlur !== 0) {
+        wrap.style.filter = '';
+        appliedBlur = 0;
+      }
+      if (wcOn) {
+        wrap.style.willChange = '';
+        wcOn = false;
+      }
+    } else {
+      if (!wcOn) {
+        wrap.style.willChange = 'filter';
+        wcOn = true;
+      }
+      const b = Number(blur.toFixed(2));
+      if (Math.abs(b - appliedBlur) > 0.04) {
         wrap.style.filter = `blur(${b}px)`;
         appliedBlur = b;
       }
-    } else if (appliedBlur !== 0) {
-      wrap.style.filter = '';
-      appliedBlur = 0;
     }
 
     requestAnimationFrame(blurTick);
   }
   requestAnimationFrame(blurTick);
 
-  /* ===== Плавный скролл колесом ===== */
+  /* ===== Плавный и не быстрый скролл ===== */
   if (!fine) return;
 
-  let targetY = scrollY;
-  let currentY = scrollY;
-  let lastSetY = scrollY;
+  let targetY = window.scrollY;
+  let currentY = window.scrollY;
+  let lastSetY = window.scrollY;
   let animating = false;
   let prevT = performance.now();
 
-  function clamp(y) {
-    const max = document.documentElement.scrollHeight - innerHeight;
+  const clamp = y => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
     return Math.max(0, Math.min(y, max));
-  }
+  };
 
   window.addEventListener('wheel', e => {
     if (e.ctrlKey || e.metaKey) return;
     if (e.target.closest('textarea, select')) return;
-    // Тачпады и горизонтальный скролл не трогаем
-    if (Math.abs(e.deltaY) < 20 || e.deltaX !== 0) return;
+    if (e.deltaX !== 0) return;          // горизонтальный тачпад
+    if (Math.abs(e.deltaY) < 4) return;  // мелкий тачпад — нативный скролл
 
     e.preventDefault();
 
     let d = e.deltaY;
     if (e.deltaMode === 1) d *= 20;
-    else if (e.deltaMode === 2) d *= innerHeight;
+    else if (e.deltaMode === 2) d *= window.innerHeight;
 
-    // Ограничиваем резкий щелчок, чтобы не швыряло
-    d = Math.max(-110, Math.min(110, d));
+    // Уменьшаем шаг: обычный щелчок мыши (~100–120) -> ~45–54px за тик
+    let step = Math.abs(d) >= 40 ? d * 0.45 : d * 0.85;
+    step = Math.max(-54, Math.min(54, step));
 
-    targetY = clamp(targetY + d);
+    targetY = clamp(targetY + step);
 
     if (!animating) {
       animating = true;
-      currentY = scrollY;
+      currentY = window.scrollY;
       prevT = performance.now();
       requestAnimationFrame(scrollTick);
     }
@@ -382,37 +400,50 @@ prog();
     const dt = Math.min(Math.max(now - prevT, 8), 50);
     prevT = now;
 
-    // Постоянная времени ~110 мс: мягко и без вязкости
-    const k = 1 - Math.exp(-dt / 110);
+    // Мягкая инерция: постоянная времени 170 мс
+    const k = 1 - Math.exp(-dt / 170);
     currentY += (targetY - currentY) * k;
 
-    if (Math.abs(targetY - currentY) < 0.3) {
+    if (Math.abs(targetY - currentY) < 0.06) {
       currentY = targetY;
-      window.scrollTo({ top: currentY, behavior: 'instant' });
-      lastSetY = scrollY;
+      window.scrollTo(0, currentY);
+      lastSetY = currentY;
       animating = false;
       return;
     }
 
-    // Передаём float без округления — браузер сам сглаживает
-    window.scrollTo({ top: currentY, behavior: 'instant' });
-    lastSetY = scrollY;
+    window.scrollTo(0, currentY);
+    lastSetY = currentY;
     requestAnimationFrame(scrollTick);
   }
 
+  // Если пользователь дёрнул скроллбар / клавиатуру — синхронизируемся
   window.addEventListener('scroll', () => {
     if (animating) {
-      // Синхронизация только если пользователь реально ушёл (скроллбар/клавиатура)
-      if (Math.abs(scrollY - lastSetY) > 12) {
+      if (Math.abs(window.scrollY - lastSetY) > 30) {
         animating = false;
-        targetY = currentY = scrollY;
-        lastSetY = scrollY;
+        targetY = currentY = window.scrollY;
+        lastSetY = window.scrollY;
       }
     } else {
-      targetY = currentY = scrollY;
-      lastSetY = scrollY;
+      targetY = currentY = window.scrollY;
+      lastSetY = window.scrollY;
     }
   }, { passive: true });
+
+  // Клавиатура и тач отменяют перехват
+  const cancel = () => {
+    if (animating) {
+      animating = false;
+      targetY = currentY = window.scrollY;
+      lastSetY = window.scrollY;
+    }
+  };
+
+  window.addEventListener('keydown', e => {
+    if (['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key)) cancel();
+  });
+  window.addEventListener('touchstart', cancel, { passive: true });
 })();
 </script>
 </body>
