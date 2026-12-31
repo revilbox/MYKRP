@@ -4,15 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Заявка (МУКРП)</title>
-<link rel="icon" href="icon.png">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="shortcut icon" href="../icon.png" type="image/png">
 <style>
 :root{--bg:#000;--sf:#0a0a0a;--sf2:#141414;--bd:#1f1f1f;--bd2:#2e2e2e;--tx:#e8ecf3;--mt:#7d8697;--dm:#4e5666;--ac:#3b82f6;--ach:#2563eb;--er:#ef4444;--ok:#22c55e;--r:6px}
 *{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
 body{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased}
 .topbar{background:var(--sf);border-bottom:1px solid var(--bd)}
-.topbar__in{max-width:860px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:12px}
+.topbar__in{max-width:860px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.topbar__l{display:flex;align-items:center;gap:12px}
 .topbar__n{font-weight:600;font-size:15px;letter-spacing:.2px}
 .topbar__d{color:var(--mt);font-size:13px;padding-left:12px;border-left:1px solid var(--bd)}
+.topbar__a{font-size:13.5px;color:var(--mt);padding:6px 12px;border:1px solid var(--bd);border-radius:var(--r);text-decoration:none;transition:border-color .15s,color .15s}
+.topbar__a:hover{border-color:var(--ac);color:var(--tx)}
 .wrap{will-change:auto}
 .page{max-width:860px;margin:0 auto;padding:36px 24px 56px}
 .head{padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--bd)}
@@ -72,8 +77,11 @@ textarea{resize:vertical;min-height:88px}
 
 <header class="topbar">
   <div class="topbar__in">
-    <span class="topbar__n">МУКРП</span>
-    <span class="topbar__d">Медицинский Университет Кемерово Роле Плей</span>
+    <div class="topbar__l">
+      <span class="topbar__n">МУКРП</span>
+      <span class="topbar__d">Медицинский Университет Кемерово Роле Плей</span>
+    </div>
+    <a class="topbar__a" href="../">На главную</a>
   </div>
 </header>
 
@@ -91,7 +99,7 @@ textarea{resize:vertical;min-height:88px}
     <span class="prog__c" id="pc">0 / 0</span>
   </div>
 
-  <form id="af" action="https://formspree.io/f/myejvgjz" method="POST" novalidate autocomplete="off">
+  <form id="af" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate autocomplete="off">
     <input type="hidden" name="_subject" value="Заявка в администрацию МУКРП">
 
     <section class="sec">
@@ -271,7 +279,7 @@ f.addEventListener('submit',async e=>{
   sb.disabled=true;sb.textContent='Отправка...';
   try{
     const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
-    if(r.ok){f.style.display='none';document.querySelector('.prog').style.display='none';ok.classList.add('on');scrollTo({top:0,behavior:'smooth'})}
+    if(r.ok){f.style.display='none';document.querySelector('.prog').style.display='none';ok.classList.add('on');window.scrollTo({top:0,behavior:'instant'})}
     else{
       let m='Не удалось отправить заявку. Попробуйте позже.';
       try{const d=await r.json();d?.errors&&(m=d.errors.map(x=>x.message).join(' '))}catch(_){}
@@ -283,7 +291,7 @@ f.addEventListener('submit',async e=>{
 });
 
 rb.addEventListener('click',()=>{
-  f.reset();f.style.display='';document.querySelector('.prog').style.display='';ok.classList.remove('on');clr();prog();scrollTo({top:0,behavior:'smooth'});
+  f.reset();f.style.display='';document.querySelector('.prog').style.display='';ok.classList.remove('on');clr();prog();window.scrollTo({top:0,behavior:'instant'});
 });
 
 prog();
@@ -300,7 +308,7 @@ prog();
 
   const fine = matchMedia('(pointer: fine)').matches;
 
-  /* ===== Motion blur (лёгкий, только на быстром скролле) ===== */
+  /* ===== Motion blur ===== */
   let lastY = scrollY;
   let lastT = performance.now();
   let blur = 0;
@@ -313,10 +321,8 @@ prog();
     lastY = scrollY;
 
     const vel = Math.abs(dy) * (16.67 / dt);
-
-    // Размытие включается только при быстром пролистывании
-    const target = vel > 12 ? Math.min((vel - 12) * 0.14, 3) : 0;
-    blur += (target - blur) * 0.3;
+    const target = vel > 14 ? Math.min((vel - 14) * 0.1, 3.5) : 0;
+    blur += (target - blur) * 0.35;
 
     if (blur > 0.15) {
       const b = Math.round(blur * 4) / 4;
@@ -333,57 +339,61 @@ prog();
   }
   requestAnimationFrame(blurTick);
 
-  /* ===== Плавный скролл колесом мыши ===== */
+  /* ===== Быстрый плавный скролл колесом ===== */
   if (!fine) return;
 
   let targetY = scrollY;
   let currentY = scrollY;
   let lastSetY = scrollY;
   let animating = false;
+  let prevT = performance.now();
+
+  function clamp(y) {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    return Math.max(0, Math.min(y, max));
+  }
 
   window.addEventListener('wheel', e => {
     if (e.ctrlKey || e.metaKey) return;
     if (e.target.closest('textarea, select')) return;
-
-    // Тачпады шлют мелкие дельты и часто deltaX — не мешаем нативному скроллу
-    if (Math.abs(e.deltaY) < 40 || e.deltaX !== 0) return;
+    if (Math.abs(e.deltaY) < 30 || e.deltaX !== 0) return;
 
     e.preventDefault();
 
     const d = e.deltaMode === 1 ? e.deltaY * 20 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
-    const max = document.documentElement.scrollHeight - innerHeight;
-    targetY = Math.max(0, Math.min(targetY + d, max));
+    targetY = clamp(targetY + d);
 
     if (!animating) {
       animating = true;
       currentY = scrollY;
+      prevT = performance.now();
       requestAnimationFrame(scrollTick);
     }
   }, { passive: false });
 
   function scrollTick(now) {
-    const dt = Math.min(Math.max(now - lastT, 8), 50);
-    const factor = 1 - Math.exp(-dt / 55); // быстрый, но плавный отклик (~150 мс)
+    const dt = Math.min(Math.max(now - prevT, 8), 40);
+    prevT = now;
 
-    currentY += (targetY - currentY) * factor;
+    const k = 1 - Math.exp(-dt / 24);
+    currentY += (targetY - currentY) * k;
 
-    if (Math.abs(targetY - currentY) < 0.35) {
+    if (Math.abs(targetY - currentY) < 0.5) {
       currentY = targetY;
       const y = Math.round(currentY);
-      window.scrollTo(0, y);
+      window.scrollTo({ top: y, behavior: 'instant' });
       lastSetY = y;
       animating = false;
       return;
     }
 
     const y = Math.round(currentY);
-    window.scrollTo(0, y);
+    window.scrollTo({ top: y, behavior: 'instant' });
     lastSetY = y;
     requestAnimationFrame(scrollTick);
   }
 
   window.addEventListener('scroll', () => {
-    // Если это наш собственный scrollTo — игнорируем
     if (animating) {
       if (Math.abs(scrollY - lastSetY) > 3) {
         animating = false;
