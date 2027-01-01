@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Заявка на администрацию (МУКРП)</title>
+<title>Заявка (МУКРП)</title>
 <link rel="icon" href="../icon.png" type="image/png">
 <link rel="shortcut icon" href="../icon.png" type="image/png">
 <style>
@@ -11,13 +11,30 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:auto}
 body{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased}
-.topbar{background:var(--sf);border-bottom:1px solid var(--bd)}
+.topbar{background:var(--sf);border-bottom:1px solid var(--bd);padding-top:16px}
 .topbar__in{max-width:860px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .topbar__l{display:flex;align-items:center;gap:12px}
 .topbar__n{font-weight:600;font-size:15px;letter-spacing:.2px}
 .topbar__d{color:var(--mt);font-size:13px;padding-left:12px;border-left:1px solid var(--bd)}
-.topbar__a{font-size:13.5px;color:var(--mt);padding:6px 12px;border:1px solid var(--bd);border-radius:var(--r);text-decoration:none;transition:border-color .15s,color .15s}
+.topbar__r{display:flex;align-items:center;gap:10px}
+.topbar__a{font-size:13.5px;color:var(--mt);padding:6px 12px;border:1px solid var(--bd);border-radius:var(--r);text-decoration:none;transition:border-color .15s,color .15s;white-space:nowrap}
 .topbar__a:hover{border-color:var(--ac);color:var(--tx)}
+
+/* Авторизация */
+.auth-slot{display:flex;align-items:center;gap:8px}
+.auth-btn{background:rgba(255,255,255,.05);color:var(--tx);border:1px solid var(--bd2);border-radius:var(--r);font:500 13px inherit;padding:6px 12px;cursor:pointer;transition:.15s;white-space:nowrap}
+.auth-btn:hover{background:var(--sf2);border-color:var(--ac)}
+.auth-user{display:inline-flex;align-items:center;gap:8px;font-size:13px}
+.auth-user img{width:24px;height:24px;border-radius:50%;border:1px solid var(--bd2);display:block}
+.auth-name{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.auth-gate{display:none;background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.35);border-radius:var(--r);padding:14px 16px;margin-bottom:16px;font-size:14px;color:var(--tx);align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.auth-gate.on{display:flex}
+.auth-gate span{color:var(--mt)}
+.auth-gate b{color:var(--tx)}
+.auth-card{background:var(--bg);border:1px solid var(--bd);border-radius:var(--r);padding:10px 14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--mt)}
+.auth-card img{width:28px;height:28px;border-radius:50%;border:1px solid var(--bd2)}
+.auth-card b{color:var(--tx)}
+
 .wrap{will-change:auto}
 .page{max-width:860px;margin:0 auto;padding:36px 24px 56px}
 .head{padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--bd)}
@@ -55,7 +72,7 @@ textarea{resize:vertical;min-height:88px}
 .sub__e.on{display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ac);color:#fff;border:0;border-radius:var(--r);font:500 14.5px inherit;padding:10px 22px;cursor:pointer;transition:background .15s;align-self:flex-start}
 .btn:hover{background:var(--ach)}
-.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .btn2{background:transparent;color:var(--tx);border:1px solid var(--bd2)}
 .btn2:hover{background:var(--sf2);border-color:var(--ac)}
 .ok{display:none;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:32px 24px}
@@ -64,64 +81,25 @@ textarea{resize:vertical;min-height:88px}
 .ok p{color:var(--mt);font-size:14px;margin-bottom:6px}
 .ok .btn{margin-top:18px}
 .foot{border-top:1px solid var(--bd);margin-top:40px}
-.foot__in{max-width:860px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--mt);flex-wrap:wrap}
+.foot__in{max-width:860px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12.5px;color:var(--mt);flex-wrap:wrap}
 .foot a{color:var(--ac);text-decoration:none}
 .foot a:hover{text-decoration:underline}
 @media(max-width:600px){
 .page{padding:24px 14px 40px}.sec{padding:16px 16px 20px}.head h1{font-size:20px}
-.btn{width:100%}.topbar__d{display:none}.foot__in{flex-direction:column;gap:6px}
+.btn{width:100%}.topbar__d{display:none}.foot__in{flex-direction:column;align-items:flex-start;gap:8px}
+.topbar__in{flex-wrap:wrap}.topbar__r{width:100%;justify-content:space-between}
+.auth-name{max-width:90px}
 }
-/* ── Новогодний модуль: стили ── */
-.topbar{padding-top:16px}
-.ny-garland{
-  position:fixed;
-  top:0;
-  left:0;
-  width:100%;
-  height:40px;
-  z-index:70;
-  pointer-events:none;
-  overflow:hidden;
-  transform:translateY(-120%);
-  opacity:0;
-  transition:transform 1.35s cubic-bezier(.22,1.15,.36,1), opacity .7s ease;
-}
+
+/* Новогодний модуль */
+.ny-garland{position:fixed;top:0;left:0;width:100%;height:40px;z-index:70;pointer-events:none;overflow:hidden;transform:translateY(-120%);opacity:0;transition:transform 1.35s cubic-bezier(.22,1.15,.36,1),opacity .7s ease}
 .ny-garland.in{transform:translateY(0);opacity:1}
 .ny-wire{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ny-wire path{fill:none;stroke:#2a3140;stroke-width:1.6;stroke-linecap:round}
 .ny-bulbs{position:absolute;inset:0}
-.ny-bulb{
-  --hue:var(--h,210);
-  position:absolute;
-  width:9px;
-  height:13px;
-  transform:translate(-50%,0);
-  border-radius:5px 5px 6px 6px;
-  background:radial-gradient(circle at 35% 28%,#fff 0%,hsl(var(--hue) 95% 68%) 38%,hsl(var(--hue) 92% 45%) 78%,hsl(var(--hue) 80% 28%) 100%);
-  box-shadow:0 0 7px 2px hsl(var(--hue) 95% 55% / .65),0 0 16px 4px hsl(var(--hue) 95% 55% / .28);
-  transition:background .45s,box-shadow .45s,opacity .35s;
-  animation:nyWave 1.7s ease-in-out infinite alternate;
-  animation-delay:calc(var(--i) * -0.11s);
-  will-change:transform,opacity,filter;
-}
-.ny-bulb::before{
-  content:"";
-  position:absolute;
-  top:-3px;left:50%;
-  transform:translateX(-50%);
-  width:5px;height:4px;
-  background:#161b26;
-  border-radius:1px 1px 2px 2px;
-}
-.ny-bulb::after{
-  content:"";
-  position:absolute;
-  top:3px;left:2px;
-  width:3px;height:4px;
-  border-radius:50%;
-  background:rgba(255,255,255,.75);
-  filter:blur(.5px);
-}
+.ny-bulb{--hue:var(--h,210);position:absolute;width:9px;height:13px;transform:translate(-50%,0);border-radius:5px 5px 6px 6px;background:radial-gradient(circle at 35% 28%,#fff 0%,hsl(var(--hue) 95% 68%) 38%,hsl(var(--hue) 92% 45%) 78%,hsl(var(--hue) 80% 28%) 100%);box-shadow:0 0 7px 2px hsl(var(--hue) 95% 55% / .65),0 0 16px 4px hsl(var(--hue) 95% 55% / .28);transition:background .45s,box-shadow .45s,opacity .35s;animation:nyWave 1.7s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -0.11s);will-change:transform,opacity,filter}
+.ny-bulb::before{content:"";position:absolute;top:-3px;left:50%;transform:translateX(-50%);width:5px;height:4px;background:#161b26;border-radius:1px 1px 2px 2px}
+.ny-bulb::after{content:"";position:absolute;top:3px;left:2px;width:3px;height:4px;border-radius:50%;background:rgba(255,255,255,.75);filter:blur(.5px)}
 @keyframes nyWave{0%{filter:brightness(.78);transform:translate(-50%,0) scale(.96)}100%{filter:brightness(1.22);transform:translate(-50%,0) scale(1.06)}}
 @keyframes nyChase{0%,100%{opacity:.25;filter:brightness(.6)}45%,55%{opacity:1;filter:brightness(1.35)}}
 @keyframes nyTwinkle{0%,100%{opacity:.55;filter:brightness(.85)}50%{opacity:1;filter:brightness(1.3)}}
@@ -135,83 +113,26 @@ textarea{resize:vertical;min-height:88px}
 .ny-garland[data-mode="3"] .ny-bulb{--hue:198;animation:nyBreathe 2.3s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -0.12s)}
 .ny-garland[data-mode="4"] .ny-bulb{--hue:var(--h);animation:nyParty 2.6s linear infinite;animation-delay:calc(var(--i) * -0.08s)}
 .ny-garland[data-mode="5"] .ny-bulb{--hue:43;animation:nyWarm 2.6s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -0.15s)}
-
-.ny-tree-wrap{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  margin-left:14px;
-  vertical-align:middle;
-  --o1:#ef4444;
-  --o2:#facc15;
-  --o3:#38bdf8;
-  --star:#facc15;
-}
-.ny-tree{
-  width:62px;
-  height:82px;
-  flex-shrink:0;
-  overflow:visible;
-  transform-origin:50% 92%;
-  transform:scale(.15) translateY(22px) rotate(-14deg);
-  opacity:0;
-  transition:transform 1s cubic-bezier(.34,1.56,.64,1), opacity .45s ease, filter .3s ease;
-  filter:drop-shadow(0 0 10px rgba(34,197,94,.25));
-}
+.ny-tree-wrap{display:inline-flex;align-items:center;gap:10px;margin-left:14px;vertical-align:middle;--o1:#ef4444;--o2:#facc15;--o3:#38bdf8;--star:#facc15}
+.ny-tree{width:62px;height:82px;flex-shrink:0;overflow:visible;transform-origin:50% 92%;transform:scale(.15) translateY(22px) rotate(-14deg);opacity:0;transition:transform 1s cubic-bezier(.34,1.56,.64,1),opacity .45s ease,filter .3s ease;filter:drop-shadow(0 0 10px rgba(34,197,94,.25))}
 .ny-tree-wrap.in .ny-tree{transform:scale(1) translateY(0) rotate(0);opacity:1}
 .ny-tree-wrap:hover .ny-tree{filter:drop-shadow(0 0 16px rgba(250,204,21,.5))}
-.ny-tree-note{
-  font-size:11.5px;
-  color:var(--mt);
-  line-height:1.35;
-  text-align:left;
-  opacity:0;
-  transform:translateX(8px);
-  transition:opacity .55s .25s, transform .55s .25s;
-}
+.ny-tree-note{font-size:11.5px;color:var(--mt);line-height:1.35;text-align:left;opacity:0;transform:translateX(8px);transition:opacity .55s .25s,transform .55s .25s}
 .ny-tree-wrap.in .ny-tree-note{opacity:1;transform:none}
 .ny-tree-note b{color:#facc15;font-weight:600;display:block}
-.ny-orn{
-  transition:fill .45s ease, filter .45s ease;
-  animation:ornTwinkle 1.9s ease-in-out infinite alternate;
-  animation-delay:calc(var(--i) * -0.22s);
-}
-.ny-orn.o1{fill:var(--o1)}
-.ny-orn.o2{fill:var(--o2)}
-.ny-orn.o3{fill:var(--o3)}
+.ny-orn{transition:fill .45s ease,filter .45s ease;animation:ornTwinkle 1.9s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -0.22s)}
+.ny-orn.o1{fill:var(--o1)}.ny-orn.o2{fill:var(--o2)}.ny-orn.o3{fill:var(--o3)}
 @keyframes ornTwinkle{0%,100%{opacity:.72;filter:brightness(.9)}50%{opacity:1;filter:brightness(1.45) drop-shadow(0 0 4px currentColor)}}
-.ny-star{
-  fill:var(--star);
-  filter:drop-shadow(0 0 6px rgba(250,204,21,.85));
-  animation:starPulse 1.8s ease-in-out infinite alternate;
-  transform-box:fill-box;
-  transform-origin:50% 50%;
-}
+.ny-star{fill:var(--star);filter:drop-shadow(0 0 6px rgba(250,204,21,.85));animation:starPulse 1.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
 @keyframes starPulse{0%{transform:scale(.9);opacity:.85}100%{transform:scale(1.12);opacity:1}}
 .ny-tree-wrap[data-mode="0"]{--o1:#ef4444;--o2:#facc15;--o3:#38bdf8;--star:#facc15}
 .ny-tree-wrap[data-mode="1"]{--o1:#facc15;--o2:#fb923c;--o3:#ef4444;--star:#fde047}
 .ny-tree-wrap[data-mode="2"]{--o1:#38bdf8;--o2:#e0f2fe;--o3:#60a5fa;--star:#bae6fd}
 .ny-tree-wrap[data-mode="3"]{--o1:#f472b6;--o2:#a78bfa;--o3:#facc15;--star:#f472b6}
 .ny-tree-wrap[data-mode="4"]{--o1:#22c55e;--o2:#facc15;--o3:#ef4444;--star:#fef08a}
-
-#nySnow{
-  position:fixed;
-  inset:0;
-  width:100%;
-  height:100%;
-  z-index:45;
-  pointer-events:none;
-}
-@media(max-width:600px){
-  .topbar{padding-top:12px}
-  .ny-tree-wrap{width:100%;justify-content:flex-end;margin:6px 0 0 0}
-  .ny-tree{width:48px;height:64px}
-  .ny-tree-note{text-align:right}
-}
-@media(prefers-reduced-motion:reduce){
-  #nySnow,.ny-garland{display:none}
-  .ny-tree,.ny-tree-note{transform:none;opacity:1;transition:none}
-}
+#nySnow{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none}
+@media(max-width:600px){.topbar{padding-top:12px}.ny-tree-wrap{width:100%;justify-content:flex-end;margin:6px 0 0 0}.ny-tree{width:48px;height:64px}.ny-tree-note{text-align:right}}
+@media(prefers-reduced-motion:reduce){#nySnow,.ny-garland{display:none}.ny-tree,.ny-tree-note{transform:none;opacity:1;transition:none}}
 </style>
 </head>
 <body>
@@ -222,7 +143,10 @@ textarea{resize:vertical;min-height:88px}
       <span class="topbar__n">МУКРП</span>
       <span class="topbar__d">Медицинский Университет Кемерово Роле Плей</span>
     </div>
-    <a class="topbar__a" href="../">На главную</a>
+    <div class="topbar__r">
+      <div class="auth-slot" id="authSlot"></div>
+      <a class="topbar__a" href="../">На главную</a>
+    </div>
   </div>
 </header>
 
@@ -234,6 +158,11 @@ textarea{resize:vertical;min-height:88px}
     <p>Заполните анкету для рассмотрения вашей кандидатуры на должность в проекте МУКРП. Поля со звёздочкой обязательны.</p>
   </div>
 
+  <div class="auth-gate" id="authGate">
+    <span>Для отправки заявки необходимо <b>войти через Discord</b>. Аккаунт сохранится после перезагрузки и будет прикреплён к заявке.</span>
+    <button type="button" class="btn" data-auth="login">Войти через Discord</button>
+  </div>
+
   <div class="prog">
     <span>Заполнено</span>
     <div class="prog__b"><div class="prog__f" id="pf"></div></div>
@@ -241,7 +170,13 @@ textarea{resize:vertical;min-height:88px}
   </div>
 
   <form id="af" action="https://formspree.io/f/myejvgjz" method="POST" novalidate autocomplete="off">
-    <input type="hidden" name="_subject" value="Заявка на администрацию (МУКРП)">
+    <input type="hidden" name="_subject" value="Заявка в администрацию МУКРП">
+    <input type="hidden" name="Discord (авторизация)" id="discordUserField" value="">
+
+    <div class="auth-card" id="authCard" style="display:none">
+      <img id="authCardAva" src="" alt="">
+      <span>Заявка от аккаунта Discord: <b id="authCardName"></b></span>
+    </div>
 
     <section class="sec">
       <div class="sec__h"><span class="sec__n">1</span><h2 class="sec__t">Основная информация</h2></div>
@@ -342,7 +277,7 @@ textarea{resize:vertical;min-height:88px}
 
     <div class="sub">
       <div class="sub__e" id="se"></div>
-      <button type="submit" class="btn" id="sb">Отправить заявку</button>
+      <button type="submit" class="btn" id="sb" disabled>Войдите через Discord, чтобы отправить</button>
     </div>
   </form>
 
@@ -359,7 +294,7 @@ textarea{resize:vertical;min-height:88px}
     <span>МУКРП — Медицинский Университет Кемерово Роле Плей</span>
     <span>
       Тех. поддержка: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=revilbox@gmail.com" target="_blank" rel="noopener">revilbox@gmail.com</a>
-      · МУКРП: <a href="https://discord.gg/Rusa5XP7hK" target="_blank" rel="noopener">Discord</a>
+      · МУКРП: <a href="https://discord.gg/tNvCwEWRT2" target="_blank" rel="noopener">Discord</a>
       · © sanddex, 2026
     </span>
   </div>
@@ -370,6 +305,38 @@ textarea{resize:vertical;min-height:88px}
 <script>
 (()=>{
 const f=document.getElementById('af'),ok=document.getElementById('ok'),se=document.getElementById('se'),sb=document.getElementById('sb'),rb=document.getElementById('rb'),pf=document.getElementById('pf'),pc=document.getElementById('pc');
+const gate=document.getElementById('authGate');
+const authCard=document.getElementById('authCard'),authCardAva=document.getElementById('authCardAva'),authCardName=document.getElementById('authCardName');
+const discordUserField=document.getElementById('discordUserField');
+
+let currentUser=null;
+
+function syncAuthUI(user){
+  currentUser=user||null;
+  if(user){
+    gate.classList.remove('on');
+    authCard.style.display='flex';
+    authCardName.textContent = user.display + ' (' + user.username + ')';
+    authCardAva.src = user.avatar
+      ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=64`
+      : `https://cdn.discordapp.com/embed/avatars/${Number(BigInt(user.id)>>22n)%6n}.png`;
+    discordUserField.value = `${user.display} (@${user.username}, ID: ${user.id})`;
+    if(f.style.display!=='none'){
+      sb.disabled=false;
+      sb.textContent='Отправить заявку';
+    }
+  }else{
+    gate.classList.add('on');
+    authCard.style.display='none';
+    discordUserField.value='';
+    sb.disabled=true;
+    sb.textContent='Войдите через Discord, чтобы отправить';
+  }
+}
+
+document.addEventListener('mukrp:auth', e=>syncAuthUI(e.detail));
+if(window.MukrpAuth) syncAuthUI(window.MukrpAuth.getUser());
+
 const req=[...f.querySelectorAll('[required]')];
 const groups=[];const seen=new Set();
 req.forEach(el=>el.type==='radio'?(seen.has(el.name)||(seen.add(el.name),groups.push(['r',el.name]))):groups.push(['f',el]));
@@ -422,11 +389,16 @@ f.addEventListener('change',e=>{
 
 f.addEventListener('submit',async e=>{
   e.preventDefault();clr();
+  if(!currentUser){
+    gate.classList.add('on');
+    gate.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
   if(!check()){const x=f.querySelector('.f__e.on');x&&x.scrollIntoView({behavior:'smooth',block:'center'});return}
   sb.disabled=true;sb.textContent='Отправка...';
   try{
     const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
-    if(r.ok){f.style.display='none';document.querySelector('.prog').style.display='none';ok.classList.add('on');window.scrollTo({top:0,behavior:'instant'})}
+    if(r.ok){f.style.display='none';document.querySelector('.prog').style.display='none';gate.classList.remove('on');ok.classList.add('on');window.scrollTo({top:0,behavior:'instant'})}
     else{
       let m='Не удалось отправить заявку. Попробуйте позже.';
       try{const d=await r.json();d?.errors&&(m=d.errors.map(x=>x.message).join(' '))}catch(_){}
@@ -434,14 +406,229 @@ f.addEventListener('submit',async e=>{
     }
   }catch(_){
     se.textContent='Ошибка соединения. Проверьте интернет и попробуйте снова.';se.classList.add('on');se.scrollIntoView({behavior:'smooth',block:'center'});
-  }finally{sb.disabled=false;sb.textContent='Отправить заявку'}
+  }finally{
+    if(currentUser){sb.disabled=false;sb.textContent='Отправить заявку'}
+  }
 });
 
 rb.addEventListener('click',()=>{
-  f.reset();f.style.display='';document.querySelector('.prog').style.display='';ok.classList.remove('on');clr();prog();window.scrollTo({top:0,behavior:'instant'});
+  f.reset();f.style.display='';document.querySelector('.prog').style.display='';ok.classList.remove('on');clr();prog();syncAuthUI(currentUser);window.scrollTo({top:0,behavior:'instant'});
 });
 
 prog();
+})();
+</script>
+
+<script>
+/* ===== Авторизация Discord OAuth2 (PKCE) ===== */
+(()=>{
+  const CLIENT_ID = '1588505696268189789';
+  const STORAGE_KEY = 'mukrp_discord_auth';
+  const PENDING_KEY = 'mukrp_discord_pending';
+  const API = 'https://discord.com/api';
+
+  const basePath = location.pathname
+    .replace(/\/(bid|sms)(\/.*)?$/i, '/')
+    .replace(/\/index\.html$/i, '/')
+    .replace(/\/{2,}/g, '/');
+  const REDIRECT_URI = location.origin + basePath;
+  const REDIRECT_URI_ENC = encodeURIComponent(REDIRECT_URI);
+
+  const store = {
+    get(){ try { return JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch { return null; } },
+    set(d){ localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); },
+    clear(){ localStorage.removeItem(STORAGE_KEY); }
+  };
+
+  function b64url(buf){
+    return btoa(String.fromCharCode(...new Uint8Array(buf)))
+      .replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+
+  async function pkce(){
+    const verifier = b64url(crypto.getRandomValues(new Uint8Array(32)));
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
+    return { verifier, challenge: b64url(digest) };
+  }
+
+  async function exchange(code, verifier){
+    const body = new URLSearchParams({
+      client_id: CLIENT_ID,
+      grant_type: 'authorization_code',
+      code,
+      redirect_uri: REDIRECT_URI,
+      code_verifier: verifier
+    });
+    const r = await fetch(`${API}/oauth2/token`, {
+      method:'POST',
+      headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body
+    });
+    if(!r.ok) throw new Error('token exchange failed');
+    return r.json();
+  }
+
+  async function refresh(rt){
+    const body = new URLSearchParams({
+      client_id: CLIENT_ID,
+      grant_type: 'refresh_token',
+      refresh_token: rt
+    });
+    const r = await fetch(`${API}/oauth2/token`, {
+      method:'POST',
+      headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body
+    });
+    if(!r.ok) throw new Error('refresh failed');
+    return r.json();
+  }
+
+  async function fetchUser(at){
+    const r = await fetch(`${API}/users/@me`, {
+      headers:{ Authorization: `Bearer ${at}` }
+    });
+    if(!r.ok) throw new Error('user fetch failed');
+    return r.json();
+  }
+
+  function packUser(u){
+    return {
+      id: u.id,
+      username: u.username,
+      global_name: u.global_name || '',
+      avatar: u.avatar || '',
+      display: u.global_name || u.username
+    };
+  }
+
+  async function handleCallback(){
+    const p = new URLSearchParams(location.search);
+    const code = p.get('code');
+    if(!code) return false;
+
+    let pending = null;
+    try { pending = JSON.parse(localStorage.getItem(PENDING_KEY)); } catch {}
+    if(!pending || !pending.verifier){
+      history.replaceState({}, '', location.pathname);
+      return false;
+    }
+
+    try{
+      const t = await exchange(code, pending.verifier);
+      const u = await fetchUser(t.access_token);
+      store.set({
+        access_token: t.access_token,
+        refresh_token: t.refresh_token || '',
+        expires_at: Date.now() + (t.expires_in || 604800) * 1000,
+        user: packUser(u)
+      });
+      localStorage.removeItem(PENDING_KEY);
+      const back = pending.returnTo;
+      history.replaceState({}, '', location.pathname);
+      if(back && back !== location.pathname + location.search){
+        location.replace(back);
+        return true;
+      }
+      return true;
+    }catch(err){
+      console.warn('Discord auth error:', err);
+      localStorage.removeItem(PENDING_KEY);
+      history.replaceState({}, '', location.pathname);
+      return false;
+    }
+  }
+
+  async function ensureSession(){
+    const s = store.get();
+    if(!s || !s.access_token) return null;
+
+    if(s.expires_at && Date.now() < s.expires_at - 60000){
+      return s;
+    }
+    if(s.refresh_token){
+      try{
+        const t = await refresh(s.refresh_token);
+        const u = await fetchUser(t.access_token);
+        const upd = {
+          access_token: t.access_token,
+          refresh_token: t.refresh_token || s.refresh_token,
+          expires_at: Date.now() + (t.expires_in || 604800) * 1000,
+          user: packUser(u)
+        };
+        store.set(upd);
+        return upd;
+      }catch{
+        store.clear();
+        return null;
+      }
+    }
+    store.clear();
+    return null;
+  }
+
+  function avatarUrl(u){
+    if(!u) return '';
+    if(u.avatar) return `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=64`;
+    const def = (Number((BigInt(u.id) >> 22n) % 6n));
+    return `https://cdn.discordapp.com/embed/avatars/${def}.png`;
+  }
+
+  function render(session){
+    const user = session ? session.user : null;
+    document.querySelectorAll('.auth-slot').forEach(el=>{
+      if(user){
+        el.innerHTML = `
+          <span class="auth-user">
+            <img src="${avatarUrl(user)}" alt="">
+            <span class="auth-name">${user.display}</span>
+          </span>
+          <button type="button" class="auth-btn" data-auth="logout">Выйти</button>
+        `;
+      }else{
+        el.innerHTML = `<button type="button" class="auth-btn" data-auth="login">Войти через Discord</button>`;
+      }
+    });
+    document.dispatchEvent(new CustomEvent('mukrp:auth', { detail: user }));
+  }
+
+  async function login(){
+    const { verifier, challenge } = await pkce();
+    const state = Math.random().toString(36).slice(2) + Date.now().toString(36);
+    localStorage.setItem(PENDING_KEY, JSON.stringify({
+      verifier, state, returnTo: location.pathname + location.search
+    }));
+
+    const url = new URL('https://discord.com/oauth2/authorize');
+    url.searchParams.set('client_id', CLIENT_ID);
+    url.searchParams.set('redirect_uri', REDIRECT_URI);
+    url.searchParams.set('response_type', 'code');
+    url.searchParams.set('scope', 'identify');
+    url.searchParams.set('code_challenge', challenge);
+    url.searchParams.set('code_challenge_method', 'S256');
+    url.searchParams.set('state', state);
+    location.href = url.toString();
+  }
+
+  document.addEventListener('click', e=>{
+    const btn = e.target.closest('[data-auth]');
+    if(!btn) return;
+    if(btn.dataset.auth === 'login') login();
+    if(btn.dataset.auth === 'logout'){ store.clear(); render(null); }
+  });
+
+  window.MukrpAuth = {
+    login,
+    logout(){ store.clear(); render(null); },
+    getUser(){ const s = store.get(); return s ? s.user : null; },
+    async init(){
+      await handleCallback();
+      const s = await ensureSession();
+      render(s);
+      return s ? s.user : null;
+    }
+  };
+
+  window.addEventListener('DOMContentLoaded', ()=>MukrpAuth.init());
 })();
 </script>
 
@@ -584,11 +771,11 @@ prog();
   window.addEventListener('touchstart', cancel, { passive: true });
 })();
 </script>
+
 <script>
 (()=>{
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ===== ГИРЛЯНДА ===== */
   let garland = document.querySelector('.ny-garland');
   if(!garland && !reduce){
     garland = document.createElement('div');
@@ -659,7 +846,6 @@ prog();
     }
   }
 
-  /* ===== ЁЛКА В ПОДВАЛЕ ===== */
   const footIn = document.querySelector('.foot__in');
   let treeWrap = document.querySelector('.ny-tree-wrap');
   if(footIn && !treeWrap){
@@ -667,7 +853,7 @@ prog();
     treeWrap.className = 'ny-tree-wrap';
     treeWrap.dataset.mode = '0';
     treeWrap.innerHTML = `
-      <span class="ny-tree-note"><b>С Новым 2027 годом!</b>МУКРП поздравляет</span>
+      <span class="ny-tree-note"><b>С Новым 2026 годом!</b>МУКРП поздравляет</span>
       <svg class="ny-tree" viewBox="0 0 96 128" xmlns="http://www.w3.org/2000/svg" aria-label="Новогодняя ёлка">
         <defs>
           <radialGradient id="nyAmbient" cx="50%" cy="45%" r="55%">
@@ -726,9 +912,7 @@ prog();
           <polygon class="ny-star" filter="url(#nyTreeStar)" points="48,4 51.2,13 61,13 53,18.8 56,28 48,22.5 40,28 43,18.8 35,13 44.8,13"/>
         </g>
       </svg>`;
-    const lastSpan = footIn.lastElementChild;
-    if(lastSpan) lastSpan.appendChild(treeWrap);
-    else footIn.appendChild(treeWrap);
+    footIn.appendChild(treeWrap);
   }
 
   if(treeWrap){
@@ -756,7 +940,6 @@ prog();
     }
   }
 
-  /* ===== СНЕГ ===== */
   if(reduce || document.getElementById('nySnow')) return;
 
   const cv = document.createElement('canvas');
