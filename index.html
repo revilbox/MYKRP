@@ -48,10 +48,9 @@ a{color:inherit;text-decoration:none}
   padding:14px 24px;
   display:flex;
   align-items:center;
-  justify-content:space-between;
   gap:16px;
 }
-.brand{display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
 .brand__name{font-weight:700;font-size:16px;letter-spacing:.4px}
 .brand__sub{color:var(--mt);font-size:12.5px;padding-left:12px;border-left:1px solid var(--bd)}
 .nav{display:flex;align-items:center;gap:6px}
@@ -61,11 +60,17 @@ a{color:inherit;text-decoration:none}
   padding:7px 12px;
   border-radius:6px;
   transition:color .15s,background .15s;
+  white-space:nowrap;
 }
 .nav a:hover{color:var(--tx);background:var(--sf2)}
 
 /* ── Авторизация Discord ── */
-.auth-slot{display:flex;align-items:center;gap:8px}
+.auth-slot{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-left:auto;
+}
 .auth-btn{
   background:rgba(255,255,255,.05);
   color:var(--tx);
@@ -78,20 +83,67 @@ a{color:inherit;text-decoration:none}
   white-space:nowrap;
 }
 .auth-btn:hover{background:var(--sf2);border-color:var(--ac)}
-.auth-user{
+.auth-user-wrap{position:relative;display:inline-block}
+.auth-user-btn{
   display:inline-flex;
   align-items:center;
   gap:8px;
-  font-size:13px;
+  font:500 13px inherit;
   color:var(--tx);
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--bd2);
+  border-radius:6px;
+  padding:4px 10px 4px 5px;
+  cursor:pointer;
+  transition:border-color .15s,background .15s;
+  white-space:nowrap;
 }
-.auth-user img{
+.auth-user-btn:hover{background:var(--sf2);border-color:var(--ac)}
+.auth-user-btn img{
   width:24px;height:24px;
   border-radius:50%;
   border:1px solid var(--bd2);
   display:block;
+  object-fit:cover;
 }
 .auth-name{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.auth-caret{color:var(--mt);transition:transform .18s ease;flex-shrink:0;display:block}
+.auth-user-wrap.open .auth-caret{transform:rotate(180deg)}
+.auth-menu{
+  position:absolute;
+  top:calc(100% + 8px);
+  right:0;
+  min-width:160px;
+  background:var(--sf);
+  border:1px solid var(--bd2);
+  border-radius:var(--r);
+  padding:6px;
+  box-shadow:0 16px 40px -12px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.02) inset;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(-6px);
+  transition:opacity .15s ease, transform .15s ease, visibility .15s;
+  z-index:5;
+}
+.auth-user-wrap.open .auth-menu{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+.auth-menu-item{
+  display:block;
+  width:100%;
+  text-align:left;
+  background:transparent;
+  color:var(--tx);
+  border:0;
+  padding:8px 10px;
+  border-radius:5px;
+  font:500 13px inherit;
+  cursor:pointer;
+  transition:background .15s,color .15s;
+}
+.auth-menu-item:hover{background:var(--sf2);color:#f87171}
 
 /* ── Обёртка для motion blur ── */
 .wrap{will-change:auto}
@@ -515,6 +567,7 @@ a{color:inherit;text-decoration:none}
     </a>
     <nav class="nav">
       <a href="#about">О проекте</a>
+      <a href="https://revilbox.github.io/MYKRP/rules" target="_blank" rel="noopener">Правила проекта</a>
       <a href="#creators">Контент-мейкеры</a>
       <a href="#staff">Сотрудники</a>
       <a href="https://discord.gg/tNvCwEWRT2" target="_blank" rel="noopener">Discord</a>
@@ -866,7 +919,7 @@ a{color:inherit;text-decoration:none}
 <script>
 /* ===== Авторизация Discord OAuth2 (PKCE) ===== */
 (()=>{
-  const CLIENT_ID = '1588505696268189789';
+  const CLIENT_ID = 'ВАШ_CLIENT_ID';
   const STORAGE_KEY = 'mukrp_discord_auth';
   const PENDING_KEY = 'mukrp_discord_pending';
   const API = 'https://discord.com/api';
@@ -1017,16 +1070,29 @@ a{color:inherit;text-decoration:none}
     return `https://cdn.discordapp.com/embed/avatars/${def}.png`;
   }
 
+  function closeAllMenus(){
+    document.querySelectorAll('.auth-user-wrap.open').forEach(w=>{
+      w.classList.remove('open');
+      const t = w.querySelector('.auth-user-btn');
+      if(t) t.setAttribute('aria-expanded','false');
+    });
+  }
+
   function render(session){
     const user = session ? session.user : null;
     document.querySelectorAll('.auth-slot').forEach(el=>{
       if(user){
         el.innerHTML = `
-          <span class="auth-user">
-            <img src="${avatarUrl(user)}" alt="">
-            <span class="auth-name">${user.display}</span>
-          </span>
-          <button type="button" class="auth-btn" data-auth="logout">Выйти</button>
+          <div class="auth-user-wrap">
+            <button type="button" class="auth-user-btn" aria-haspopup="true" aria-expanded="false">
+              <img src="${avatarUrl(user)}" alt="">
+              <span class="auth-name">${user.display}</span>
+              <svg class="auth-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="auth-menu" role="menu">
+              <button type="button" class="auth-menu-item" data-auth="logout" role="menuitem">Выйти</button>
+            </div>
+          </div>
         `;
       }else{
         el.innerHTML = `<button type="button" class="auth-btn" data-auth="login">Войти через Discord</button>`;
@@ -1054,10 +1120,43 @@ a{color:inherit;text-decoration:none}
   }
 
   document.addEventListener('click', e=>{
-    const btn = e.target.closest('[data-auth]');
-    if(!btn) return;
-    if(btn.dataset.auth === 'login') login();
-    if(btn.dataset.auth === 'logout'){ store.clear(); render(null); }
+    /* 1. Кнопки действий (login / logout) */
+    const actionBtn = e.target.closest('[data-auth]');
+    if(actionBtn){
+      const act = actionBtn.dataset.auth;
+      if(act === 'login'){ login(); return; }
+      if(act === 'logout'){
+        closeAllMenus();
+        store.clear();
+        render(null);
+        return;
+      }
+    }
+
+    /* 2. Клик по аватару/нику — открыть/закрыть меню */
+    const trigger = e.target.closest('.auth-user-btn');
+    if(trigger){
+      const wrap = trigger.closest('.auth-user-wrap');
+      if(wrap){
+        const willOpen = !wrap.classList.contains('open');
+        closeAllMenus();
+        if(willOpen){
+          wrap.classList.add('open');
+          trigger.setAttribute('aria-expanded','true');
+        }
+      }
+      return;
+    }
+
+    /* 3. Клик вне меню — закрыть */
+    if(!e.target.closest('.auth-menu')){
+      closeAllMenus();
+    }
+  });
+
+  /* Закрытие по Esc */
+  document.addEventListener('keydown', e=>{
+    if(e.key === 'Escape') closeAllMenus();
   });
 
   window.MukrpAuth = {
@@ -1159,7 +1258,7 @@ a{color:inherit;text-decoration:none}
     treeWrap.className = 'ny-tree-wrap';
     treeWrap.dataset.mode = '0';
     treeWrap.innerHTML = `
-      <span class="ny-tree-note"><b>С Новым 2027 годом!</b>МУКРП поздравляет</span>
+      <span class="ny-tree-note"><b>С Новым 2026 годом!</b>МУКРП поздравляет</span>
       <svg class="ny-tree" viewBox="0 0 96 128" xmlns="http://www.w3.org/2000/svg" aria-label="Новогодняя ёлка">
         <defs>
           <radialGradient id="nyAmbient" cx="50%" cy="45%" r="55%">
