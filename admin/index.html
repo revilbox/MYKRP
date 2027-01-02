@@ -3,36 +3,71 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Админ-панель · МУКРП</title>
+<title>Админ-панель (МУКРП)</title>
 <link rel="icon" href="../icon.png" type="image/png">
 <style>
   *{box-sizing:border-box}
   body{margin:0;background:#000;color:#e8ecf3;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-  .wrap{max-width:960px;margin:0 auto;padding:24px}
+  .wrap{max-width:980px;margin:0 auto;padding:24px}
   h1{font-size:22px;margin:0 0 18px;letter-spacing:-.3px}
   h2{font-size:12px;margin:32px 0 12px;color:#848d9e;font-weight:700;text-transform:uppercase;letter-spacing:.7px}
   .status{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#848d9e;margin-bottom:18px}
   .status .dot{width:8px;height:8px;border-radius:50%;background:#f87171}
   .status.on .dot{background:#22c55e}
+
   .users{display:grid;gap:8px}
-  .user{display:flex;align-items:center;gap:10px;background:#0a0a0a;border:1px solid #1e1e1e;border-radius:8px;padding:10px 14px}
-  .user img{width:30px;height:30px;border-radius:50%;border:1px solid #2d2d2d}
-  .user .nick{flex:1;font-weight:500}
-  .user .tag{font-size:11px;color:#848d9e}
-  .user button{background:transparent;color:#3b82f6;border:1px solid #2d2d2d;border-radius:6px;padding:5px 12px;cursor:pointer;font:500 13px inherit}
+  .user{
+    display:flex;align-items:center;gap:12px;
+    background:#0a0a0a;border:1px solid #1e1e1e;border-radius:8px;
+    padding:10px 14px;
+  }
+  .user img{width:34px;height:34px;border-radius:50%;border:1px solid #2d2d2d;flex-shrink:0;object-fit:cover}
+  .user .who{flex:1;min-width:0}
+  .user .nick{font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .user .nick .crown{font-size:13px;line-height:1;filter:drop-shadow(0 0 4px rgba(251,191,36,.8))}
+  .user .page{font-size:12px;color:#848d9e;margin-top:2px}
+  .user .page b{color:#b4bccb;font-weight:500}
+  .user button{
+    background:transparent;color:#3b82f6;
+    border:1px solid #2d2d2d;border-radius:6px;
+    padding:5px 12px;cursor:pointer;font:500 13px inherit;
+    white-space:nowrap;
+  }
   .user button:hover{border-color:#3b82f6;background:rgba(59,130,246,.1)}
+
+  /* Анимированный градиент для ников администрации */
+  @keyframes adminShine{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+  .admin-name{
+    background:linear-gradient(90deg,#fbbf24,#f472b6,#a78bfa,#38bdf8,#fbbf24);
+    background-size:300% 100%;
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;
+    animation:adminShine 4s linear infinite;
+    font-weight:700;
+  }
+
   .composer{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
   .composer select,.composer input{
     background:#0a0a0a;border:1px solid #2d2d2d;color:#e8ecf3;border-radius:6px;
     padding:10px 12px;font:14px inherit;outline:none;
   }
-  .composer select{min-width:200px}
-  .composer input{flex:1;min-width:200px}
+  .composer select{min-width:260px}
+  .composer input{flex:1;min-width:220px}
   .composer select:focus,.composer input:focus{border-color:#3b82f6}
-  .composer button{background:#3b82f6;color:#fff;border:0;border-radius:6px;padding:10px 22px;cursor:pointer;font:600 14px inherit}
+  .composer button{
+    background:#3b82f6;color:#fff;border:0;border-radius:6px;
+    padding:10px 22px;cursor:pointer;font:600 14px inherit;
+  }
   .composer button:hover{background:#2563eb}
-  .log{margin-top:16px;background:#0a0a0a;border:1px solid #1e1e1e;border-radius:8px;padding:14px;max-height:320px;overflow:auto;font-size:13px;color:#b4bccb;white-space:pre-wrap;font-family:ui-monospace,monospace}
+
+  .log{
+    margin-top:16px;background:#0a0a0a;border:1px solid #1e1e1e;
+    border-radius:8px;padding:14px;max-height:340px;overflow:auto;
+    font-size:13px;color:#b4bccb;white-space:pre-wrap;
+    font-family:ui-monospace,monospace;
+  }
   .log .t{color:#4e5666}
+  .log .admin-name{font-weight:700}
   .denied{text-align:center;padding:80px 24px}
   .denied h1{color:#f87171}
 </style>
@@ -71,60 +106,115 @@
     try { const s = JSON.parse(localStorage.getItem(STORAGE_KEY)); return s && s.access_token ? s.access_token : null; }
     catch { return null; }
   }
-  function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-  function log(msg){
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function log(html){
     if ($log.dataset.init !== '1') { $log.textContent = ''; $log.dataset.init = '1'; }
     const line = document.createElement('div');
     const ts = new Date().toLocaleTimeString('ru-RU');
-    line.innerHTML = `<span class="t">[${ts}]</span> ${esc(msg)}`;
+    line.innerHTML = `<span class="t">[${ts}]</span> ${html}`;
     $log.appendChild(line);
     $log.scrollTop = $log.scrollHeight;
   }
   function deny(msg){
     $app.innerHTML = `<div class="denied"><h1>Доступ запрещён</h1><p style="color:#848d9e">${esc(msg)}</p></div>`;
   }
+
+  function userBadge(u){
+    const crown = u.is_admin ? '<span class="crown">👑</span>' : '';
+    const cls = u.is_admin ? 'admin-name' : '';
+    return `${crown}<span class="${cls}">${esc(u.display)}</span>`;
+  }
+
   function renderUsers(list){
     $count.textContent = list.length;
     $users.innerHTML = '';
     $target.innerHTML = '<option value="all">Всем онлайн</option>';
-    if (!list.length) { $users.innerHTML = '<div style="color:#4e5666;font-size:13px">Пока никто не в сети</div>'; return; }
+
+    if (!list.length) {
+      $users.innerHTML = '<div style="color:#4e5666;font-size:13px">Пока никто не в сети</div>';
+      return;
+    }
+
+    // сортировка: админы сверху
+    list = list.slice().sort((a, b) => (b.user.is_admin - a.user.is_admin));
+
     list.forEach(item => {
       const u = item.user;
       const row = document.createElement('div');
       row.className = 'user';
-      row.innerHTML = `<img src="${u.avatar_url}" alt=""><span class="nick">${esc(u.display)}</span><span class="tag">${esc(u.username)}</span><button data-sid="${item.sid}">Написать</button>`;
-      row.querySelector('button').addEventListener('click', () => { $target.value = item.sid; $text.focus(); });
+      row.innerHTML = `
+        <img src="${esc(u.avatar_url)}" alt="">
+        <div class="who">
+          <div class="nick">${userBadge(u)}</div>
+          <div class="page">Страница: <b>${esc(item.page || 'Сайт')}</b></div>
+        </div>
+        <button data-sid="${esc(item.sid)}">Написать</button>
+      `;
+      row.querySelector('button').addEventListener('click', () => {
+        $target.value = item.sid;
+        $text.focus();
+      });
       $users.appendChild(row);
+
       const opt = document.createElement('option');
       opt.value = item.sid;
-      opt.textContent = u.display;
+      opt.textContent = `${u.display} (${item.page || 'Сайт'})`;
       $target.appendChild(opt);
     });
   }
 
   const token = getToken();
-  if (!token) { deny('Войдите через Discord на любой странице МУКРП, затем обновите эту страницу.'); return; }
+  if (!token) {
+    deny('Войдите через Discord на любой странице МУКРП, затем обновите эту страницу.');
+    return;
+  }
 
   let ws, pingTimer;
   function connect(){
-    const url = BACKEND.replace(/^http/, 'ws').replace(/\/$/, '') + '/ws?token=' + encodeURIComponent(token);
+    const page = encodeURIComponent('Админ-панель');
+    const url = BACKEND.replace(/^http/, 'ws').replace(/\/$/, '')
+      + '/ws?token=' + encodeURIComponent(token)
+      + '&page=' + page;
+
     ws = new WebSocket(url);
+
     ws.onopen = () => {
       $status.classList.add('on');
       $statusText.textContent = 'Подключено';
-      pingTimer = setInterval(() => { if (ws.readyState === 1) ws.send(JSON.stringify({ type: 'ping' })); }, 25000);
+      pingTimer = setInterval(() => {
+        if (ws.readyState === 1) ws.send(JSON.stringify({ type: 'ping' }));
+      }, 25000);
     };
+
     ws.onmessage = (e) => {
       let m; try { m = JSON.parse(e.data); } catch { return; }
-      if (m.type === 'error') { deny('Ошибка авторизации: ' + (m.message || 'unauthorized')); return; }
+
+      if (m.type === 'error') {
+        deny('Ошибка авторизации: ' + (m.message || 'unauthorized'));
+        return;
+      }
       if (m.type === 'hello') {
-        if (!m.user.is_admin) { deny('Этот аккаунт не является администратором.'); ws.close(); return; }
-        log('Вы вошли как ' + m.user.display);
+        if (!m.user.is_admin) {
+          deny('Этот аккаунт не является администратором.');
+          ws.close();
+          return;
+        }
+        log(`Вы вошли как ${userBadge(m.user)}`);
       }
       if (m.type === 'online') renderUsers(m.users);
-      if (m.type === 'presence') log((m.event === 'join' ? '→ вошёл: ' : '← вышел: ') + m.user.display);
-      if (m.type === 'message' && m.from !== 'admin') log((m.from.display || m.from.username) + ': ' + m.text);
+      if (m.type === 'presence') {
+        const pg = m.page ? ` <span class="t">(${esc(m.page)})</span>` : '';
+        log(`${m.event === 'join' ? '→ вошёл: ' : '← вышел: '}${userBadge(m.user)}${pg}`);
+      }
+      if (m.type === 'message') {
+        // сюда приходят только сообщения от пользователей (админ→всем не возвращается)
+        const pg = m.page ? ` <span class="t">(${esc(m.page)})</span>` : '';
+        log(`${userBadge(m.from)}${pg}: ${esc(m.text)}`);
+      }
     };
+
     ws.onclose = () => {
       clearInterval(pingTimer);
       $status.classList.remove('on');
@@ -141,7 +231,7 @@
     const destLabel = $target.value === 'all'
       ? 'всем онлайн'
       : ($target.options[$target.selectedIndex]?.textContent || $target.value);
-    log('Вы → ' + destLabel + ': ' + text);
+    log(`Вы → ${esc(destLabel)}: ${esc(text)}`);
     $text.value = '';
     $text.focus();
   });
