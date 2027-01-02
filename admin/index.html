@@ -40,14 +40,7 @@
   #mukrp-maintenance{position:fixed;inset:0;background:rgba(0,0,0,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:2147483648;display:flex;align-items:center;justify-content:center;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#e8ecf3;padding:24px}
   .mukrp-maint-box{text-align:center;max-width:440px;padding:36px 32px;background:#0a0a0a;border:1px solid #2d2d2d;border-radius:12px;box-shadow:0 24px 60px -20px rgba(0,0,0,.9)}
   .mukrp-maint-icon{font-size:52px;margin-bottom:14px;line-height:1}
-  .mukrp-maint-box h2{
-    margin:0 0 10px;
-    font-size:22px;
-    font-weight:700;
-    color:#e8ecf3;
-    text-transform:none;
-    letter-spacing:-.3px;
-  }
+  .mukrp-maint-box h2{margin:0 0 10px;font-size:22px;font-weight:700;color:#e8ecf3;text-transform:none;letter-spacing:-.3px}
   .mukrp-maint-box p{margin:0;color:#848d9e;font-size:14px}
 </style>
 </head>
@@ -70,12 +63,13 @@
   <div class="log" id="log"><span class="t">— журнал пуст —</span></div>
 </div>
 
+<script src="../auth.js"></script>
 <script src="../motion.js"></script>
 <script src="../ny.js"></script>
 
 <script>
 (function(){
-  const BACKEND = 'https://твой-проект.up.railway.app';
+  const BACKEND = 'https://mykrp-backand-production.up.railway.app';
   const STORAGE_KEY = 'mukrp_discord_auth';
   const $ = id => document.getElementById(id);
   const $app = $('app'), $status = $('status'), $statusText = $('statusText');
@@ -117,12 +111,7 @@
     if (maintOverlay) return;
     maintOverlay = document.createElement('div');
     maintOverlay.id = 'mukrp-maintenance';
-    maintOverlay.innerHTML = `
-      <div class="mukrp-maint-box">
-        <div class="mukrp-maint-icon">⛔</div>
-        <h2>Сайт на техобслуживании</h2>
-        <p>Мы скоро вернёмся. Страница восстановится автоматически.</p>
-      </div>`;
+    maintOverlay.innerHTML = `<div class="mukrp-maint-box"><div class="mukrp-maint-icon">⛔</div><h2>Сайт на техобслуживании</h2><p>Мы скоро вернёмся. Страница восстановится автоматически.</p></div>`;
     document.body.appendChild(maintOverlay);
     document.documentElement.style.overflow = 'hidden';
   }
@@ -181,36 +170,23 @@
   let ws, pingTimer;
   async function connect(){
     const st = await fetchStatus();
-    if (st && st.maintenance) {
-      showMaintenance();
-      scheduleMaintenancePoll();
-      return;
-    }
+    if (st && st.maintenance) { showMaintenance(); scheduleMaintenancePoll(); return; }
     hideMaintenance();
 
     const page = encodeURIComponent('Админ-панель');
-    const url = BACKEND.replace(/^http/, 'ws').replace(/\/$/, '')
-      + '/ws?token=' + encodeURIComponent(token)
-      + '&page=' + page;
-
+    const url = BACKEND.replace(/^http/, 'ws').replace(/\/$/, '') + '/ws?token=' + encodeURIComponent(token) + '&page=' + page;
     ws = new WebSocket(url);
 
     ws.onopen = () => {
       $status.classList.add('on');
       $statusText.textContent = 'Подключено';
-      pingTimer = setInterval(() => {
-        if (ws.readyState === 1) ws.send(JSON.stringify({ type: 'ping' }));
-      }, 25000);
+      pingTimer = setInterval(() => { if (ws.readyState === 1) ws.send(JSON.stringify({ type: 'ping' })); }, 25000);
     };
 
     ws.onmessage = (e) => {
       let m; try { m = JSON.parse(e.data); } catch { return; }
       if (m.type === 'error') {
-        if (m.message === 'maintenance') {
-          showMaintenance();
-          scheduleMaintenancePoll();
-          return;
-        }
+        if (m.message === 'maintenance') { showMaintenance(); scheduleMaintenancePoll(); return; }
         deny('Ошибка авторизации: ' + (m.message || 'unauthorized'));
         return;
       }
@@ -234,11 +210,7 @@
       $status.classList.remove('on');
       $statusText.textContent = 'Переподключение…';
       const s = await fetchStatus();
-      if (s && s.maintenance) {
-        showMaintenance();
-        scheduleMaintenancePoll();
-        return;
-      }
+      if (s && s.maintenance) { showMaintenance(); scheduleMaintenancePoll(); return; }
       setTimeout(connect, 5000);
     };
     ws.onerror = () => { try { ws.close(); } catch {} };
@@ -247,34 +219,21 @@
   const COOLDOWN_MS = 1500;
   const RATE_WINDOW_MS = 15000;
   const RATE_MAX = 6;
-  let lastSendAt = 0;
-  let sendHistory = [];
-  let cooldownTimer = null;
+  let lastSendAt = 0, sendHistory = [], cooldownTimer = null;
 
   function updateSendState(){
     const now = Date.now();
     const left = COOLDOWN_MS - (now - lastSendAt);
-    if (left > 0) {
-      $send.disabled = true;
-      $send.textContent = `Ждите ${Math.ceil(left/1000)}с`;
-    } else {
-      $send.disabled = false;
-      $send.textContent = 'Отправить';
-    }
+    if (left > 0) { $send.disabled = true; $send.textContent = `Ждите ${Math.ceil(left/1000)}с`; }
+    else { $send.disabled = false; $send.textContent = 'Отправить'; }
   }
   function startCooldownUI(){
     if (cooldownTimer) return;
     updateSendState();
     cooldownTimer = setInterval(() => {
       const now = Date.now();
-      if (now - lastSendAt >= COOLDOWN_MS) {
-        clearInterval(cooldownTimer);
-        cooldownTimer = null;
-        $send.disabled = false;
-        $send.textContent = 'Отправить';
-      } else {
-        updateSendState();
-      }
+      if (now - lastSendAt >= COOLDOWN_MS) { clearInterval(cooldownTimer); cooldownTimer = null; $send.disabled = false; $send.textContent = 'Отправить'; }
+      else updateSendState();
     }, 200);
   }
 
@@ -282,34 +241,17 @@
     const now = Date.now();
     const text = $text.value.trim();
     if (!text || !ws || ws.readyState !== 1) return;
-
-    if (now - lastSendAt < COOLDOWN_MS) {
-      log(`⏳ Подождите ${Math.ceil((COOLDOWN_MS - (now - lastSendAt))/1000)}с перед следующим сообщением`);
-      return;
-    }
+    if (now - lastSendAt < COOLDOWN_MS) { log(`⏳ Подождите ${Math.ceil((COOLDOWN_MS - (now - lastSendAt))/1000)}с перед следующим сообщением`); return; }
     sendHistory = sendHistory.filter(t => now - t < RATE_WINDOW_MS);
-    if (sendHistory.length >= RATE_MAX) {
-      const left = Math.ceil((RATE_WINDOW_MS - (now - sendHistory[0])) / 1000);
-      log(`⏳ Слишком много сообщений подряд. Подождите ${left}с`);
-      return;
-    }
-
+    if (sendHistory.length >= RATE_MAX) { const left = Math.ceil((RATE_WINDOW_MS - (now - sendHistory[0])) / 1000); log(`⏳ Слишком много сообщений подряд. Подождите ${left}с`); return; }
     ws.send(JSON.stringify({ type: 'message', to: $target.value, text }));
-    lastSendAt = now;
-    sendHistory.push(now);
-    startCooldownUI();
-
-    const destLabel = $target.value === 'all'
-      ? 'всем онлайн'
-      : ($target.options[$target.selectedIndex]?.textContent || $target.value);
+    lastSendAt = now; sendHistory.push(now); startCooldownUI();
+    const destLabel = $target.value === 'all' ? 'всем онлайн' : ($target.options[$target.selectedIndex]?.textContent || $target.value);
     log(`Вы → ${esc(destLabel)}: ${esc(text)}`);
-    $text.value = '';
-    $text.focus();
+    $text.value = ''; $text.focus();
   });
 
-  $text.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $send.click(); }
-  });
+  $text.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $send.click(); } });
 
   connect();
 })();
