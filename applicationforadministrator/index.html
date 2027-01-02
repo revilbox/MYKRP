@@ -3,857 +3,175 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Заявка на администрацию (МУКРП)</title>
+<title>Заявка в администрацию · МУКРП</title>
 <link rel="icon" href="../icon.png" type="image/png">
 <link rel="shortcut icon" href="../icon.png" type="image/png">
 <style>
-:root{--bg:#000;--sf:#0a0a0a;--sf2:#141414;--bd:#1f1f1f;--bd2:#2e2e2e;--tx:#e8ecf3;--mt:#7d8697;--dm:#4e5666;--ac:#3b82f6;--ach:#2563eb;--er:#ef4444;--ok:#22c55e;--r:6px}
+:root{--bg:#000;--sf:#0a0a0a;--sf2:#121212;--bd:#1e1e1e;--bd2:#2d2d2d;--tx:#e8ecf3;--mt:#848d9e;--dm:#4e5666;--ac:#3b82f6;--ach:#2563eb;--r:8px}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:auto}
-body{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased}
-.topbar{background:var(--sf);border-bottom:1px solid var(--bd);padding-top:16px}
-.topbar__in{max-width:860px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.topbar__l{display:flex;align-items:center;gap:12px}
-.topbar__n{font-weight:600;font-size:15px;letter-spacing:.2px}
-.topbar__d{color:var(--mt);font-size:13px;padding-left:12px;border-left:1px solid var(--bd)}
-.topbar__r{display:flex;align-items:center;gap:10px}
-.topbar__a{font-size:13.5px;color:var(--mt);padding:6px 12px;border:1px solid var(--bd);border-radius:var(--r);text-decoration:none;transition:border-color .15s,color .15s;white-space:nowrap}
-.topbar__a:hover{border-color:var(--ac);color:var(--tx)}
-
-/* Авторизация */
-.auth-slot{display:flex;align-items:center;gap:8px}
-.auth-btn{background:rgba(255,255,255,.05);color:var(--tx);border:1px solid var(--bd2);border-radius:var(--r);font:500 13px inherit;padding:6px 12px;cursor:pointer;transition:.15s;white-space:nowrap}
+body{font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.topbar{position:sticky;top:0;z-index:50;padding-top:18px;background:rgba(0,0,0,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+.topbar__in{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand__name{font-weight:700;font-size:16px;letter-spacing:.4px}
+.brand__sub{color:var(--mt);font-size:12.5px;padding-left:12px;border-left:1px solid var(--bd)}
+.nav{display:flex;align-items:center;gap:6px}
+.nav a{font-size:13.5px;color:var(--mt);padding:7px 12px;border-radius:6px;transition:color .15s,background .15s;white-space:nowrap}
+.nav a:hover{color:var(--tx);background:var(--sf2)}
+.auth-slot{display:flex;align-items:center;gap:8px;margin-left:auto}
+.auth-btn{background:rgba(255,255,255,.05);color:var(--tx);border:1px solid var(--bd2);border-radius:6px;font:500 13px inherit;padding:7px 12px;cursor:pointer;transition:border-color .15s,background .15s;white-space:nowrap}
 .auth-btn:hover{background:var(--sf2);border-color:var(--ac)}
-.auth-user{display:inline-flex;align-items:center;gap:8px;font-size:13px}
-.auth-user img{width:24px;height:24px;border-radius:50%;border:1px solid var(--bd2);display:block}
-.auth-name{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.auth-gate{display:none;background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.35);border-radius:var(--r);padding:14px 16px;margin-bottom:16px;font-size:14px;color:var(--tx);align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.auth-gate.on{display:flex}
-.auth-gate span{color:var(--mt)}
-.auth-gate b{color:var(--tx)}
-.auth-card{background:var(--bg);border:1px solid var(--bd);border-radius:var(--r);padding:10px 14px;margin-bottom:18px;display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--mt)}
-.auth-card img{width:28px;height:28px;border-radius:50%;border:1px solid var(--bd2)}
-.auth-card b{color:var(--tx)}
-
+.auth-user-wrap{position:relative;display:inline-block}
+.auth-user-btn{display:inline-flex;align-items:center;gap:8px;font:500 13px inherit;color:var(--tx);background:rgba(255,255,255,.05);border:1px solid var(--bd2);border-radius:6px;padding:4px 10px 4px 5px;cursor:pointer;transition:border-color .15s,background .15s;white-space:nowrap}
+.auth-user-btn:hover{background:var(--sf2);border-color:var(--ac)}
+.auth-user-btn img{width:24px;height:24px;border-radius:50%;border:1px solid var(--bd2);display:block;object-fit:cover}
+.auth-name{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.auth-caret{color:var(--mt);transition:transform .18s ease;flex-shrink:0;display:block}
+.auth-user-wrap.open .auth-caret{transform:rotate(180deg)}
+.auth-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:160px;background:var(--sf);border:1px solid var(--bd2);border-radius:var(--r);padding:6px;box-shadow:0 16px 40px -12px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.02) inset;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .15s ease, transform .15s ease, visibility .15s;z-index:5}
+.auth-user-wrap.open .auth-menu{opacity:1;visibility:visible;transform:translateY(0)}
+.auth-menu-item{display:block;width:100%;text-align:left;background:transparent;color:var(--tx);border:0;padding:8px 10px;border-radius:5px;font:500 13px inherit;cursor:pointer;transition:background .15s,color .15s}
+.auth-menu-item:hover{background:var(--sf2);color:#f87171}
 .wrap{will-change:auto}
-.page{max-width:860px;margin:0 auto;padding:36px 24px 56px}
-.head{padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--bd)}
-.head h1{font-size:24px;font-weight:600;letter-spacing:-.2px;margin-bottom:6px}
-.head p{color:var(--mt);font-size:14px}
-.prog{display:flex;align-items:center;gap:14px;margin-bottom:20px;font-size:13px;color:var(--mt)}
-.prog__b{flex:1;height:4px;background:var(--sf2);border-radius:2px;overflow:hidden}
-.prog__f{height:100%;width:0;background:var(--ac);transition:width .25s}
-.prog__c{font-variant-numeric:tabular-nums;min-width:52px;text-align:right;color:var(--tx)}
-.sec{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:20px 24px 24px;margin-bottom:14px}
-.sec__h{display:flex;align-items:baseline;gap:10px;padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--bd)}
-.sec__n{font-size:13px;font-weight:600;color:var(--ac);font-variant-numeric:tabular-nums}
-.sec__t{font-size:15px;font-weight:600;letter-spacing:.2px}
-.f{margin-bottom:18px}
-.f:last-child{margin-bottom:0}
-.f__l{display:block;font-size:14px;font-weight:500;margin-bottom:7px}
-.f__n{color:var(--dm);font-weight:400;margin-right:5px;font-variant-numeric:tabular-nums;font-size:13px}
-.req{color:var(--er);margin-left:3px;font-weight:600}
-.f__h{font-size:12.5px;color:var(--mt);margin-top:6px}
-.f__e{display:none;color:var(--er);font-size:13px;margin-top:6px}
-.f__e.on{display:block}
-input[type=text],input[type=number],textarea{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:var(--r);color:var(--tx);font:14.5px/1.55 inherit;padding:9px 12px;outline:0;transition:border-color .15s}
-input:hover,textarea:hover{border-color:var(--bd2)}
-input:focus,textarea:focus{border-color:var(--ac)}
-input::placeholder,textarea::placeholder{color:var(--dm)}
-textarea{resize:vertical;min-height:88px}
-.bad{border-color:var(--er)!important}
-.rl{display:flex;flex-direction:column;gap:8px}
-.r{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--bg);border:1px solid var(--bd);border-radius:var(--r);cursor:pointer;font-size:14.5px;user-select:none;transition:border-color .15s}
-.r:hover{border-color:var(--bd2)}
-.r:has(input:checked){border-color:var(--ac);background:var(--sf2)}
-.r input{width:16px;height:16px;accent-color:var(--ac);cursor:pointer;flex-shrink:0}
-.sub{margin-top:20px;display:flex;flex-direction:column;gap:12px}
-.sub__e{display:none;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.4);border-radius:var(--r);padding:11px 14px;font-size:13.5px;color:var(--er)}
-.sub__e.on{display:block}
-.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ac);color:#fff;border:0;border-radius:var(--r);font:500 14.5px inherit;padding:10px 22px;cursor:pointer;transition:background .15s;align-self:flex-start}
-.btn:hover{background:var(--ach)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.btn2{background:transparent;color:var(--tx);border:1px solid var(--bd2)}
-.btn2:hover{background:var(--sf2);border-color:var(--ac)}
-.ok{display:none;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:32px 24px}
-.ok.on{display:block}
-.ok__t{font-size:18px;font-weight:600;margin-bottom:10px;padding-left:14px;border-left:3px solid var(--ok)}
-.ok p{color:var(--mt);font-size:14px;margin-bottom:6px}
-.ok .btn{margin-top:18px}
-.foot{border-top:1px solid var(--bd);margin-top:40px}
-.foot__in{max-width:860px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12.5px;color:var(--mt);flex-wrap:wrap}
-.foot a{color:var(--ac);text-decoration:none}
+.container{max-width:720px;margin:0 auto;padding:0 24px}
+.block{padding:64px 0}
+.sec__h{display:flex;align-items:baseline;gap:12px;margin-bottom:28px}
+.sec__n{font-size:13px;font-weight:700;color:var(--ac);font-variant-numeric:tabular-nums}
+.sec__t{font-size:clamp(20px,3vw,28px);font-weight:700;letter-spacing:-.3px}
+form{display:flex;flex-direction:column;gap:14px}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mt)}
+input,textarea,select{background:#0a0a0a;border:1px solid #2d2d2d;color:var(--tx);border-radius:6px;padding:10px 12px;font:14px inherit;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--ac)}
+textarea{min-height:100px;resize:vertical}
+button[type="submit"]{background:var(--ac);color:#fff;border:0;border-radius:6px;padding:12px 22px;font:600 14px inherit;cursor:pointer;transition:background .15s}
+button[type="submit"]:hover{background:var(--ach)}
+button[type="submit"]:disabled{opacity:.5;cursor:not-allowed}
+.foot{border-top:1px solid var(--bd);background:var(--sf);margin-top:64px}
+.foot__in{max-width:1100px;margin:0 auto;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:12.5px;color:var(--mt);flex-wrap:wrap}
+.foot a{color:var(--ac)}
 .foot a:hover{text-decoration:underline}
-@media(max-width:600px){
-.page{padding:24px 14px 40px}.sec{padding:16px 16px 20px}.head h1{font-size:20px}
-.btn{width:100%}.topbar__d{display:none}.foot__in{flex-direction:column;align-items:flex-start;gap:8px}
-.topbar__in{flex-wrap:wrap}.topbar__r{width:100%;justify-content:space-between}
-.auth-name{max-width:90px}
-}
-
-/* Новогодний модуль */
-.ny-garland{position:fixed;top:0;left:0;width:100%;height:40px;z-index:70;pointer-events:none;overflow:hidden;transform:translateY(-120%);opacity:0;transition:transform 1.35s cubic-bezier(.22,1.15,.36,1),opacity .7s ease}
-.ny-garland.in{transform:translateY(0);opacity:1}
-.ny-wire{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ny-wire path{fill:none;stroke:#2a3140;stroke-width:1.6;stroke-linecap:round}
-.ny-bulbs{position:absolute;inset:0}
-.ny-bulb{--hue:var(--h,210);position:absolute;width:9px;height:13px;transform:translate(-50%,0);border-radius:5px 5px 6px 6px;background:radial-gradient(circle at 35% 28%,#fff 0%,hsl(var(--hue) 95% 68%) 38%,hsl(var(--hue) 92% 45%) 78%,hsl(var(--hue) 80% 28%) 100%);box-shadow:0 0 7px 2px hsl(var(--hue) 95% 55% / .65),0 0 16px 4px hsl(var(--hue) 95% 55% / .28);transition:background .45s,box-shadow .45s,opacity .35s;animation:nyWave 1.7s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -0.11s);will-change:transform,opacity,filter}
-.ny-bulb::before{content:"";position:absolute;top:-3px;left:50%;transform:translateX(-50%);width:5px;height:4px;background:#161b26;border-radius:1px 1px 2px 2px}
-.ny-bulb::after{content:"";position:absolute;top:3px;left:2px;width:3px;height:4px;border-radius:50%;background:rgba(255,255,255,.75);filter:blur(.5px)}
-@keyframes nyWave{0%{filter:brightness(.78);transform:translate(-50%,0) scale(.96)}100%{filter:brightness(1.22);transform:translate(-50%,0) scale(1.06)}}
-@keyframes nyChase{0%,100%{opacity:.25;filter:brightness(.6)}45%,55%{opacity:1;filter:brightness(1.35)}}
-@keyframes nyTwinkle{0%,100%{opacity:.55;filter:brightness(.85)}50%{opacity:1;filter:brightness(1.3)}}
-@keyframes nyBreathe{0%,100%{opacity:.65;filter:brightness(.9)}50%{opacity:1;filter:brightness(1.28)}}
-@keyframes nyParty{0%{filter:hue-rotate(0deg) brightness(1.2)}100%{filter:hue-rotate(360deg) brightness(1.2)}}
-@keyframes nyWarm{0%,100%{filter:brightness(.88) saturate(1.1)}50%{filter:brightness(1.25) saturate(1.35)}}
-.ny-garland[data-mode="0"] .ny-bulb{--hue:var(--h);animation:nyWave 1.7s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -0.11s)}
-.ny-garland[data-mode="1"] .ny-bulb{--hue:var(--h);animation:nyChase 1.05s linear infinite;animation-delay:calc(var(--i) * -0.09s)}
-.ny-garland[data-mode="2"] .ny-bulb:nth-child(2n){--hue:0;animation:nyTwinkle 2s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -0.14s)}
-.ny-garland[data-mode="2"] .ny-bulb:nth-child(2n+1){--hue:48;animation:nyTwinkle 2s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -0.17s)}
-.ny-garland[data-mode="3"] .ny-bulb{--hue:198;animation:nyBreathe 2.3s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -0.12s)}
-.ny-garland[data-mode="4"] .ny-bulb{--hue:var(--h);animation:nyParty 2.6s linear infinite;animation-delay:calc(var(--i) * -0.08s)}
-.ny-garland[data-mode="5"] .ny-bulb{--hue:43;animation:nyWarm 2.6s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -0.15s)}
-.ny-tree-wrap{display:inline-flex;align-items:center;gap:10px;margin-left:14px;vertical-align:middle;--o1:#ef4444;--o2:#facc15;--o3:#38bdf8;--star:#facc15}
-.ny-tree{width:62px;height:82px;flex-shrink:0;overflow:visible;transform-origin:50% 92%;transform:scale(.15) translateY(22px) rotate(-14deg);opacity:0;transition:transform 1s cubic-bezier(.34,1.56,.64,1),opacity .45s ease,filter .3s ease;filter:drop-shadow(0 0 10px rgba(34,197,94,.25))}
-.ny-tree-wrap.in .ny-tree{transform:scale(1) translateY(0) rotate(0);opacity:1}
-.ny-tree-wrap:hover .ny-tree{filter:drop-shadow(0 0 16px rgba(250,204,21,.5))}
-.ny-tree-note{font-size:11.5px;color:var(--mt);line-height:1.35;text-align:left;opacity:0;transform:translateX(8px);transition:opacity .55s .25s,transform .55s .25s}
-.ny-tree-wrap.in .ny-tree-note{opacity:1;transform:none}
-.ny-tree-note b{color:#facc15;font-weight:600;display:block}
-.ny-orn{transition:fill .45s ease,filter .45s ease;animation:ornTwinkle 1.9s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -0.22s)}
-.ny-orn.o1{fill:var(--o1)}.ny-orn.o2{fill:var(--o2)}.ny-orn.o3{fill:var(--o3)}
-@keyframes ornTwinkle{0%,100%{opacity:.72;filter:brightness(.9)}50%{opacity:1;filter:brightness(1.45) drop-shadow(0 0 4px currentColor)}}
-.ny-star{fill:var(--star);filter:drop-shadow(0 0 6px rgba(250,204,21,.85));animation:starPulse 1.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
-@keyframes starPulse{0%{transform:scale(.9);opacity:.85}100%{transform:scale(1.12);opacity:1}}
-.ny-tree-wrap[data-mode="0"]{--o1:#ef4444;--o2:#facc15;--o3:#38bdf8;--star:#facc15}
-.ny-tree-wrap[data-mode="1"]{--o1:#facc15;--o2:#fb923c;--o3:#ef4444;--star:#fde047}
-.ny-tree-wrap[data-mode="2"]{--o1:#38bdf8;--o2:#e0f2fe;--o3:#60a5fa;--star:#bae6fd}
-.ny-tree-wrap[data-mode="3"]{--o1:#f472b6;--o2:#a78bfa;--o3:#facc15;--star:#f472b6}
-.ny-tree-wrap[data-mode="4"]{--o1:#22c55e;--o2:#facc15;--o3:#ef4444;--star:#fef08a}
-#nySnow{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none}
-@media(max-width:600px){.topbar{padding-top:12px}.ny-tree-wrap{width:100%;justify-content:flex-end;margin:6px 0 0 0}.ny-tree{width:48px;height:64px}.ny-tree-note{text-align:right}}
-@media(prefers-reduced-motion:reduce){#nySnow,.ny-garland{display:none}.ny-tree,.ny-tree-note{transform:none;opacity:1;transition:none}}
+@media(max-width:820px){.nav{display:none}}
+@media(max-width:600px){.container{padding:0 14px}.block{padding:44px 0}.brand__sub{display:none}.auth-name{max-width:90px}}
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar__in">
-    <div class="topbar__l">
-      <span class="topbar__n">МУКРП</span>
-      <span class="topbar__d">Медицинский Университет Кемерово Роле Плей</span>
-    </div>
-    <div class="topbar__r">
-      <div class="auth-slot" id="authSlot"></div>
-      <a class="topbar__a" href="../">На главную</a>
-    </div>
+    <a class="brand" href="../">
+      <span class="brand__name">МУКРП</span>
+      <span class="brand__sub">Медицинский Университет Кемерово Роле Плей</span>
+    </a>
+    <nav class="nav">
+      <a href="../#about">О проекте</a>
+      <a href="../rules/">Правила проекта</a>
+      <a href="../#creators">Контент-мейкеры</a>
+      <a href="../#staff">Сотрудники</a>
+      <a href="https://discord.gg/tNvCwEWRT2">Discord</a>
+    </nav>
+    <div class="auth-slot" id="authSlot"></div>
   </div>
 </header>
 
 <div class="wrap">
+  <section class="block">
+    <div class="container">
+      <div class="sec__h"><span class="sec__n">02</span><h2 class="sec__t">Заявка в администрацию</h2></div>
 
-<main class="page">
-  <div class="head">
-    <h1>Заявка на должность в администрации</h1>
-    <p>Заполните анкету для рассмотрения вашей кандидатуры на должность в проекте МУКРП. Поля со звёздочкой обязательны.</p>
-  </div>
-
-  <div class="auth-gate" id="authGate">
-    <span>Для отправки заявки необходимо <b>войти через Discord</b>. Аккаунт сохранится после перезагрузки и будет прикреплён к заявке.</span>
-    <button type="button" class="btn" data-auth="login">Войти через Discord</button>
-  </div>
-
-  <div class="prog">
-    <span>Заполнено</span>
-    <div class="prog__b"><div class="prog__f" id="pf"></div></div>
-    <span class="prog__c" id="pc">0 / 0</span>
-  </div>
-
-  <form id="af" action="https://formspree.io/f/myejvgjz" method="POST" novalidate autocomplete="off">
-    <input type="hidden" name="_subject" value="Заявка в администрацию МУКРП">
-    <input type="hidden" name="Discord (авторизация)" id="discordUserField" value="">
-
-    <div class="auth-card" id="authCard" style="display:none">
-      <img id="authCardAva" src="" alt="">
-      <span>Заявка от аккаунта Discord: <b id="authCardName"></b></span>
+      <form id="appForm">
+        <label>ФИО
+          <input name="fullname" required placeholder="Иванов Иван Иванович">
+        </label>
+        <label>Возраст
+          <input name="age" type="number" min="14" max="99" required placeholder="18">
+        </label>
+        <label>Discord (заполняется автоматически)
+          <input name="discord_nick" readonly placeholder="Войдите через Discord">
+        </label>
+        <input type="hidden" name="discord_id">
+        <input type="hidden" name="discord_username">
+        <label>Опыт администрирования
+          <textarea name="experience" placeholder="Опишите ваш опыт..."></textarea>
+        </label>
+        <label>Почему хотите стать администратором?
+          <textarea name="motivation" placeholder="Ваша мотивация..."></textarea>
+        </label>
+        <button type="submit">Отправить анкету</button>
+        <div id="discordSubmitNote" style="margin-top:12px;font-size:13px;line-height:1.5;color:#848d9e;background:#0a0a0a;border:1px solid #1e1e1e;border-left:3px solid #3b82f6;border-radius:8px;padding:12px 14px;"></div>
+      </form>
     </div>
-
-    <section class="sec">
-      <div class="sec__h"><span class="sec__n">1</span><h2 class="sec__t">Основная информация</h2></div>
-      <div class="f"><label class="f__l" for="realName"><span class="f__n">1.</span>Ваше настоящее имя<span class="req">*</span></label><input type="text" id="realName" name="1. Настоящее имя" placeholder="Например: Иван Иванов" required><div class="f__e" data-for="1. Настоящее имя">Укажите ваше имя.</div></div>
-      <div class="f"><label class="f__l" for="nickname"><span class="f__n">2.</span>Ваш игровой никнейм<span class="req">*</span></label><input type="text" id="nickname" name="2. Игровой никнейм" placeholder="Например: Ivan_Kemerovo" required><div class="f__e" data-for="2. Игровой никнейм">Укажите ваш игровой никнейм.</div></div>
-      <div class="f"><label class="f__l" for="age"><span class="f__n">3.</span>Ваш возраст<span class="req">*</span></label><input type="number" id="age" name="3. Возраст" placeholder="Например: 17" min="10" max="99" required><div class="f__e" data-for="3. Возраст">Укажите корректный возраст (от 10 до 99).</div></div>
-      <div class="f"><label class="f__l" for="timezone"><span class="f__n">4.</span>Ваш часовой пояс<span class="req">*</span></label><input type="text" id="timezone" name="4. Часовой пояс" placeholder="Например: МСК (UTC+3)" required><div class="f__e" data-for="4. Часовой пояс">Укажите ваш часовой пояс.</div></div>
-      <div class="f"><label class="f__l" for="discordId"><span class="f__n">5.</span>Ваш Discord ID<span class="req">*</span></label><input type="text" id="discordId" name="5. Discord ID" placeholder="Например: username#0000 или числовой ID" required><div class="f__e" data-for="5. Discord ID">Укажите ваш Discord ID.</div></div>
-      <div class="f"><label class="f__l" for="hoursPerDay"><span class="f__n">6.</span>Сколько времени в день вы готовы уделять проекту?<span class="req">*</span></label><input type="text" id="hoursPerDay" name="6. Часов в день на проект" placeholder="Например: 3–4 часа" required><div class="f__e" data-for="6. Часов в день на проект">Укажите, сколько времени вы готовы уделять.</div></div>
-    </section>
-
-    <section class="sec">
-      <div class="sec__h"><span class="sec__n">2</span><h2 class="sec__t">Выбор должности</h2></div>
-      <div class="f">
-        <div class="f__l"><span class="f__n">7.</span>На какую должность вы подаёте заявление?<span class="req">*</span></div>
-        <div class="rl">
-          <label class="r"><input type="radio" name="7. Желаемая должность" value="Администратор" required><span>Администратор</span></label>
-          <label class="r"><input type="radio" name="7. Желаемая должность" value="Модератор"><span>Модератор</span></label>
-          <label class="r"><input type="radio" name="7. Желаемая должность" value="Преподаватель"><span>Преподаватель</span></label>
-          <label class="r"><input type="radio" name="7. Желаемая должность" value="Контент-мейкер"><span>Контент-мейкер</span></label>
-          <label class="r"><input type="radio" name="7. Желаемая должность" value="Сотрудник МЧС"><span>Сотрудник МЧС</span></label>
-          <label class="r"><input type="radio" name="7. Желаемая должность" value="Заседатель"><span>Заседатель</span></label>
-          <label class="r"><input type="radio" name="7. Желаемая должность" value="Оглашатель"><span>Оглашатель</span></label>
-          <label class="r"><input type="radio" name="7. Желаемая должность" value="Обзвонщик"><span>Обзвонщик</span></label>
-          <label class="r"><input type="radio" name="7. Желаемая должность" value="Любая доступная должность"><span>Любая доступная должность</span></label>
-        </div>
-        <div class="f__e" data-for="7. Желаемая должность">Выберите одну из должностей.</div>
-      </div>
-      <div class="f"><label class="f__l" for="motivation"><span class="f__n">8.</span>Почему вы хотите попасть в администрацию МУКРП?<span class="req">*</span></label><textarea id="motivation" name="8. Почему хотите в администрацию" placeholder="Расскажите о своей мотивации" required></textarea><div class="f__e" data-for="8. Почему хотите в администрацию">Опишите, почему вы хотите в администрацию.</div></div>
-      <div class="f"><label class="f__l" for="experience"><span class="f__n">9.</span>Есть ли у вас опыт работы в администрации других RP-проектов?<span class="req">*</span></label><textarea id="experience" name="9. Опыт в администрации других RP-проектов" placeholder="Если да — опишите; если нет — напишите «Нет»" required></textarea><div class="f__e" data-for="9. Опыт в администрации других RP-проектов">Ответьте на вопрос об опыте.</div></div>
-      <div class="f"><label class="f__l" for="experienceDetails"><span class="f__n">10.</span>Если есть, укажите проект и занимаемую должность</label><textarea id="experienceDetails" name="10. Проект и должность (опыт)" placeholder="Название проекта, должность, срок работы"></textarea><div class="f__h">Если опыта нет — оставьте поле пустым.</div></div>
-    </section>
-
-    <section class="sec">
-      <div class="sec__h"><span class="sec__n">3</span><h2 class="sec__t">Знания и навыки</h2></div>
-      <div class="f"><label class="f__l" for="whatIsRp"><span class="f__n">11.</span>Что такое RolePlay?<span class="req">*</span></label><textarea id="whatIsRp" name="11. Что такое RolePlay" placeholder="Дайте определение" required></textarea><div class="f__e" data-for="11. Что такое RolePlay">Напишите определение RolePlay.</div></div>
-      <div class="f"><label class="f__l" for="abbreviations"><span class="f__n">12.</span>Что означают MG, DM, RK и SK?<span class="req">*</span></label><textarea id="abbreviations" name="12. Расшифровка MG, DM, RK, SK" placeholder="Расшифруйте каждое сокращение" required></textarea><div class="f__e" data-for="12. Расшифровка MG, DM, RK, SK">Расшифруйте все четыре сокращения.</div></div>
-      <div class="f"><label class="f__l" for="innocentPlayer"><span class="f__n">13.</span>Как вы поступите, если игрок нарушает правила, но утверждает, что невиновен?<span class="req">*</span></label><textarea id="innocentPlayer" name="13. Ситуация: игрок нарушает и отрицает вину" placeholder="Опишите ваши действия" required></textarea><div class="f__e" data-for="13. Ситуация: игрок нарушает и отрицает вину">Опишите ваши действия.</div></div>
-      <div class="f"><label class="f__l" for="conflict"><span class="f__n">14.</span>Как будете действовать при конфликте двух игроков?<span class="req">*</span></label><textarea id="conflict" name="14. Ситуация: конфликт двух игроков" placeholder="Опишите порядок действий" required></textarea><div class="f__e" data-for="14. Ситуация: конфликт двух игроков">Опишите, как вы разрешите конфликт.</div></div>
-      <div class="f"><label class="f__l" for="friendViolation"><span class="f__n">15.</span>Что будете делать, если ваш друг нарушит правила проекта?<span class="req">*</span></label><textarea id="friendViolation" name="15. Ситуация: друг нарушил правила" placeholder="Ваши действия" required></textarea><div class="f__e" data-for="15. Ситуация: друг нарушил правила">Ответьте на вопрос.</div></div>
-      <div class="f"><label class="f__l" for="adminComplaint"><span class="f__n">16.</span>Как поступите, если получите жалобу на другого администратора?<span class="req">*</span></label><textarea id="adminComplaint" name="16. Ситуация: жалоба на администратора" placeholder="Опишите порядок действий" required></textarea><div class="f__e" data-for="16. Ситуация: жалоба на администратора">Опишите ваши действия.</div></div>
-    </section>
-
-    <section class="sec">
-      <div class="sec__h"><span class="sec__n">4</span><h2 class="sec__t">Ситуационные вопросы</h2></div>
-      <div class="f"><label class="f__l" for="voiceInsult"><span class="f__n">17.</span>Игрок оскорбляет других участников в голосовом чате. Ваши действия?<span class="req">*</span></label><textarea id="voiceInsult" name="17. Ситуация: оскорбления в голосовом чате" placeholder="Опишите ваши действия" required></textarea><div class="f__e" data-for="17. Ситуация: оскорбления в голосовом чате">Опишите ваши действия.</div></div>
-      <div class="f"><label class="f__l" for="massViolation"><span class="f__n">18.</span>Игрок массово нарушает правила и мешает игровому процессу. Что будете делать?<span class="req">*</span></label><textarea id="massViolation" name="18. Ситуация: массовые нарушения правил" placeholder="Опишите ваши действия" required></textarea><div class="f__e" data-for="18. Ситуация: массовые нарушения правил">Опишите ваши действия.</div></div>
-      <div class="f"><label class="f__l" for="adminAbuse"><span class="f__n">19.</span>Вы обнаружили, что другой сотрудник администрации злоупотребляет полномочиями. Ваши действия?<span class="req">*</span></label><textarea id="adminAbuse" name="19. Ситуация: злоупотребление полномочиями" placeholder="Опишите ваши действия" required></textarea><div class="f__e" data-for="19. Ситуация: злоупотребление полномочиями">Опишите ваши действия.</div></div>
-      <div class="f"><label class="f__l" for="insufficientEvidence"><span class="f__n">20.</span>Игрок подал жалобу, но доказательств нарушения недостаточно. Как поступите?<span class="req">*</span></label><textarea id="insufficientEvidence" name="20. Ситуация: жалоба без доказательств" placeholder="Опишите ваши действия" required></textarea><div class="f__e" data-for="20. Ситуация: жалоба без доказательств">Опишите ваши действия.</div></div>
-    </section>
-
-    <section class="sec">
-      <div class="sec__h"><span class="sec__n">5</span><h2 class="sec__t">Личные качества</h2></div>
-      <div class="f"><label class="f__l" for="strengths"><span class="f__n">21.</span>Назовите три своих сильных качества<span class="req">*</span></label><textarea id="strengths" name="21. Три сильных качества" placeholder="Например: ответственность, стрессоустойчивость, коммуникабельность" required></textarea><div class="f__e" data-for="21. Три сильных качества">Укажите три сильных качества.</div></div>
-      <div class="f"><label class="f__l" for="weaknesses"><span class="f__n">22.</span>Какие у вас есть слабые стороны?<span class="req">*</span></label><textarea id="weaknesses" name="22. Слабые стороны" placeholder="Опишите честно" required></textarea><div class="f__e" data-for="22. Слабые стороны">Опишите слабые стороны.</div></div>
-      <div class="f">
-        <div class="f__l"><span class="f__n">23.</span>Умеете ли вы работать в команде?<span class="req">*</span></div>
-        <div class="rl">
-          <label class="r"><input type="radio" name="23. Умение работать в команде" value="Да" required><span>Да</span></label>
-          <label class="r"><input type="radio" name="23. Умение работать в команде" value="Нет"><span>Нет</span></label>
-          <label class="r"><input type="radio" name="23. Умение работать в команде" value="Затрудняюсь ответить"><span>Затрудняюсь ответить</span></label>
-        </div>
-        <div class="f__e" data-for="23. Умение работать в команде">Выберите вариант ответа.</div>
-      </div>
-      <div class="f">
-        <div class="f__l"><span class="f__n">24.</span>Готовы ли соблюдать субординацию и внутренний регламент администрации?<span class="req">*</span></div>
-        <div class="rl">
-          <label class="r"><input type="radio" name="24. Готовность соблюдать субординацию" value="Да" required><span>Да</span></label>
-          <label class="r"><input type="radio" name="24. Готовность соблюдать субординацию" value="Нет"><span>Нет</span></label>
-        </div>
-        <div class="f__e" data-for="24. Готовность соблюдать субординацию">Выберите вариант ответа.</div>
-      </div>
-      <div class="f"><label class="f__l" for="whyYou"><span class="f__n">25.</span>Почему именно вас должны принять в состав МУКРП?<span class="req">*</span></label><textarea id="whyYou" name="25. Почему должны принять именно вас" placeholder="Аргументируйте свой ответ" required></textarea><div class="f__e" data-for="25. Почему должны принять именно вас">Напишите, почему выбрать именно вас.</div></div>
-    </section>
-
-    <section class="sec">
-      <div class="sec__h"><span class="sec__n">6</span><h2 class="sec__t">Заключение</h2></div>
-      <div class="f">
-        <div class="f__l"><span class="f__n">26.</span>Готовы ли вы пройти обзвон или собеседование?<span class="req">*</span></div>
-        <div class="rl">
-          <label class="r"><input type="radio" name="26. Готовность к собеседованию" value="Да" required><span>Да</span></label>
-          <label class="r"><input type="radio" name="26. Готовность к собеседованию" value="Нет"><span>Нет</span></label>
-        </div>
-        <div class="f__e" data-for="26. Готовность к собеседованию">Выберите вариант ответа.</div>
-      </div>
-      <div class="f">
-        <div class="f__l"><span class="f__n">27.</span>Подтверждаете ли вы достоверность предоставленной информации?<span class="req">*</span></div>
-        <div class="rl">
-          <label class="r"><input type="radio" name="27. Достоверность информации" value="Да" required><span>Да</span></label>
-          <label class="r"><input type="radio" name="27. Достоверность информации" value="Нет"><span>Нет</span></label>
-        </div>
-        <div class="f__e" data-for="27. Достоверность информации">Подтвердите достоверность информации.</div>
-      </div>
-      <div class="f"><label class="f__l" for="additional"><span class="f__n">28.</span>Есть ли что-нибудь, что вы хотели бы добавить от себя?</label><textarea id="additional" name="28. Дополнительная информация" placeholder="Дополнительная информация (необязательно)"></textarea></div>
-    </section>
-
-    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-
-    <div class="sub">
-      <div class="sub__e" id="se"></div>
-      <button type="submit" class="btn" id="sb" disabled>Войдите через Discord, чтобы отправить</button>
-    </div>
-  </form>
-
-  <div class="ok" id="ok">
-    <h2 class="ok__t">Заявка отправлена</h2>
-    <p>Анкета принята и передана администрации проекта МУКРП.</p>
-    <p>Ответ поступит на указанный Discord ID.</p>
-    <button type="button" class="btn btn2" id="rb">Отправить ещё одну заявку</button>
-  </div>
-</main>
+  </section>
+</div>
 
 <footer class="foot">
   <div class="foot__in">
-    <span>МУКРП — Медицинский Университет Кемерово Роле Плей</span>
-    <span>
-      Тех. поддержка: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=revilbox@gmail.com" target="_blank" rel="noopener">revilbox@gmail.com</a>
-      · МУКРП: <a href="https://discord.gg/tNvCwEWRT2" target="_blank" rel="noopener">Discord</a>
-      · © sanddex, 2026
-    </span>
+    <span>МУКРП — Медицинский Университет Кемерово Роле Плей · Не официальный университет</span>
+    <span>Тех. поддержка: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=revilbox@gmail.com">revilbox@gmail.com</a> · МУКРП: <a href="https://discord.gg/tNvCwEWRT2">Discord</a> · © sanddex, 2026</span>
   </div>
 </footer>
 
-</div>
-
-<script>
-(()=>{
-const f=document.getElementById('af'),ok=document.getElementById('ok'),se=document.getElementById('se'),sb=document.getElementById('sb'),rb=document.getElementById('rb'),pf=document.getElementById('pf'),pc=document.getElementById('pc');
-const gate=document.getElementById('authGate');
-const authCard=document.getElementById('authCard'),authCardAva=document.getElementById('authCardAva'),authCardName=document.getElementById('authCardName');
-const discordUserField=document.getElementById('discordUserField');
-
-let currentUser=null;
-
-function syncAuthUI(user){
-  currentUser=user||null;
-  if(user){
-    gate.classList.remove('on');
-    authCard.style.display='flex';
-    authCardName.textContent = user.display + ' (' + user.username + ')';
-    authCardAva.src = user.avatar
-      ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=64`
-      : `https://cdn.discordapp.com/embed/avatars/${Number(BigInt(user.id)>>22n)%6n}.png`;
-    discordUserField.value = `${user.display} (@${user.username}, ID: ${user.id})`;
-    if(f.style.display!=='none'){
-      sb.disabled=false;
-      sb.textContent='Отправить заявку';
-    }
-  }else{
-    gate.classList.add('on');
-    authCard.style.display='none';
-    discordUserField.value='';
-    sb.disabled=true;
-    sb.textContent='Войдите через Discord, чтобы отправить';
-  }
-}
-
-document.addEventListener('mukrp:auth', e=>syncAuthUI(e.detail));
-if(window.MukrpAuth) syncAuthUI(window.MukrpAuth.getUser());
-
-const req=[...f.querySelectorAll('[required]')];
-const groups=[];const seen=new Set();
-req.forEach(el=>el.type==='radio'?(seen.has(el.name)||(seen.add(el.name),groups.push(['r',el.name]))):groups.push(['f',el]));
-
-const errEl=n=>Array.from(f.querySelectorAll('.f__e')).find(e=>e.dataset.for===n);
-
-const prog=()=>{
-  let n=0;
-  for(const [t,v] of groups){
-    if(t==='r'){if(f.querySelector(`input[type="radio"][name="${CSS.escape(v)}"]:checked`))n++}
-    else if(v.value.trim())n++;
-  }
-  pf.style.width=(groups.length?n/groups.length*100:0)+'%';
-  pc.textContent=n+' / '+groups.length;
-};
-
-const clr=()=>{
-  f.querySelectorAll('.bad').forEach(e=>e.classList.remove('bad'));
-  f.querySelectorAll('.f__e.on').forEach(e=>e.classList.remove('on'));
-  se.classList.remove('on');
-};
-
-const err=(n,m)=>{
-  const e=errEl(n);
-  if(e){if(m)e.textContent=m;e.classList.add('on')}
-};
-
-const check=()=>{
-  let v=true;
-  for(const el of req){
-    if(el.type==='radio'){
-      if(!f.querySelector(`input[type="radio"][name="${CSS.escape(el.name)}"]:checked`)){v=false;err(el.name,'Выберите один из вариантов.')}
-    }else if(!el.value.trim()){v=false;el.classList.add('bad');err(el.name)}
-  }
-  const a=document.getElementById('age');
-  if(a.value&&(+a.value<10||+a.value>99)){v=false;a.classList.add('bad');err('3. Возраст','Укажите корректный возраст (от 10 до 99).')}
-  return v;
-};
-
-f.addEventListener('input',e=>{
-  const t=e.target;
-  if(t.matches('input,textarea')){t.classList.remove('bad');const x=errEl(t.name);x&&x.classList.remove('on')}
-  prog();
-});
-
-f.addEventListener('change',e=>{
-  if(e.target.type==='radio'){const x=errEl(e.target.name);x&&x.classList.remove('on')}
-  prog();
-});
-
-f.addEventListener('submit',async e=>{
-  e.preventDefault();clr();
-  if(!currentUser){
-    gate.classList.add('on');
-    gate.scrollIntoView({behavior:'smooth',block:'center'});
-    return;
-  }
-  if(!check()){const x=f.querySelector('.f__e.on');x&&x.scrollIntoView({behavior:'smooth',block:'center'});return}
-  sb.disabled=true;sb.textContent='Отправка...';
-  try{
-    const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
-    if(r.ok){f.style.display='none';document.querySelector('.prog').style.display='none';gate.classList.remove('on');ok.classList.add('on');window.scrollTo({top:0,behavior:'instant'})}
-    else{
-      let m='Не удалось отправить заявку. Попробуйте позже.';
-      try{const d=await r.json();d?.errors&&(m=d.errors.map(x=>x.message).join(' '))}catch(_){}
-      se.textContent=m;se.classList.add('on');se.scrollIntoView({behavior:'smooth',block:'center'});
-    }
-  }catch(_){
-    se.textContent='Ошибка соединения. Проверьте интернет и попробуйте снова.';se.classList.add('on');se.scrollIntoView({behavior:'smooth',block:'center'});
-  }finally{
-    if(currentUser){sb.disabled=false;sb.textContent='Отправить заявку'}
-  }
-});
-
-rb.addEventListener('click',()=>{
-  f.reset();f.style.display='';document.querySelector('.prog').style.display='';ok.classList.remove('on');clr();prog();syncAuthUI(currentUser);window.scrollTo({top:0,behavior:'instant'});
-});
-
-prog();
-})();
-</script>
-
-<script>
-(()=>{
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) return;
-
-  const wrap = document.querySelector('.wrap');
-  if (!wrap) return;
-
-  wrap.style.transform = 'translateZ(0)';
-
-  const fine = matchMedia('(pointer: fine)').matches;
-
-  let lastY = window.scrollY;
-  let lastT = performance.now();
-  let blur = 0;
-  let appliedBlur = -1;
-  let wcOn = false;
-
-  function blurTick(now) {
-    const dt = Math.max(now - lastT, 8);
-    lastT = now;
-
-    const dy = window.scrollY - lastY;
-    lastY = window.scrollY;
-
-    const vel = Math.abs(dy) * (16.67 / dt);
-    const target = vel > 0.5 ? Math.min(vel * 0.55, 16) : 0;
-    blur += (target - blur) * 0.22;
-
-    if (blur < 0.05) {
-      if (appliedBlur !== 0) {
-        wrap.style.filter = '';
-        appliedBlur = 0;
-      }
-      if (wcOn) {
-        wrap.style.willChange = '';
-        wcOn = false;
-      }
-    } else {
-      if (!wcOn) {
-        wrap.style.willChange = 'filter';
-        wcOn = true;
-      }
-      const b = Number(blur.toFixed(2));
-      if (Math.abs(b - appliedBlur) > 0.04) {
-        wrap.style.filter = `blur(${b}px)`;
-        appliedBlur = b;
-      }
-    }
-
-    requestAnimationFrame(blurTick);
-  }
-  requestAnimationFrame(blurTick);
-
-  if (!fine) return;
-
-  let targetY = window.scrollY;
-  let currentY = window.scrollY;
-  let lastSetY = window.scrollY;
-  let animating = false;
-  let prevT = performance.now();
-
-  const clamp = y => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    return Math.max(0, Math.min(y, max));
-  };
-
-  window.addEventListener('wheel', e => {
-    if (e.ctrlKey || e.metaKey) return;
-    if (e.target.closest('textarea, select')) return;
-    if (e.deltaX !== 0) return;
-    if (Math.abs(e.deltaY) < 4) return;
-
-    e.preventDefault();
-
-    let d = e.deltaY;
-    if (e.deltaMode === 1) d *= 20;
-    else if (e.deltaMode === 2) d *= window.innerHeight;
-
-    let step = Math.abs(d) >= 40 ? d * 0.45 : d * 0.85;
-    step = Math.max(-54, Math.min(54, step));
-
-    targetY = clamp(targetY + step);
-
-    if (!animating) {
-      animating = true;
-      currentY = window.scrollY;
-      prevT = performance.now();
-      requestAnimationFrame(scrollTick);
-    }
-  }, { passive: false });
-
-  function scrollTick(now) {
-    const dt = Math.min(Math.max(now - prevT, 8), 50);
-    prevT = now;
-
-    const k = 1 - Math.exp(-dt / 170);
-    currentY += (targetY - currentY) * k;
-
-    if (Math.abs(targetY - currentY) < 0.06) {
-      currentY = targetY;
-      window.scrollTo(0, currentY);
-      lastSetY = currentY;
-      animating = false;
-      return;
-    }
-
-    window.scrollTo(0, currentY);
-    lastSetY = currentY;
-    requestAnimationFrame(scrollTick);
-  }
-
-  window.addEventListener('scroll', () => {
-    if (animating) {
-      if (Math.abs(window.scrollY - lastSetY) > 30) {
-        animating = false;
-        targetY = currentY = window.scrollY;
-        lastSetY = window.scrollY;
-      }
-    } else {
-      targetY = currentY = window.scrollY;
-      lastSetY = window.scrollY;
-    }
-  }, { passive: true });
-
-  const cancel = () => {
-    if (animating) {
-      animating = false;
-      targetY = currentY = window.scrollY;
-      lastSetY = window.scrollY;
-    }
-  };
-
-  window.addEventListener('keydown', e => {
-    if (['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key)) cancel();
-  });
-  window.addEventListener('touchstart', cancel, { passive: true });
-})();
-</script>
-
-<script>
-(()=>{
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  let garland = document.querySelector('.ny-garland');
-  if(!garland && !reduce){
-    garland = document.createElement('div');
-    garland.className = 'ny-garland';
-    garland.id = 'nyGarland';
-    garland.setAttribute('aria-hidden','true');
-    garland.innerHTML = '<svg class="ny-wire" xmlns="http://www.w3.org/2000/svg"></svg><div class="ny-bulbs"></div>';
-    document.body.appendChild(garland);
-    setTimeout(()=>garland.classList.add('in'), 50);
-    requestAnimationFrame(()=>requestAnimationFrame(()=>garland.classList.add('in')));
-  }
-
-  function buildGarland(){
-    if(!garland) return;
-    const W = window.innerWidth;
-    const seg = Math.max(130, Math.min(190, W / 6));
-    const sagMax = W < 600 ? 9 : 12;
-    const wireYBase = 2;
-    const stepX = W < 600 ? 36 : 46;
-    const svg = garland.querySelector('.ny-wire');
-    const box = garland.querySelector('.ny-bulbs');
-    if(!svg || !box) return;
-
-    const pts = [];
-    for(let x = 0; x <= W; x += Math.max(6, W / 160)){
-      const local = (x % seg) / seg;
-      const sag = Math.sin(local * Math.PI) * sagMax;
-      pts.push(`${x.toFixed(1)},${(wireYBase + sag).toFixed(1)}`);
-    }
-    svg.setAttribute('viewBox', `0 0 ${W} 40`);
-    svg.innerHTML = `<path d="M${pts.join(' L')}"/>`;
-
-    box.innerHTML = '';
-    let i = 0;
-    for(let x = 20; x < W - 16; x += stepX){
-      const local = (x % seg) / seg;
-      const sag = Math.sin(local * Math.PI) * sagMax;
-      const wireY = wireYBase + sag;
-      const b = document.createElement('span');
-      b.className = 'ny-bulb';
-      const hue = (i * 47 + 10) % 360;
-      b.style.left = x.toFixed(1) + 'px';
-      b.style.top = (wireY + 2).toFixed(1) + 'px';
-      b.style.setProperty('--i', i);
-      b.style.setProperty('--h', hue);
-      b.style.animationDelay = `-${(i * 0.11).toFixed(2)}s`;
-      box.appendChild(b);
-      i++;
-    }
-  }
-
-  let gResizeT;
-  window.addEventListener('resize', ()=>{
-    clearTimeout(gResizeT);
-    gResizeT = setTimeout(buildGarland, 120);
-  }, {passive:true});
-
-  if(!reduce){
-    buildGarland();
-    if(garland && !garland.dataset.moded){
-      garland.dataset.moded = '1';
-      let gMode = 0;
-      garland.dataset.mode = '0';
-      setInterval(()=>{
-        gMode = (gMode + 1) % 6;
-        garland.dataset.mode = String(gMode);
-      }, 4500);
-    }
-  }
-
-  const footIn = document.querySelector('.foot__in');
-  let treeWrap = document.querySelector('.ny-tree-wrap');
-  if(footIn && !treeWrap){
-    treeWrap = document.createElement('span');
-    treeWrap.className = 'ny-tree-wrap';
-    treeWrap.dataset.mode = '0';
-    treeWrap.innerHTML = `
-      <span class="ny-tree-note"><b>С Новым 2027 годом!</b>МУКРП поздравляет</span>
-      <svg class="ny-tree" viewBox="0 0 96 128" xmlns="http://www.w3.org/2000/svg" aria-label="Новогодняя ёлка">
-        <defs>
-          <radialGradient id="nyAmbient" cx="50%" cy="45%" r="55%">
-            <stop offset="0%" stop-color="#22c55e" stop-opacity=".28"/>
-            <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="nyPine1" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#22c55e"/>
-            <stop offset="55%" stop-color="#15803d"/>
-            <stop offset="100%" stop-color="#052e16"/>
-          </linearGradient>
-          <linearGradient id="nyPine2" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#16a34a"/>
-            <stop offset="60%" stop-color="#166534"/>
-            <stop offset="100%" stop-color="#052e16"/>
-          </linearGradient>
-          <linearGradient id="nyTrunk" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#452007"/>
-            <stop offset="50%" stop-color="#78350f"/>
-            <stop offset="100%" stop-color="#3b1a06"/>
-          </linearGradient>
-          <filter id="nyTreeStar" x="-80%" y="-80%" width="260%" height="260%">
-            <feGaussianBlur stdDeviation="3" result="b"/>
-            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter>
-        </defs>
-        <ellipse cx="48" cy="68" rx="38" ry="52" fill="url(#nyAmbient)"/>
-        <ellipse cx="48" cy="118" rx="30" ry="6" fill="#e2e8f0" opacity=".22"/>
-        <path d="M42 102 h12 l2 14 h-16 z" fill="url(#nyTrunk)"/>
-        <path d="M48 18 C55 30 63 40 68 45 Q61 49 57 46 Q48 53 39 46 Q35 49 28 45 C33 40 41 30 48 18 Z" fill="url(#nyPine1)" stroke="#22c55e" stroke-width=".9"/>
-        <path d="M48 32 C58 46 70 58 76 63 Q67 68 62 64 Q48 73 34 64 Q29 68 20 63 C26 58 38 46 48 32 Z" fill="url(#nyPine2)" stroke="#22c55e" stroke-width=".9"/>
-        <path d="M48 48 C61 64 77 80 84 86 Q73 92 67 87 Q48 98 29 87 Q23 92 12 86 C19 80 35 64 48 48 Z" fill="url(#nyPine1)" stroke="#22c55e" stroke-width=".9"/>
-        <path d="M48 66 C64 84 82 98 90 104 Q78 111 70 105 Q48 118 26 105 Q18 111 6 104 C14 98 32 84 48 66 Z" fill="url(#nyPine2)" stroke="#22c55e" stroke-width=".9"/>
-        <path d="M32 43 Q40 47 48 43 Q56 47 64 43" fill="none" stroke="#e2e8f0" stroke-width="1.8" stroke-linecap="round" opacity=".9"/>
-        <path d="M24 61 Q36 67 48 61 Q60 67 72 61" fill="none" stroke="#e2e8f0" stroke-width="2.1" stroke-linecap="round" opacity=".9"/>
-        <path d="M16 84 Q32 92 48 84 Q64 92 80 84" fill="none" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
-        <path d="M10 102 Q29 112 48 102 Q67 112 86 102" fill="none" stroke="#e2e8f0" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
-        <path d="M34 36 Q48 44 62 36" fill="none" stroke="#fbbf24" stroke-width="1.3" stroke-linecap="round" opacity=".85"/>
-        <path d="M25 56 Q48 68 71 56" fill="none" stroke="#f97316" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
-        <path d="M19 78 Q48 92 77 78" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
-        <g>
-          <circle class="ny-orn o1" style="--i:0" cx="40" cy="38" r="3"/>
-          <circle class="ny-orn o2" style="--i:1" cx="57" cy="39" r="2.6"/>
-          <circle class="ny-orn o3" style="--i:2" cx="32" cy="55" r="3.2"/>
-          <circle class="ny-orn o1" style="--i:3" cx="49" cy="57" r="2.8"/>
-          <circle class="ny-orn o2" style="--i:4" cx="65" cy="54" r="3"/>
-          <circle class="ny-orn o3" style="--i:5" cx="26" cy="77" r="3.2"/>
-          <circle class="ny-orn o1" style="--i:6" cx="43" cy="80" r="3.4"/>
-          <circle class="ny-orn o2" style="--i:7" cx="60" cy="77" r="3"/>
-          <circle class="ny-orn o3" style="--i:8" cx="72" cy="79" r="2.8"/>
-          <circle class="ny-orn o1" style="--i:9" cx="35" cy="98" r="3.3"/>
-          <circle class="ny-orn o2" style="--i:10" cx="52" cy="100" r="3.5"/>
-          <circle class="ny-orn o3" style="--i:11" cx="66" cy="97" r="3"/>
-        </g>
-        <g style="transform-box:fill-box;transform-origin:50% 50%">
-          <polygon class="ny-star" filter="url(#nyTreeStar)" points="48,4 51.2,13 61,13 53,18.8 56,28 48,22.5 40,28 43,18.8 35,13 44.8,13"/>
-        </g>
-      </svg>`;
-    footIn.appendChild(treeWrap);
-  }
-
-  if(treeWrap){
-    if(!reduce){
-      let tMode = 0;
-      setInterval(()=>{
-        tMode = (tMode + 1) % 5;
-        treeWrap.dataset.mode = String(tMode);
-      }, 3900);
-    }
-    const reveal = ()=>treeWrap.classList.add('in');
-    if('IntersectionObserver' in window){
-      const io = new IntersectionObserver(entries=>{
-        entries.forEach(en=>{
-          if(en.isIntersecting){ reveal(); io.unobserve(en.target); }
-        });
-      }, {threshold: .15});
-      io.observe(treeWrap);
-      requestAnimationFrame(()=>{
-        const r = treeWrap.getBoundingClientRect();
-        if(r.top < window.innerHeight && r.bottom > 0) setTimeout(reveal, 180);
-      });
-    } else {
-      setTimeout(reveal, 400);
-    }
-  }
-
-  if(reduce || document.getElementById('nySnow')) return;
-
-  const cv = document.createElement('canvas');
-  cv.id = 'nySnow';
-  cv.setAttribute('aria-hidden','true');
-  document.body.appendChild(cv);
-  const ctx = cv.getContext('2d');
-
-  let W = 0, H = 0;
-  const DPR = Math.min(window.devicePixelRatio || 1, 2);
-  let flakes = [];
-  let inited = false;
-  let introStart = 0;
-  const INTRO_MS = 1800;
-
-  function makeSprite(size, core, mid){
-    const c = document.createElement('canvas');
-    c.width = c.height = size;
-    const x = c.getContext('2d');
-    const r = size / 2;
-    const g = x.createRadialGradient(r, r, 0, r, r, r);
-    g.addColorStop(0, `rgba(255,255,255,${core})`);
-    g.addColorStop(.35, `rgba(225,240,255,${mid})`);
-    g.addColorStop(1, 'rgba(225,240,255,0)');
-    x.fillStyle = g;
-    x.beginPath();
-    x.arc(r, r, r, 0, Math.PI * 2);
-    x.fill();
-    return c;
-  }
-
-  const spSmall = makeSprite(16, .95, .45);
-  const spMed = makeSprite(24, .95, .45);
-  const spBig = makeSprite(48, .55, .28);
-
-  function initFlakes(fromTop){
-    flakes = [];
-    const count = window.innerWidth < 600 ? 75 : 120;
-    for(let i = 0; i < count; i++){
-      const layer = Math.random();
-      let r, vy, sprite, alpha;
-      if(layer < .62){
-        r = 1.2 + Math.random() * 1.6;
-        vy = .45 + Math.random() * .65;
-        sprite = spSmall;
-        alpha = .35 + Math.random() * .45;
-      } else if(layer < .9){
-        r = 2.2 + Math.random() * 1.8;
-        vy = .75 + Math.random() * .85;
-        sprite = spMed;
-        alpha = .45 + Math.random() * .45;
-      } else {
-        r = 5 + Math.random() * 4.5;
-        vy = 1.1 + Math.random() * 1.1;
-        sprite = spBig;
-        alpha = .18 + Math.random() * .22;
-      }
-      flakes.push({
-        x: Math.random() * (W + 40) - 20,
-        y: fromTop ? (-Math.random() * H * 0.75 - 12 - Math.random() * 40) : (Math.random() * H),
-        r: r,
-        vy: vy,
-        vx: (Math.random() - .5) * .3,
-        sway: Math.random() * Math.PI * 2,
-        swaySpd: .008 + Math.random() * .014,
-        swayAmp: .2 + Math.random() * .45,
-        alpha: alpha,
-        sprite: sprite
-      });
-    }
-  }
-
-  function resize(){
-    W = window.innerWidth;
-    H = window.innerHeight;
-    cv.width = Math.floor(W * DPR);
-    cv.height = Math.floor(H * DPR);
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    if(!inited){
-      initFlakes(true);
-      inited = true;
-      introStart = performance.now();
-    } else {
-      initFlakes(false);
-    }
-  }
-
-  let last = performance.now();
-  function tick(now){
-    const dt = Math.min((now - last) / 16.67, 3);
-    last = now;
-
-    const elapsed = now - introStart;
-    const p = Math.min(1, Math.max(0, elapsed / INTRO_MS));
-    const intro = 1 - Math.pow(1 - p, 3);
-
-    ctx.clearRect(0, 0, W, H);
-
-    for(let i = 0; i < flakes.length; i++){
-      const f = flakes[i];
-      f.sway += f.swaySpd * dt;
-      f.x += (f.vx + Math.sin(f.sway) * f.swayAmp) * dt;
-      f.y += f.vy * dt;
-
-      if(f.y > H + f.r * 2){
-        f.y = -f.r * 2 - Math.random() * 40;
-        f.x = Math.random() * (W + 40) - 20;
-      }
-      if(f.x < -f.r * 2) f.x = W + f.r;
-      if(f.x > W + f.r * 2) f.x = -f.r;
-
-      ctx.globalAlpha = f.alpha * intro;
-      const size = f.r * 2 * 1.8;
-      ctx.drawImage(f.sprite, f.x - size / 2, f.y - size / 2, size, size);
-    }
-    ctx.globalAlpha = 1;
-    requestAnimationFrame(tick);
-  }
-
-  window.addEventListener('resize', resize, {passive:true});
-  resize();
-  requestAnimationFrame(tick);
-})();
-</script>
-<script src="../live.js"></script>
 <script src="../auth.js"></script>
+<script src="../live.js"></script>
 <script src="../motion.js"></script>
 <script src="../ny.js"></script>
+
+<script>
+(function(){
+  'use strict';
+  const form = document.getElementById('appForm');
+  if (!form) return;
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const note = document.getElementById('discordSubmitNote');
+
+  function getSession(){
+    try {
+      const s = JSON.parse(localStorage.getItem('mukrp_discord_auth'));
+      return s && s.user ? s.user : null;
+    } catch { return null; }
+  }
+
+  function applyState(){
+    const user = (window.MukrpAuth && window.MukrpAuth.getUser && window.MukrpAuth.getUser()) || getSession();
+    if (user) {
+      submitBtn.disabled = false;
+      submitBtn.removeAttribute('aria-disabled');
+      submitBtn.style.opacity = '';
+      submitBtn.style.cursor = '';
+      const nick = user.display || user.global_name || user.username || 'Discord';
+      note.innerHTML = `Анкета будет отправлена через Discord-аккаунт: <b style="color:#e8ecf3">${nick}</b>`;
+      note.style.borderLeftColor = '#3b82f6';
+      form.querySelector('input[name="discord_nick"]').value = nick;
+      form.querySelector('input[name="discord_id"]').value = user.id || '';
+      form.querySelector('input[name="discord_username"]').value = user.username || '';
+    } else {
+      submitBtn.disabled = true;
+      submitBtn.setAttribute('aria-disabled', 'true');
+      submitBtn.style.opacity = '.5';
+      submitBtn.style.cursor = 'not-allowed';
+      note.innerHTML = 'Чтобы отправить анкету, войдите через Discord. Кнопка «Войти через Discord» — в шапке страницы.';
+      note.style.borderLeftColor = '#f87171';
+      form.querySelector('input[name="discord_nick"]').value = '';
+      form.querySelector('input[name="discord_id"]').value = '';
+      form.querySelector('input[name="discord_username"]').value = '';
+    }
+  }
+
+  form.addEventListener('submit', (e) => {
+    const user = (window.MukrpAuth && window.MukrpAuth.getUser && window.MukrpAuth.getUser()) || getSession();
+    if (!user) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      note.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    // Здесь ваш существующий обработчик отправки (fetch на webhook / Formspree и т.п.)
+  }, true);
+
+  document.addEventListener('mukrp:auth', () => setTimeout(applyState, 0));
+  applyState();
+  setTimeout(applyState, 300);
+})();
+</script>
 </body>
 </html>
