@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Админ-панель (МУКРП)</title>
+<title>Админ-панель · МУКРП</title>
 <link rel="icon" href="../icon.png" type="image/png">
 <style>
   *{box-sizing:border-box}
@@ -14,63 +14,34 @@
   .status{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#848d9e;margin-bottom:18px}
   .status .dot{width:8px;height:8px;border-radius:50%;background:#f87171}
   .status.on .dot{background:#22c55e}
-
   .users{display:grid;gap:8px}
-  .user{
-    display:flex;align-items:center;gap:12px;
-    background:#0a0a0a;border:1px solid #1e1e1e;border-radius:8px;
-    padding:10px 14px;
-  }
+  .user{display:flex;align-items:center;gap:12px;background:#0a0a0a;border:1px solid #1e1e1e;border-radius:8px;padding:10px 14px}
   .user img{width:34px;height:34px;border-radius:50%;border:1px solid #2d2d2d;flex-shrink:0;object-fit:cover}
   .user .who{flex:1;min-width:0}
   .user .nick{font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .user .page{font-size:12px;color:#848d9e;margin-top:2px}
   .user .page b{color:#b4bccb;font-weight:500}
-  .user button{
-    background:transparent;color:#3b82f6;
-    border:1px solid #2d2d2d;border-radius:6px;
-    padding:5px 12px;cursor:pointer;font:500 13px inherit;
-    white-space:nowrap;
-  }
+  .user button{background:transparent;color:#3b82f6;border:1px solid #2d2d2d;border-radius:6px;padding:5px 12px;cursor:pointer;font:500 13px inherit;white-space:nowrap}
   .user button:hover{border-color:#3b82f6;background:rgba(59,130,246,.1)}
-
-  @keyframes adminShine{
-    0%{background-position:0% 50%}
-    100%{background-position:200% 50%}
-  }
-  .admin-name{
-    background:linear-gradient(90deg,#3b82f6,#93c5fd,#3b82f6);
-    background-size:200% 100%;
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
-    animation:adminShine 2.8s linear infinite;
-    font-weight:700;
-  }
-
+  @keyframes adminShine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+  .admin-name{background:linear-gradient(90deg,#3b82f6,#93c5fd,#3b82f6);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:adminShine 2.8s linear infinite;font-weight:700}
   .composer{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-  .composer select,.composer input{
-    background:#0a0a0a;border:1px solid #2d2d2d;color:#e8ecf3;border-radius:6px;
-    padding:10px 12px;font:14px inherit;outline:none;
-  }
+  .composer select,.composer input{background:#0a0a0a;border:1px solid #2d2d2d;color:#e8ecf3;border-radius:6px;padding:10px 12px;font:14px inherit;outline:none}
   .composer select{min-width:260px}
   .composer input{flex:1;min-width:220px}
   .composer select:focus,.composer input:focus{border-color:#3b82f6}
-  .composer button{
-    background:#3b82f6;color:#fff;border:0;border-radius:6px;
-    padding:10px 22px;cursor:pointer;font:600 14px inherit;
-  }
+  .composer button{background:#3b82f6;color:#fff;border:0;border-radius:6px;padding:10px 22px;cursor:pointer;font:600 14px inherit}
   .composer button:hover{background:#2563eb}
-
-  .log{
-    margin-top:16px;background:#0a0a0a;border:1px solid #1e1e1e;
-    border-radius:8px;padding:14px;max-height:340px;overflow:auto;
-    font-size:13px;color:#b4bccb;white-space:pre-wrap;
-    font-family:ui-monospace,monospace;
-  }
+  .composer button:disabled{background:#1e3a5f;color:#93c5fd;cursor:not-allowed}
+  .log{margin-top:16px;background:#0a0a0a;border:1px solid #1e1e1e;border-radius:8px;padding:14px;max-height:340px;overflow:auto;font-size:13px;color:#b4bccb;white-space:pre-wrap;font-family:ui-monospace,monospace}
   .log .t{color:#4e5666}
   .denied{text-align:center;padding:80px 24px}
   .denied h1{color:#f87171}
+  #mukrp-maintenance{position:fixed;inset:0;background:rgba(0,0,0,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:2147483648;display:flex;align-items:center;justify-content:center;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#e8ecf3;padding:24px}
+  .mukrp-maint-box{text-align:center;max-width:440px;padding:36px 32px;background:#0a0a0a;border:1px solid #2d2d2d;border-radius:12px;box-shadow:0 24px 60px -20px rgba(0,0,0,.9)}
+  .mukrp-maint-icon{font-size:52px;margin-bottom:14px;line-height:1}
+  .mukrp-maint-box h2{margin:0 0 10px;font-size:22px;font-weight:700;color:#e8ecf3}
+  .mukrp-maint-box p{margin:0;color:#848d9e;font-size:14px}
 </style>
 </head>
 <body>
@@ -94,9 +65,7 @@
 
 <script>
 (function(){
-  // ▼ ВСТАВЬТЕ URL ВАШЕГО БЭКЕНДА (тот же, что в live.js)
   const BACKEND = 'https://mykrp-backand-production.up.railway.app';
-
   const STORAGE_KEY = 'mukrp_discord_auth';
   const $ = id => document.getElementById(id);
   const $app = $('app'), $status = $('status'), $statusText = $('statusText');
@@ -121,24 +90,55 @@
   function deny(msg){
     $app.innerHTML = `<div class="denied"><h1>Доступ запрещён</h1><p style="color:#848d9e">${esc(msg)}</p></div>`;
   }
-
   function userBadge(u){
     const cls = u.is_admin ? 'admin-name' : '';
     return `<span class="${cls}">${esc(u.display)}</span>`;
+  }
+
+  /* ── Maintenance ── */
+  let maintOverlay = null, maintPollTimer = null;
+  async function fetchStatus(){
+    try {
+      const r = await fetch(BACKEND.replace(/\/$/, '') + '/status', { cache: 'no-store' });
+      if (!r.ok) return null;
+      return await r.json();
+    } catch { return null; }
+  }
+  function showMaintenance(){
+    if (maintOverlay) return;
+    maintOverlay = document.createElement('div');
+    maintOverlay.id = 'mukrp-maintenance';
+    maintOverlay.innerHTML = `
+      <div class="mukrp-maint-box">
+        <div class="mukrp-maint-icon">⛔</div>
+        <h2>Сайт на техобслуживании</h2>
+        <p>Мы скоро вернёмся. Страница восстановится автоматически.</p>
+      </div>`;
+    document.body.appendChild(maintOverlay);
+    document.documentElement.style.overflow = 'hidden';
+  }
+  function hideMaintenance(){
+    if (maintOverlay) { maintOverlay.remove(); maintOverlay = null; }
+    document.documentElement.style.overflow = '';
+    if (maintPollTimer) { clearInterval(maintPollTimer); maintPollTimer = null; }
+  }
+  function scheduleMaintenancePoll(){
+    if (maintPollTimer) return;
+    maintPollTimer = setInterval(async () => {
+      const st = await fetchStatus();
+      if (st && !st.maintenance) { hideMaintenance(); connect(); }
+    }, 3000);
   }
 
   function renderUsers(list){
     $count.textContent = list.length;
     $users.innerHTML = '';
     $target.innerHTML = '<option value="all">Всем онлайн</option>';
-
     if (!list.length) {
       $users.innerHTML = '<div style="color:#4e5666;font-size:13px">Пока никто не в сети</div>';
       return;
     }
-
     list = list.slice().sort((a, b) => (b.user.is_admin - a.user.is_admin));
-
     list.forEach(item => {
       const u = item.user;
       const row = document.createElement('div');
@@ -156,7 +156,6 @@
         $text.focus();
       });
       $users.appendChild(row);
-
       const opt = document.createElement('option');
       opt.value = item.sid;
       opt.textContent = `${u.display} (${item.page || 'Сайт'})`;
@@ -171,7 +170,15 @@
   }
 
   let ws, pingTimer;
-  function connect(){
+  async function connect(){
+    const st = await fetchStatus();
+    if (st && st.maintenance) {
+      showMaintenance();
+      scheduleMaintenancePoll();
+      return;
+    }
+    hideMaintenance();
+
     const page = encodeURIComponent('Админ-панель');
     const url = BACKEND.replace(/^http/, 'ws').replace(/\/$/, '')
       + '/ws?token=' + encodeURIComponent(token)
@@ -189,17 +196,17 @@
 
     ws.onmessage = (e) => {
       let m; try { m = JSON.parse(e.data); } catch { return; }
-
       if (m.type === 'error') {
+        if (m.message === 'maintenance') {
+          showMaintenance();
+          scheduleMaintenancePoll();
+          return;
+        }
         deny('Ошибка авторизации: ' + (m.message || 'unauthorized'));
         return;
       }
       if (m.type === 'hello') {
-        if (!m.user.is_admin) {
-          deny('Этот аккаунт не является администратором.');
-          ws.close();
-          return;
-        }
+        if (!m.user.is_admin) { deny('Этот аккаунт не является администратором.'); ws.close(); return; }
         log(`Вы вошли как ${userBadge(m.user)}`);
       }
       if (m.type === 'online') renderUsers(m.users);
@@ -213,19 +220,77 @@
       }
     };
 
-    ws.onclose = () => {
+    ws.onclose = async () => {
       clearInterval(pingTimer);
       $status.classList.remove('on');
       $statusText.textContent = 'Переподключение…';
+      const s = await fetchStatus();
+      if (s && s.maintenance) {
+        showMaintenance();
+        scheduleMaintenancePoll();
+        return;
+      }
       setTimeout(connect, 5000);
     };
     ws.onerror = () => { try { ws.close(); } catch {} };
   }
 
+  /* ── Анти-спам ── */
+  const COOLDOWN_MS = 1500;       // минимум 1.5 сек между отправками
+  const RATE_WINDOW_MS = 15000;   // окно для лимита
+  const RATE_MAX = 6;             // не более 6 сообщений за окно
+  let lastSendAt = 0;
+  let sendHistory = [];
+  let cooldownTimer = null;
+
+  function updateSendState(){
+    const now = Date.now();
+    const left = COOLDOWN_MS - (now - lastSendAt);
+    if (left > 0) {
+      $send.disabled = true;
+      $send.textContent = `Ждите ${Math.ceil(left/1000)}с`;
+    } else {
+      $send.disabled = false;
+      $send.textContent = 'Отправить';
+    }
+  }
+  function startCooldownUI(){
+    if (cooldownTimer) return;
+    updateSendState();
+    cooldownTimer = setInterval(() => {
+      const now = Date.now();
+      if (now - lastSendAt >= COOLDOWN_MS) {
+        clearInterval(cooldownTimer);
+        cooldownTimer = null;
+        $send.disabled = false;
+        $send.textContent = 'Отправить';
+      } else {
+        updateSendState();
+      }
+    }, 200);
+  }
+
   $send.addEventListener('click', () => {
+    const now = Date.now();
     const text = $text.value.trim();
     if (!text || !ws || ws.readyState !== 1) return;
+
+    if (now - lastSendAt < COOLDOWN_MS) {
+      log(`⏳ Подождите ${Math.ceil((COOLDOWN_MS - (now - lastSendAt))/1000)}с перед следующим сообщением`);
+      return;
+    }
+    sendHistory = sendHistory.filter(t => now - t < RATE_WINDOW_MS);
+    if (sendHistory.length >= RATE_MAX) {
+      const left = Math.ceil((RATE_WINDOW_MS - (now - sendHistory[0])) / 1000);
+      log(`⏳ Слишком много сообщений подряд. Подождите ${left}с`);
+      return;
+    }
+
     ws.send(JSON.stringify({ type: 'message', to: $target.value, text }));
+    lastSendAt = now;
+    sendHistory.push(now);
+    startCooldownUI();
+
     const destLabel = $target.value === 'all'
       ? 'всем онлайн'
       : ($target.options[$target.selectedIndex]?.textContent || $target.value);
