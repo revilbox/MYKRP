@@ -70,9 +70,12 @@
   <div class="log" id="log"><span class="t">— журнал пуст —</span></div>
 </div>
 
+<script src="../motion.js"></script>
+<script src="../ny.js"></script>
+
 <script>
 (function(){
-  const BACKEND = 'https://mykrp-backand-production.up.railway.app';
+  const BACKEND = 'https://твой-проект.up.railway.app';
   const STORAGE_KEY = 'mukrp_discord_auth';
   const $ = id => document.getElementById(id);
   const $app = $('app'), $status = $('status'), $statusText = $('statusText');
@@ -102,7 +105,6 @@
     return `<span class="${cls}">${esc(u.display)}</span>`;
   }
 
-  /* ── Maintenance ── */
   let maintOverlay = null, maintPollTimer = null;
   async function fetchStatus(){
     try {
@@ -242,10 +244,9 @@
     ws.onerror = () => { try { ws.close(); } catch {} };
   }
 
-  /* ── Анти-спам ── */
-  const COOLDOWN_MS = 1500;       // минимум 1.5 сек между отправками
-  const RATE_WINDOW_MS = 15000;   // окно для лимита
-  const RATE_MAX = 6;             // не более 6 сообщений за окно
+  const COOLDOWN_MS = 1500;
+  const RATE_WINDOW_MS = 15000;
+  const RATE_MAX = 6;
   let lastSendAt = 0;
   let sendHistory = [];
   let cooldownTimer = null;
