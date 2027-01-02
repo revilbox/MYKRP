@@ -7,95 +7,34 @@
 <link rel="icon" href="../icon.png" type="image/png">
 <link rel="shortcut icon" href="../icon.png" type="image/png">
 <style>
-:root{
-  --bg:#000;
-  --sf:#0a0a0a;
-  --sf2:#121212;
-  --bd:#1e1e1e;
-  --bd2:#2d2d2d;
-  --tx:#e8ecf3;
-  --mt:#848d9e;
-  --dm:#4e5666;
-  --ac:#3b82f6;
-  --ach:#2563eb;
-  --r:8px;
-}
+:root{--bg:#000;--sf:#0a0a0a;--sf2:#121212;--bd:#1e1e1e;--bd2:#2d2d2d;--tx:#e8ecf3;--mt:#848d9e;--dm:#4e5666;--ac:#3b82f6;--ach:#2563eb;--r:8px}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:auto}
-body{
-  font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-  background:var(--bg);
-  color:var(--tx);
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
+body{font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-
-.topbar{
-  position:sticky;top:0;z-index:50;padding-top:18px;
-  background:rgba(0,0,0,.82);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--bd);
-}
-.topbar__in{
-  max-width:1100px;margin:0 auto;padding:14px 24px;
-  display:flex;align-items:center;gap:16px;
-}
+.topbar{position:sticky;top:0;z-index:50;padding-top:18px;background:rgba(0,0,0,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+.topbar__in{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:16px}
 .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
 .brand__name{font-weight:700;font-size:16px;letter-spacing:.4px}
 .brand__sub{color:var(--mt);font-size:12.5px;padding-left:12px;border-left:1px solid var(--bd)}
 .nav{display:flex;align-items:center;gap:6px}
-.nav a{
-  font-size:13.5px;color:var(--mt);padding:7px 12px;border-radius:6px;
-  transition:color .15s,background .15s;white-space:nowrap;
-}
+.nav a{font-size:13.5px;color:var(--mt);padding:7px 12px;border-radius:6px;transition:color .15s,background .15s;white-space:nowrap}
 .nav a:hover{color:var(--tx);background:var(--sf2)}
-
 .auth-slot{display:flex;align-items:center;gap:8px;margin-left:auto}
-.auth-btn{
-  background:rgba(255,255,255,.05);color:var(--tx);
-  border:1px solid var(--bd2);border-radius:6px;
-  font:500 13px inherit;padding:7px 12px;cursor:pointer;
-  transition:border-color .15s,background .15s;white-space:nowrap;
-}
+.auth-btn{background:rgba(255,255,255,.05);color:var(--tx);border:1px solid var(--bd2);border-radius:6px;font:500 13px inherit;padding:7px 12px;cursor:pointer;transition:border-color .15s,background .15s;white-space:nowrap}
 .auth-btn:hover{background:var(--sf2);border-color:var(--ac)}
 .auth-user-wrap{position:relative;display:inline-block}
-.auth-user-btn{
-  display:inline-flex;align-items:center;gap:8px;
-  font:500 13px inherit;color:var(--tx);
-  background:rgba(255,255,255,.05);
-  border:1px solid var(--bd2);border-radius:6px;
-  padding:4px 10px 4px 5px;cursor:pointer;
-  transition:border-color .15s,background .15s;white-space:nowrap;
-}
+.auth-user-btn{display:inline-flex;align-items:center;gap:8px;font:500 13px inherit;color:var(--tx);background:rgba(255,255,255,.05);border:1px solid var(--bd2);border-radius:6px;padding:4px 10px 4px 5px;cursor:pointer;transition:border-color .15s,background .15s;white-space:nowrap}
 .auth-user-btn:hover{background:var(--sf2);border-color:var(--ac)}
-.auth-user-btn img{
-  width:24px;height:24px;border-radius:50%;
-  border:1px solid var(--bd2);display:block;object-fit:cover;
-}
+.auth-user-btn img{width:24px;height:24px;border-radius:50%;border:1px solid var(--bd2);display:block;object-fit:cover}
 .auth-name{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .auth-caret{color:var(--mt);transition:transform .18s ease;flex-shrink:0;display:block}
 .auth-user-wrap.open .auth-caret{transform:rotate(180deg)}
-.auth-menu{
-  position:absolute;top:calc(100% + 8px);right:0;min-width:160px;
-  background:var(--sf);border:1px solid var(--bd2);border-radius:var(--r);
-  padding:6px;
-  box-shadow:0 16px 40px -12px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.02) inset;
-  opacity:0;visibility:hidden;transform:translateY(-6px);
-  transition:opacity .15s ease, transform .15s ease, visibility .15s;
-  z-index:5;
-}
+.auth-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:160px;background:var(--sf);border:1px solid var(--bd2);border-radius:var(--r);padding:6px;box-shadow:0 16px 40px -12px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.02) inset;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .15s ease, transform .15s ease, visibility .15s;z-index:5}
 .auth-user-wrap.open .auth-menu{opacity:1;visibility:visible;transform:translateY(0)}
-.auth-menu-item{
-  display:block;width:100%;text-align:left;
-  background:transparent;color:var(--tx);border:0;
-  padding:8px 10px;border-radius:5px;font:500 13px inherit;
-  cursor:pointer;transition:background .15s,color .15s;
-}
+.auth-menu-item{display:block;width:100%;text-align:left;background:transparent;color:var(--tx);border:0;padding:8px 10px;border-radius:5px;font:500 13px inherit;cursor:pointer;transition:background .15s,color .15s}
 .auth-menu-item:hover{background:var(--sf2);color:#f87171}
-
 .wrap{will-change:auto}
-
 .container{max-width:1100px;margin:0 auto;padding:0 24px}
 .block{padding:64px 0;border-bottom:1px solid var(--bd)}
 .block:last-of-type{border-bottom:0}
@@ -103,76 +42,38 @@ a{color:inherit;text-decoration:none}
 .sec__n{font-size:13px;font-weight:700;color:var(--ac);font-variant-numeric:tabular-nums}
 .sec__t{font-size:clamp(20px,3vw,28px);font-weight:700;letter-spacing:-.3px}
 .sec__note{margin-left:auto;font-size:12.5px;color:var(--mt)}
-
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
-.rule{
-  position:relative;background:var(--sf);border:1px solid var(--bd);
-  border-radius:var(--r);padding:18px 18px 16px;
-  display:flex;flex-direction:column;gap:12px;
-  transition:border-color .2s,transform .2s,box-shadow .2s;overflow:hidden;
-}
-.rule::before{
-  content:"";position:absolute;top:0;left:0;right:0;height:3px;
-  background:var(--acc,var(--ac));opacity:.85;z-index:1;
-}
-.rule:hover{
-  border-color:var(--bd2);transform:translateY(-2px);
-  box-shadow:0 12px 30px -14px rgba(0,0,0,.85),0 0 0 1px var(--acc,var(--ac));
-}
+.rule{position:relative;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s,transform .2s,box-shadow .2s;overflow:hidden}
+.rule::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--acc,var(--ac));opacity:.85;z-index:1}
+.rule:hover{border-color:var(--bd2);transform:translateY(-2px);box-shadow:0 12px 30px -14px rgba(0,0,0,.85),0 0 0 1px var(--acc,var(--ac))}
 .rule__n{font-size:13px;font-weight:700;letter-spacing:.5px;color:var(--acc,var(--ac));font-variant-numeric:tabular-nums}
 .rule__t{font-size:14.5px;line-height:1.55;color:#c8cfdc;flex:1 1 auto}
-.rule__pun{
-  display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;
-  align-self:flex-start;max-width:100%;
-  font-size:12px;font-weight:600;color:#fca5a5;
-  background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.28);
-  padding:5px 10px;border-radius:5px;
-}
+.rule__pun{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;align-self:flex-start;max-width:100%;font-size:12px;font-weight:600;color:#fca5a5;background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.28);padding:5px 10px;border-radius:5px}
 .rule__pun-l{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:rgba(248,113,113,.75)}
 .rule__pun--info{color:#93c5fd;background:rgba(59,130,246,.07);border-color:rgba(59,130,246,.28)}
 .rule__pun--info .rule__pun-l{color:rgba(147,197,253,.75)}
-
-.disclaimer{
-  background:var(--sf);border:1px solid var(--bd);border-left:3px solid var(--ac);
-  border-radius:var(--r);padding:14px 18px;font-size:13px;color:var(--mt);margin-top:24px;
-}
-
+.disclaimer{background:var(--sf);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:var(--r);padding:14px 18px;font-size:13px;color:var(--mt);margin-top:24px}
 .foot{border-top:1px solid var(--bd);background:var(--sf)}
-.foot__in{
-  max-width:1100px;margin:0 auto;padding:22px 24px;
-  display:flex;justify-content:space-between;align-items:center;
-  gap:14px;font-size:12.5px;color:var(--mt);flex-wrap:wrap;
-}
+.foot__in{max-width:1100px;margin:0 auto;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:12.5px;color:var(--mt);flex-wrap:wrap}
 .foot a{color:var(--ac)}
 .foot a:hover{text-decoration:underline}
-
-@media(max-width:820px){
-  .nav{display:none}
-  .sec__note{margin-left:0;width:100%}
-}
-@media(max-width:600px){
-  .container{padding:0 14px}
-  .block{padding:44px 0}
-  .brand__sub{display:none}
-  .foot__in{flex-direction:column;gap:8px;align-items:flex-start}
-  .auth-name{max-width:90px}
-  .rules{grid-template-columns:1fr}
-}
+@media(max-width:820px){.nav{display:none}.sec__note{margin-left:0;width:100%}}
+@media(max-width:600px){.container{padding:0 14px}.block{padding:44px 0}.brand__sub{display:none}.foot__in{flex-direction:column;gap:8px;align-items:flex-start}.auth-name{max-width:90px}.rules{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar__in">
-    <a class="brand" href="https://revilbox.github.io/MYKRP/">
+    <a class="brand" href="../">
       <span class="brand__name">МУКРП</span>
       <span class="brand__sub">Медицинский Университет Кемерово Роле Плей</span>
     </a>
     <nav class="nav">
-      <a href="https://revilbox.github.io/MYKRP/#about">О проекте</a>
-      <a href="https://revilbox.github.io/MYKRP/rules">Правила проекта</a>
-      <a href="https://revilbox.github.io/MYKRP/#creators">Контент-мейкеры</a>
-      <a href="https://revilbox.github.io/MYKRP/#staff">Сотрудники</a>
+      <a href="../#about">О проекте</a>
+      <a href="../rules/">Правила проекта</a>
+      <a href="../#creators">Контент-мейкеры</a>
+      <a href="../#staff">Сотрудники</a>
       <a href="https://discord.gg/tNvCwEWRT2">Discord</a>
     </nav>
     <div class="auth-slot" id="authSlot"></div>
@@ -180,229 +81,92 @@ a{color:inherit;text-decoration:none}
 </header>
 
 <div class="wrap">
-
   <section class="block" id="s1">
     <div class="container">
-      <div class="sec__h">
-        <span class="sec__n">1.0</span>
-        <h2 class="sec__t">Общие положения</h2>
-        <span class="sec__note">Базовые требования к каждому участнику</span>
-      </div>
+      <div class="sec__h"><span class="sec__n">1.0</span><h2 class="sec__t">Общие положения</h2><span class="sec__note">Базовые требования к каждому участнику</span></div>
       <div class="rules">
-        <article class="rule">
-          <span class="rule__n">1.1</span>
-          <p class="rule__t">Каждый участник обязан соблюдать правила сервера.</p>
-          <span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">предупреждение / мут 1 час</span></span>
-        </article>
-        <article class="rule">
-          <span class="rule__n">1.2</span>
-          <p class="rule__t">Незнание правил не освобождает от ответственности.</p>
-          <span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">согласно нарушению</span></span>
-        </article>
-        <article class="rule">
-          <span class="rule__n">1.3</span>
-          <p class="rule__t">Администрация вправе выдавать наказания за нарушения, даже если они не перечислены напрямую.</p>
-          <span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">определяется администрацией</span></span>
-        </article>
-        <article class="rule">
-          <span class="rule__n">1.4</span>
-          <p class="rule__t">Запрещено обходить выданные наказания с помощью дополнительных аккаунтов.</p>
-          <span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">бан от 7 до 30 дней</span></span>
-        </article>
+        <article class="rule"><span class="rule__n">1.1</span><p class="rule__t">Каждый участник обязан соблюдать правила сервера.</p><span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">предупреждение / мут 1 час</span></span></article>
+        <article class="rule"><span class="rule__n">1.2</span><p class="rule__t">Незнание правил не освобождает от ответственности.</p><span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">согласно нарушению</span></span></article>
+        <article class="rule"><span class="rule__n">1.3</span><p class="rule__t">Администрация вправе выдавать наказания за нарушения, даже если они не перечислены напрямую.</p><span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">определяется администрацией</span></span></article>
+        <article class="rule"><span class="rule__n">1.4</span><p class="rule__t">Запрещено обходить выданные наказания с помощью дополнительных аккаунтов.</p><span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">бан от 7 до 30 дней</span></span></article>
       </div>
     </div>
   </section>
 
   <section class="block" id="s2">
     <div class="container">
-      <div class="sec__h">
-        <span class="sec__n">2.0</span>
-        <h2 class="sec__t">Общение</h2>
-        <span class="sec__note">Текстовые каналы и поведение в чате</span>
-      </div>
+      <div class="sec__h"><span class="sec__n">2.0</span><h2 class="sec__t">Общение</h2><span class="sec__note">Текстовые каналы и поведение в чате</span></div>
       <div class="rules">
-        <article class="rule">
-          <span class="rule__n">2.1</span>
-          <p class="rule__t">Запрещены оскорбления участников сервера.</p>
-          <span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">мут от 1 до 6 часов</span></span>
-        </article>
-        <article class="rule">
-          <span class="rule__n">2.2</span>
-          <p class="rule__t">Запрещены оскорбления родных и близких участников.</p>
-          <span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">мут от 12 до 24 часов</span></span>
-        </article>
-        <article class="rule">
-          <span class="rule__n">2.3</span>
-          <p class="rule__t">Запрещены угрозы, травля и целенаправленная провокация участников.</p>
-          <span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">мут от 12 часов до 3 дней</span></span>
-        </article>
-        <article class="rule">
-          <span class="rule__n">2.4</span>
-          <p class="rule__t">Запрещён спам и флуд сообщениями.</p>
-          <span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">мут от 15 минут до 2 часов</span></span>
-        </article>
-        <article class="rule">
-          <span class="rule__n">2.5</span>
-          <p class="rule__t">Запрещён CAPS LOCK в больших объёмах, мешающий общению.</p>
-          <span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">предупреждение / мут 30 минут</span></span>
-        </article>
+        <article class="rule"><span class="rule__n">2.1</span><p class="rule__t">Запрещены оскорбления участников сервера.</p><span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">мут от 1 до 6 часов</span></span></article>
+        <article class="rule"><span class="rule__n">2.2</span><p class="rule__t">Запрещены оскорбления родных и близких участников.</p><span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">мут от 12 до 24 часов</span></span></article>
+        <article class="rule"><span class="rule__n">2.3</span><p class="rule__t">Запрещены угрозы, травля и целенаправленная провокация участников.</p><span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">мут от 12 часов до 3 дней</span></span></article>
+        <article class="rule"><span class="rule__n">2.4</span><p class="rule__t">Запрещён спам и флуд сообщениями.</p><span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">мут от 15 минут до 2 часов</span></span></article>
+        <article class="rule"><span class="rule__n">2.5</span><p class="rule__t">Запрещён CAPS LOCK в больших объёмах, мешающий общению.</p><span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">предупреждение / мут 30 минут</span></span></article>
       </div>
     </div>
   </section>
 
   <section class="block" id="s3">
     <div class="container">
-      <div class="sec__h">
-        <span class="sec__n">3.0</span>
-        <h2 class="sec__t">Голосовые каналы</h2>
-        <span class="sec__note">Поведение в voice-каналах и звук</span>
-      </div>
+      <div class="sec__h"><span class="sec__n">3.0</span><h2 class="sec__t">Голосовые каналы</h2><span class="sec__note">Поведение в voice-каналах и звук</span></div>
       <div class="rules">
-        <article class="rule">
-          <span class="rule__n">3.1</span>
-          <p class="rule__t">Запрещено включать громкие и неприятные звуки без согласия участников.</p>
-          <span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">мут от 1 до 3 часов</span></span>
-        </article>
-        <article class="rule">
-          <span class="rule__n">3.2</span>
-          <p class="rule__t">Запрещено мешать общению участников голосового канала.</p>
-          <span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">мут от 30 минут до 3 часов</span></span>
-        </article>
-        <article class="rule">
-          <span class="rule__n">3.3</span>
-          <p class="rule__t">Запрещено использовать SoundPad для спама звуками.</p>
-          <span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">мут 2 часа</span></span>
-        </article>
+        <article class="rule"><span class="rule__n">3.1</span><p class="rule__t">Запрещено включать громкие и неприятные звуки без согласия участников.</p><span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">мут от 1 до 3 часов</span></span></article>
+        <article class="rule"><span class="rule__n">3.2</span><p class="rule__t">Запрещено мешать общению участников голосового канала.</p><span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">мут от 30 минут до 3 часов</span></span></article>
+        <article class="rule"><span class="rule__n">3.3</span><p class="rule__t">Запрещено использовать SoundPad для спама звуками.</p><span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">мут 2 часа</span></span></article>
       </div>
     </div>
   </section>
 
   <section class="block" id="s4">
     <div class="container">
-      <div class="sec__h">
-        <span class="sec__n">4.0</span>
-        <h2 class="sec__t">Контент</h2>
-        <span class="sec__note">Публикуемые материалы, ссылки и файлы</span>
-      </div>
+      <div class="sec__h"><span class="sec__n">4.0</span><h2 class="sec__t">Контент</h2><span class="sec__note">Публикуемые материалы, ссылки и файлы</span></div>
       <div class="rules">
-        <article class="rule">
-          <span class="rule__n">4.1</span>
-          <p class="rule__t">Запрещено публиковать NSFW-контент.</p>
-          <span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">бан от 7 до 30 дней</span></span>
-        </article>
-        <article class="rule">
-          <span class="rule__n">4.2</span>
-          <p class="rule__t">Запрещена публикация шокирующих материалов.</p>
-          <span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">бан от 3 до 14 дней</span></span>
-        </article>
-        <article class="rule">
-          <span class="rule__n">4.3</span>
-          <p class="rule__t">Запрещена реклама других серверов без разрешения администрации.</p>
-          <span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">мут 6 часов / бан 3 дня</span></span>
-        </article>
-        <article class="rule">
-          <span class="rule__n">4.4</span>
-          <p class="rule__t">Запрещено распространение вредоносных ссылок и файлов.</p>
-          <span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">перманентный бан</span></span>
-        </article>
+        <article class="rule"><span class="rule__n">4.1</span><p class="rule__t">Запрещено публиковать NSFW-контент.</p><span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">бан от 7 до 30 дней</span></span></article>
+        <article class="rule"><span class="rule__n">4.2</span><p class="rule__t">Запрещена публикация шокирующих материалов.</p><span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">бан от 3 до 14 дней</span></span></article>
+        <article class="rule"><span class="rule__n">4.3</span><p class="rule__t">Запрещена реклама других серверов без разрешения администрации.</p><span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">мут 6 часов / бан 3 дня</span></span></article>
+        <article class="rule"><span class="rule__n">4.4</span><p class="rule__t">Запрещено распространение вредоносных ссылок и файлов.</p><span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">перманентный бан</span></span></article>
       </div>
     </div>
   </section>
 
   <section class="block" id="s5">
     <div class="container">
-      <div class="sec__h">
-        <span class="sec__n">5.0</span>
-        <h2 class="sec__t">Администрация</h2>
-        <span class="sec__note">Взаимодействие с составом сервера</span>
-      </div>
+      <div class="sec__h"><span class="sec__n">5.0</span><h2 class="sec__t">Администрация</h2><span class="sec__note">Взаимодействие с составом сервера</span></div>
       <div class="rules">
-        <article class="rule">
-          <span class="rule__n">5.1</span>
-          <p class="rule__t">Запрещено оскорблять администрацию при исполнении обязанностей.</p>
-          <span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">мут от 3 до 12 часов</span></span>
-        </article>
-        <article class="rule">
-          <span class="rule__n">5.2</span>
-          <p class="rule__t">Запрещено выдавать себя за администратора.</p>
-          <span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">мут 6 часов / бан 3 дня</span></span>
-        </article>
-        <article class="rule">
-          <span class="rule__n">5.3</span>
-          <p class="rule__t">Запрещено злоупотреблять упоминаниями администрации.</p>
-          <span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">предупреждение / мут 1 час</span></span>
-        </article>
-        <article class="rule">
-          <span class="rule__n">5.4</span>
-          <p class="rule__t">Запрещено игнорировать законные требования администрации.</p>
-          <span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">мут от 1 до 6 часов</span></span>
-        </article>
-        <article class="rule">
-          <span class="rule__n">5.5</span>
-          <p class="rule__t">Запрещено распространять личную информацию участников без их согласия.</p>
-          <span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">перманентный бан</span></span>
-        </article>
+        <article class="rule"><span class="rule__n">5.1</span><p class="rule__t">Запрещено оскорблять администрацию при исполнении обязанностей.</p><span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">мут от 3 до 12 часов</span></span></article>
+        <article class="rule"><span class="rule__n">5.2</span><p class="rule__t">Запрещено выдавать себя за администратора.</p><span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">мут 6 часов / бан 3 дня</span></span></article>
+        <article class="rule"><span class="rule__n">5.3</span><p class="rule__t">Запрещено злоупотреблять упоминаниями администрации.</p><span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">предупреждение / мут 1 час</span></span></article>
+        <article class="rule"><span class="rule__n">5.4</span><p class="rule__t">Запрещено игнорировать законные требования администрации.</p><span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">мут от 1 до 6 часов</span></span></article>
+        <article class="rule"><span class="rule__n">5.5</span><p class="rule__t">Запрещено распространять личную информацию участников без их согласия.</p><span class="rule__pun"><span class="rule__pun-l">Наказание</span><span class="rule__pun-v">перманентный бан</span></span></article>
       </div>
     </div>
   </section>
 
   <section class="block" id="s6">
     <div class="container">
-      <div class="sec__h">
-        <span class="sec__n">6.0</span>
-        <h2 class="sec__t">Наказания и обжалование</h2>
-        <span class="sec__note">Порядок выдачи и оспаривания наказаний</span>
-      </div>
+      <div class="sec__h"><span class="sec__n">6.0</span><h2 class="sec__t">Наказания и обжалование</h2><span class="sec__note">Порядок выдачи и оспаривания наказаний</span></div>
       <div class="rules">
-        <article class="rule">
-          <span class="rule__n">6.1</span>
-          <p class="rule__t">За повторные нарушения срок наказания может увеличиваться.</p>
-          <span class="rule__pun rule__pun--info"><span class="rule__pun-l">Порядок</span><span class="rule__pun-v">срок увеличивается при рецидиве</span></span>
-        </article>
-        <article class="rule">
-          <span class="rule__n">6.2</span>
-          <p class="rule__t">Администрация обязана указывать причину выдачи наказания.</p>
-          <span class="rule__pun rule__pun--info"><span class="rule__pun-l">Порядок</span><span class="rule__pun-v">причина обязательна</span></span>
-        </article>
-        <article class="rule">
-          <span class="rule__n">6.3</span>
-          <p class="rule__t">Участник имеет право подать жалобу на наказание в установленном канале.</p>
-          <span class="rule__pun rule__pun--info"><span class="rule__pun-l">Порядок</span><span class="rule__pun-v">жалоба через спец. канал</span></span>
-        </article>
-        <article class="rule">
-          <span class="rule__n">6.4</span>
-          <p class="rule__t">Обход бана запрещён.</p>
-          <span class="rule__pun rule__pun--info"><span class="rule__pun-l">Порядок</span><span class="rule__pun-v">бан сохраняется</span></span>
-        </article>
-        <article class="rule">
-          <span class="rule__n">6.5</span>
-          <p class="rule__t">За несколько нарушений одновременно наказания суммируются.</p>
-          <span class="rule__pun rule__pun--info"><span class="rule__pun-l">Порядок</span><span class="rule__pun-v">наказания суммируются</span></span>
-        </article>
+        <article class="rule"><span class="rule__n">6.1</span><p class="rule__t">За повторные нарушения срок наказания может увеличиваться.</p><span class="rule__pun rule__pun--info"><span class="rule__pun-l">Порядок</span><span class="rule__pun-v">срок увеличивается при рецидиве</span></span></article>
+        <article class="rule"><span class="rule__n">6.2</span><p class="rule__t">Администрация обязана указывать причину выдачи наказания.</p><span class="rule__pun rule__pun--info"><span class="rule__pun-l">Порядок</span><span class="rule__pun-v">причина обязательна</span></span></article>
+        <article class="rule"><span class="rule__n">6.3</span><p class="rule__t">Участник имеет право подать жалобу на наказание в установленном канале.</p><span class="rule__pun rule__pun--info"><span class="rule__pun-l">Порядок</span><span class="rule__pun-v">жалоба через спец. канал</span></span></article>
+        <article class="rule"><span class="rule__n">6.4</span><p class="rule__t">Обход бана запрещён.</p><span class="rule__pun rule__pun--info"><span class="rule__pun-l">Порядок</span><span class="rule__pun-v">бан сохраняется</span></span></article>
+        <article class="rule"><span class="rule__n">6.5</span><p class="rule__t">За несколько нарушений одновременно наказания суммируются.</p><span class="rule__pun rule__pun--info"><span class="rule__pun-l">Порядок</span><span class="rule__pun-v">наказания суммируются</span></span></article>
       </div>
-
-      <div class="disclaimer">
-        Проект МУКРП является ролевым игровым сообществом и не является официальным университетом или образовательным учреждением. Правила могут дополняться и изменяться администрацией.
-      </div>
+      <div class="disclaimer">Проект МУКРП является ролевым игровым сообществом и не является официальным университетом или образовательным учреждением. Правила могут дополняться и изменяться администрацией.</div>
     </div>
   </section>
-
 </div>
 
 <footer class="foot">
   <div class="foot__in">
     <span>МУКРП — Медицинский Университет Кемерово Роле Плей · Не официальный университет</span>
-    <span>
-      Тех. поддержка: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=revilbox@gmail.com">revilbox@gmail.com</a>
-      · МУКРП: <a href="https://discord.gg/tNvCwEWRT2">Discord</a>
-      · © sanddex, 2026
-    </span>
+    <span>Тех. поддержка: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=revilbox@gmail.com">revilbox@gmail.com</a> · МУКРП: <a href="https://discord.gg/tNvCwEWRT2">Discord</a> · © sanddex, 2026</span>
   </div>
 </footer>
 
-<script src="../motion.js"></script>
-<script src="../ny.js"></script>
 <script src="../auth.js"></script>
 <script src="../live.js"></script>
+<script src="../motion.js"></script>
+<script src="../ny.js"></script>
 </body>
 </html>
