@@ -1,25 +1,16 @@
 (function(){
   'use strict';
 
-  // ▼ ВСТАВЬТЕ URL ВАШЕГО БЭКЕНДА (без слэша в конце)
   const BACKEND = 'https://mykrp-backand-production.up.railway.app';
-
   const STORAGE_KEY = 'mukrp_discord_auth';
   const ADMIN_FLAG_KEY = 'mukrp_is_admin';
 
   function getToken(){
-    try {
-      const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      return s && s.access_token ? s.access_token : null;
-    } catch { return null; }
+    try { const s = JSON.parse(localStorage.getItem(STORAGE_KEY)); return s && s.access_token ? s.access_token : null; }
+    catch { return null; }
   }
-
-  function loadAdminFlag(){
-    try { return localStorage.getItem(ADMIN_FLAG_KEY) === '1'; } catch { return false; }
-  }
-  function saveAdminFlag(v){
-    try { localStorage.setItem(ADMIN_FLAG_KEY, v ? '1' : '0'); } catch {}
-  }
+  function loadAdminFlag(){ try { return localStorage.getItem(ADMIN_FLAG_KEY) === '1'; } catch { return false; } }
+  function saveAdminFlag(v){ try { localStorage.setItem(ADMIN_FLAG_KEY, v ? '1' : '0'); } catch {} }
 
   function pageLabel(path){
     if (!path || path === '/MYKRP/' || path === '/MYKRP/index.html' || path === '/MYKRP') return 'Главная';
@@ -30,121 +21,142 @@
     return path;
   }
 
-  let ws = null;
-  let wsToken = null;
-  let pingTimer = null;
-  let reconnectTimer = null;
+  let ws = null, wsToken = null, pingTimer = null, reconnectTimer = null;
   let closedByUser = false;
   let isAdmin = loadAdminFlag();
+  let maintPollTimer = null;
+  let maintOverlay = null;
+  let toastContainer = null;
 
   function injectStyles(){
     if (document.getElementById('mukrp-live-style')) return;
     const s = document.createElement('style');
     s.id = 'mukrp-live-style';
     s.textContent = `
-      @keyframes mukrpAdminShine{
-        0%{background-position:0% 50%}
-        100%{background-position:200% 50%}
-      }
+      @keyframes mukrpAdminShine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
       @keyframes mukrpToastIn{
-        0%{opacity:0;transform:translateY(28px) scale(.94)}
-        55%{opacity:1;transform:translateY(-4px) scale(1.015)}
+        0%{opacity:0;transform:translateY(-20px) scale(.94)}
+        60%{opacity:1;transform:translateY(3px) scale(1.015)}
         100%{opacity:1;transform:translateY(0) scale(1)}
       }
       @keyframes mukrpToastOut{
         0%{opacity:1;transform:translateY(0) scale(1)}
-        100%{opacity:0;transform:translateY(16px) scale(.95)}
+        100%{opacity:0;transform:translateY(16px) scale(.94)}
       }
 
       .admin-name{
         background:linear-gradient(90deg,#3b82f6,#93c5fd,#3b82f6);
         background-size:200% 100%;
-        -webkit-background-clip:text;
-        background-clip:text;
+        -webkit-background-clip:text;background-clip:text;
         color:transparent;
         animation:mukrpAdminShine 2.8s linear infinite;
         font-weight:700;
       }
 
-      .mukrp-toast{
+      .mukrp-toasts{
         position:fixed;
-        bottom:24px;
         right:24px;
-        width:400px;
-        max-width:calc(100vw - 48px);
-        background:#0a0a0a;
-        border:1px solid #2d2d2d;
-        border-left:3px solid #3b82f6;
-        border-radius:10px;
-        padding:16px 18px;
+        bottom:24px;
         display:flex;
-        gap:14px;
-        z-index:2147483647;
+        flex-direction:column;
+        gap:10px;
+        z-index:2147483646;
+        pointer-events:none;
+      }
+      .mukrp-toasts > *{pointer-events:auto}
+
+      .mukrp-toast{
+        width:400px;max-width:calc(100vw - 48px);
+        background:#0a0a0a;border:1px solid #2d2d2d;border-left:3px solid #3b82f6;
+        border-radius:10px;padding:16px 18px;
+        display:flex;gap:14px;
         font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
         color:#e8ecf3;
         box-shadow:0 18px 40px -14px rgba(0,0,0,.9);
-        animation:mukrpToastIn .42s cubic-bezier(.2,.9,.3,1.25) both;
+        animation:mukrpToastIn .4s cubic-bezier(.2,.9,.3,1.25) both;
         cursor:pointer;
-        transition:box-shadow .2s ease;
       }
-      .mukrp-toast:hover{
-        box-shadow:0 22px 48px -14px rgba(0,0,0,.95);
-      }
-      .mukrp-toast.is-admin{
-        border-left-color:#60a5fa;
-      }
+      .mukrp-toast.is-admin{border-left-color:#60a5fa}
       .mukrp-toast.leaving{
         animation:mukrpToastOut .3s cubic-bezier(.4,0,.7,.2) forwards;
         pointer-events:none;
       }
       .mukrp-toast-avatar{
-        width:44px;
-        height:44px;
-        border-radius:50%;
-        border:1px solid #2d2d2d;
-        flex-shrink:0;
-        object-fit:cover;
-        display:block;
+        width:44px;height:44px;border-radius:50%;
+        border:1px solid #2d2d2d;flex-shrink:0;object-fit:cover;display:block;
       }
       .mukrp-toast-body{flex:1;min-width:0}
-      .mukrp-toast-head{
-        display:flex;
-        align-items:center;
-        gap:6px;
-        margin-bottom:6px;
-        flex-wrap:wrap;
-      }
-      .mukrp-toast-name{
-        font-weight:600;
-        font-size:14px;
-        color:#b4bccb;
-      }
+      .mukrp-toast-head{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+      .mukrp-toast-name{font-weight:600;font-size:14px;color:#b4bccb}
       .mukrp-toast-role{
-        font-size:10px;
-        font-weight:700;
-        text-transform:uppercase;
-        letter-spacing:.7px;
-        color:#93c5fd;
-        background:rgba(59,130,246,.1);
+        font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;
+        color:#93c5fd;background:rgba(59,130,246,.1);
         border:1px solid rgba(59,130,246,.35);
-        padding:2px 6px;
-        border-radius:4px;
+        padding:2px 6px;border-radius:4px;
       }
-      .mukrp-toast-text{
-        font-size:15px;
-        line-height:1.5;
+      .mukrp-toast-text{font-size:15px;line-height:1.5;color:#e8ecf3;word-wrap:break-word}
+
+      #mukrp-maintenance{
+        position:fixed;inset:0;
+        background:rgba(0,0,0,.96);
+        backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+        z-index:2147483648;
+        display:flex;align-items:center;justify-content:center;
+        font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
         color:#e8ecf3;
-        word-wrap:break-word;
+        padding:24px;
       }
+      .mukrp-maint-box{
+        text-align:center;max-width:440px;padding:36px 32px;
+        background:#0a0a0a;border:1px solid #2d2d2d;border-radius:12px;
+        box-shadow:0 24px 60px -20px rgba(0,0,0,.9);
+      }
+      .mukrp-maint-icon{font-size:52px;margin-bottom:14px;line-height:1}
+      .mukrp-maint-box h2{margin:0 0 10px;font-size:22px;font-weight:700;color:#e8ecf3;letter-spacing:-.3px}
+      .mukrp-maint-box p{margin:0;color:#848d9e;font-size:14px}
     `;
     document.head.appendChild(s);
   }
 
   function applyOwnAdminBadge(){
     const admin = !!isAdmin;
-    document.querySelectorAll('.auth-name').forEach(el => {
-      el.classList.toggle('admin-name', admin);
-    });
+    document.querySelectorAll('.auth-name').forEach(el => el.classList.toggle('admin-name', admin));
+  }
+
+  function ensureContainer(){
+    if (toastContainer && document.body.contains(toastContainer)) return toastContainer;
+    toastContainer = document.createElement('div');
+    toastContainer.className = 'mukrp-toasts';
+    document.body.appendChild(toastContainer);
+    return toastContainer;
+  }
+
+  function enforceOverflow(container, newCard){
+    const topbar = document.querySelector('.topbar');
+    const topbarBottom = topbar ? topbar.getBoundingClientRect().bottom : 0;
+    const minTop = topbarBottom + 16;
+
+    // пока контейнер сверху лезет на топбар — удаляем самый нижний (старый) тост,
+    // но никогда не трогаем только что добавленный
+    let safety = 50;
+    while (safety-- > 0 && container.children.length > 1
+           && container.getBoundingClientRect().top < minTop) {
+      const last = container.lastChild;
+      if (last === newCard) break;
+      if (last && last.classList && !last.classList.contains('leaving')) {
+        dismissToast(last);
+      } else {
+        break;
+      }
+    }
+  }
+
+  function dismissToast(card){
+    if (!card || card.dataset.leaving === '1') return;
+    card.dataset.leaving = '1';
+    card.classList.add('leaving');
+    card.addEventListener('animationend', () => card.remove(), { once: true });
+    setTimeout(() => card.remove(), 500);
   }
 
   function toast(from, text){
@@ -184,34 +196,76 @@
     card.appendChild(av);
     card.appendChild(body);
 
-    let removed = false;
-    function dismiss(){
-      if (removed) return;
-      removed = true;
-      card.classList.add('leaving');
-      card.addEventListener('animationend', () => card.remove(), { once: true });
-      setTimeout(() => card.remove(), 500);
-    }
+    card.addEventListener('click', () => dismissToast(card));
 
-    card.addEventListener('click', dismiss);
-    document.body.appendChild(card);
-    setTimeout(dismiss, 12000);
+    const container = ensureContainer();
+    container.prepend(card);          // новые появляются СВЕРХУ
+    enforceOverflow(container, card); // если залезли на топбар — убираем старые снизу
+
+    setTimeout(() => dismissToast(card), 12000);
   }
 
+  /* ── Maintenance ── */
+  async function fetchStatus(){
+    try {
+      const r = await fetch(BACKEND.replace(/\/$/, '') + '/status', { cache: 'no-store' });
+      if (!r.ok) return null;
+      return await r.json();
+    } catch { return null; }
+  }
+  function showMaintenance(){
+    if (maintOverlay) return;
+    maintOverlay = document.createElement('div');
+    maintOverlay.id = 'mukrp-maintenance';
+    maintOverlay.innerHTML = `
+      <div class="mukrp-maint-box">
+        <div class="mukrp-maint-icon">⛔</div>
+        <h2>Сайт на техобслуживании</h2>
+        <p>Мы скоро вернёмся. Страница восстановится автоматически.</p>
+      </div>`;
+    document.body.appendChild(maintOverlay);
+    document.documentElement.style.overflow = 'hidden';
+  }
+  function hideMaintenance(){
+    if (maintOverlay) { maintOverlay.remove(); maintOverlay = null; }
+    document.documentElement.style.overflow = '';
+    if (maintPollTimer) { clearInterval(maintPollTimer); maintPollTimer = null; }
+  }
+  function scheduleMaintenancePoll(){
+    if (maintPollTimer) return;
+    maintPollTimer = setInterval(async () => {
+      const st = await fetchStatus();
+      if (st && !st.maintenance) {
+        hideMaintenance();
+        closedByUser = false;
+        connect();
+      }
+    }, 3000);
+  }
+
+  /* ── WebSocket ── */
   function closeWs(){
     if (pingTimer) { clearInterval(pingTimer); pingTimer = null; }
     if (ws) { try { ws.close(); } catch {} ws = null; wsToken = null; }
   }
-
   function scheduleReconnect(){
     clearTimeout(reconnectTimer);
     reconnectTimer = setTimeout(connect, 5000);
   }
 
-  function connect(){
+  async function connect(){
     const token = getToken();
     if (!token) { closeWs(); return; }
     if (ws && ws.readyState <= 1 && wsToken === token) return;
+
+    // предварительная проверка режима обслуживания
+    const st = await fetchStatus();
+    if (st && st.maintenance) {
+      showMaintenance();
+      scheduleMaintenancePoll();
+      return;
+    }
+    hideMaintenance();
 
     closeWs();
     const page = encodeURIComponent(pageLabel(location.pathname));
@@ -221,8 +275,7 @@
 
     let w;
     try { w = new WebSocket(url); } catch { scheduleReconnect(); return; }
-    ws = w;
-    wsToken = token;
+    ws = w; wsToken = token;
 
     w.onopen = () => {
       pingTimer = setInterval(() => {
@@ -239,16 +292,30 @@
         applyOwnAdminBadge();
         return;
       }
-
+      if (m.type === 'error') {
+        if (m.message === 'maintenance') {
+          showMaintenance();
+          scheduleMaintenancePoll();
+        }
+        return;
+      }
       if (m.type === 'message') {
         toast(m.from, m.text);
       }
     };
 
-    w.onclose = () => {
+    w.onclose = async () => {
       if (ws === w) { ws = null; wsToken = null; }
       if (pingTimer) { clearInterval(pingTimer); pingTimer = null; }
-      if (!closedByUser) scheduleReconnect();
+      if (closedByUser) return;
+
+      const st = await fetchStatus();
+      if (st && st.maintenance) {
+        showMaintenance();
+        scheduleMaintenancePoll();
+        return;
+      }
+      scheduleReconnect();
     };
 
     w.onerror = () => { try { w.close(); } catch {} };
@@ -265,7 +332,6 @@
       saveAdminFlag(false);
       closeWs();
     }
-    // после рендера топбара — применить/снять градиент
     setTimeout(applyOwnAdminBadge, 0);
   });
 
